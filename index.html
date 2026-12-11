@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#060d13" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Chart Analyzer" />
+  <title>Chart Analyzer</title>
+  <link id="appleIconLink" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="manifestLink" rel="manifest" href="" />
+  <style>
+    :root {
+      --bg: #060d13;
+      --panel: #0b161f;
+      --panel2: #0f1d28;
+      --border: #162b3a;
+      --border-hi: #224259;
+      --text: #e6f1f8;
+      --muted: #6e8ca0;
+      --cyan: #22d3ee;
+      --blue-btn: linear-gradient(90deg, #56b4e9, #3b82f6);
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --panel: #ffffff;
+      --panel2: #f8fafc;
+      --border: #cbd5e1;
+      --border-hi: #94a3b8;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      padding-top: calc(56px + env(safe-area-inset-top));
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    }
+    body.locked { overflow: hidden; }
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(6, 13, 19, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    body.light .topbar { background: rgba(255,255,255,0.92); }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; }
+    .hamburger { color: var(--muted); font-size: 18px; cursor: pointer; }
+    .top-wr-badge {
+      font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 99px;
+      background: rgba(56, 189, 248, 0.14); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .top-user-btn {
+      font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 99px;
+      background: rgba(34, 211, 238, 0.12); color: #22d3ee; border: 1px solid rgba(34, 211, 238, 0.35);
+      cursor: pointer;
+    }
+    .top-controls { display: flex; align-items: center; gap: 6px; }
+    .theme-btn {
+      width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--panel2); color: var(--text); font-size: 13px; cursor: pointer;
+    }
+    .lang-pill {
+      display: flex; background: var(--panel2); border: 1px solid var(--border);
+      border-radius: 99px; padding: 2px; gap: 2px;
+    }
+    .lang-pill button {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 10px; font-weight: 700; padding: 4px 7px; border-radius: 99px; cursor: pointer;
+    }
+    .lang-pill button.active { background: #1e3a52; color: #7dd3fc; }
+
+    .container { padding: 14px; max-width: 520px; margin: 0 auto; }
+    .page-title { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+    .page-sub { font-size: 13px; color: var(--muted); margin: 4px 0 14px; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .creator-card {
+      background: radial-gradient(circle at 90% 15%, rgba(34, 211, 238, 0.2), rgba(59, 130, 246, 0.1), var(--panel) 72%);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+    .creator-row { display: flex; align-items: center; gap: 12px; }
+    .creator-avatar {
+      width: 48px; height: 48px; border-radius: 15px;
+      background: linear-gradient(135deg, #22d3ee, #3b82f6);
+      color: #041019; font-weight: 900; font-size: 18px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(34, 211, 238, 0.25);
+    }
+    .tg-link-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 12px; border-radius: 11px; text-decoration: none;
+      background: linear-gradient(90deg, #0ea5e9, #22d3ee); color: #041019;
+      font-size: 11.5px; font-weight: 800; border: none; cursor: pointer;
+    }
+
+    .pwd-meter-wrap { margin-top: 6px; }
+    .pwd-bar-bg { height: 4px; background: #132636; border-radius: 99px; overflow: hidden; margin-bottom: 4px; }
+    .pwd-bar-fill { height: 100%; width: 0%; transition: width 0.25s ease, background 0.25s ease; }
+    .pwd-rules { font-size: 10.5px; color: var(--muted); line-height: 1.4; }
+    .pwd-rules span.ok { color: #34d399; font-weight: 700; }
+    .pwd-rules span.bad { color: #fb7185; }
+
+    .err-inline {
+      font-size: 11px; font-weight: 700; color: #fb7185;
+      margin-top: 5px; display: none;
+    }
+    .err-inline.show { display: block; }
+    input.input-err { border-color: #fb7185 !important; }
+
+    .reg-overlay {
+      position: fixed; inset: 0; z-index: 120;
+      display: none; align-items: center; justify-content: center;
+      padding: 16px;
+      background: rgba(3, 8, 13, 0.8);
+      backdrop-filter: blur(10px);
+    }
+    .reg-overlay.active { display: flex; }
+    .reg-box {
+      width: 100%; max-width: 374px;
+      background: radial-gradient(circle at 85% 10%, rgba(34, 211, 238, 0.18), rgba(59, 130, 246, 0.08), #0b161f 70%);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 24px rgba(34, 211, 238, 0.14);
+    }
+    .reg-top-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
+    }
+    .neon-pill {
+      font-size: 9.5px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase;
+      padding: 4px 9px; border-radius: 99px;
+      background: rgba(34, 211, 238, 0.14); color: #22d3ee; border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+    .autosave-pill { font-size: 10px; font-weight: 700; color: #34d399; }
+    .reg-head { text-align: center; margin-bottom: 12px; }
+    .reg-head h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.2px; }
+    .reg-head p { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+    .profile-mini {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(15, 29, 40, 0.9); border: 1px solid var(--border-hi);
+      border-radius: 13px; padding: 9px 11px; margin-bottom: 10px;
+    }
+    .avatar-circle {
+      width: 36px; height: 36px; border-radius: 11px;
+      background: linear-gradient(135deg, #22d3ee, #3b82f6);
+      color: #041019; font-weight: 900; font-size: 15px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    .sec-label {
+      font-size: 10px; font-weight: 800; letter-spacing: 0.8px;
+      color: #38bdf8; text-transform: uppercase; margin-bottom: 10px; display: block;
+    }
+    .sec-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .sec-row .sec-label { margin-bottom: 0; }
+    .field-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+      color: var(--muted); text-transform: uppercase; margin: 10px 0 5px; display: block;
+    }
+
+    .stats-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-box {
+      background: var(--panel2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px; text-align: center;
+    }
+    .stat-box small { font-size: 10px; color: var(--muted); display: block; }
+    .stat-box strong { font-size: 16px; font-weight: 800; margin-top: 3px; display: block; color: #38bdf8; }
+
+    .filter-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      margin-bottom: 10px;
+    }
+    .filter-btn {
+      padding: 8px 4px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--panel2); color: var(--muted); font-size: 11px; font-weight: 800;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .filter-btn.active {
+      background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border-color: #38bdf8;
+    }
+
+    .quick-risk-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
+    .risk-chip {
+      padding: 7px 4px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--panel2); color: var(--muted); font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .risk-chip.active { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border-color: #38bdf8; }
+
+    .smc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 8px; }
+    .smc-pill {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 9px; padding: 8px 9px;
+    }
+    .smc-pill small { font-size: 9px; font-weight: 700; color: var(--muted); text-transform: uppercase; display: block; }
+    .smc-pill strong { font-size: 11.5px; font-weight: 800; color: #7dd3fc; margin-top: 2px; display: block; line-height: 1.3; }
+
+    .watch-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--panel2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+    }
+    .watch-row strong { font-size: 13px; display: block; }
+    .watch-row small { font-size: 11px; color: var(--muted); }
+    .mini-btn {
+      padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border-hi);
+      background: var(--panel); color: #7dd3fc; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+
+    .dropzone {
+      border: 1.5px dashed var(--border-hi);
+      background: var(--panel2);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      min-height: 110px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .dropzone.small { min-height: 82px; padding: 12px; }
+    .up-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12); color: #38bdf8;
+      display: flex; align-items: center; justify-content: center; font-size: 16px; margin-bottom: 8px;
+    }
+    .dropzone p { font-size: 11px; color: var(--muted); line-height: 1.4; }
+    .preview-wrap { position: relative; display: none; width: 100%; }
+    .preview-wrap img { max-height: 210px; max-width: 100%; border-radius: 10px; border: 1px solid var(--border-hi); }
+    .clear-img {
+      position: absolute; top: 6px; right: 6px; width: 24px; height: 24px;
+      border-radius: 50%; background: rgba(0,0,0,0.75); color: #fff; border: 1px solid #334155;
+      font-size: 12px; cursor: pointer;
+    }
+
+    .tf-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    .tf-btn {
+      padding: 8px 0; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--panel2); color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .tf-btn.active {
+      background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border-color: #38bdf8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
+    }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    input, select, textarea {
+      width: 100%; background: var(--panel2); border: 1px solid var(--border);
+      color: var(--text); padding: 9px 11px; border-radius: 10px; font-size: 12.5px; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #38bdf8; }
+    .key-slot { margin-bottom: 10px; }
+    .key-input-wrap { display: flex; gap: 6px; align-items: center; }
+    .key-toggle-btn {
+      padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border-hi);
+      background: var(--panel2); color: #7dd3fc; font-size: 10.5px; font-weight: 800;
+      cursor: pointer; flex-shrink: 0;
+    }
+
+    .gen-btn {
+      width: 100%; margin-top: 12px; padding: 12px; border: none; border-radius: 12px;
+      background: var(--blue-btn); color: #041019; font-size: 12.5px; font-weight: 800;
+      letter-spacing: 0.6px; text-transform: uppercase; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
+    }
+    .gen-btn:disabled { opacity: 0.6; }
+    .status-line { font-size: 11px; color: var(--muted); margin-top: 8px; }
+
+    .ai-box {
+      background: radial-gradient(circle at 30% 40%, #0d2536, #071018 75%);
+      border: 1px solid var(--border-hi);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .ai-top { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+    .robot-stage {
+      height: 146px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.15);
+      background: rgba(4, 10, 15, 0.6); position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .progress-track { height: 3px; background: #132636; border-radius: 99px; margin: 10px 0 6px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #22d3ee, #3b82f6); transition: width 0.35s ease; }
+    .ai-step-text { font-size: 11px; color: #38bdf8; font-weight: 600; }
+    .ai-summary-box {
+      margin-top: 10px; padding: 10px; border-radius: 10px;
+      background: rgba(11, 22, 31, 0.85); border: 1px solid var(--border);
+      font-size: 12px; line-height: 1.55; color: #cbd5e1;
+    }
+    .ai-foot { font-size: 10px; color: var(--muted); margin-top: 8px; }
+
+    .sig-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .sig-left { display: flex; align-items: center; gap: 8px; }
+    .dir-badge { padding: 5px 12px; border-radius: 8px; font-size: 13px; font-weight: 900; letter-spacing: 0.5px; }
+    .SELL { background: rgba(244, 63, 94, 0.18); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.45); }
+    .BUY { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45); }
+    .WAIT { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .tf-chip { font-size: 11px; padding: 3px 8px; border-radius: 99px; background: var(--panel2); border: 1px solid var(--border); color: var(--muted); }
+    .meta-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .chip { font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 6px; background: var(--panel2); border: 1px solid var(--border); color: #94a3b8; }
+    .chip.live { color: #34d399; border-color: rgba(52, 211, 153, 0.3); }
+    .chip.winrate { color: #38bdf8; border-color: rgba(56, 189, 248, 0.35); }
+    .chip.tag { color: #93c5fd; border-color: rgba(147, 197, 253, 0.25); }
+
+    .outcome-pill {
+      font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px;
+      background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+    }
+    .outcome-pill.WIN { color: #34d399; border-color: rgba(52, 211, 153, 0.45); background: rgba(16,185,129,0.14); }
+    .outcome-pill.LOSE { color: #fb7185; border-color: rgba(244, 63, 94, 0.45); background: rgba(244,63,94,0.14); }
+
+    .sub-card {
+      background: var(--panel2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    }
+    .levels-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .lvl {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px;
+    }
+    .lvl small { font-size: 9px; font-weight: 700; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 4px; }
+    .lvl strong { font-size: 14.5px; font-weight: 800; display: block; }
+    .lvl span { font-size: 10px; color: var(--muted); margin-top: 3px; display: block; }
+
+    .trade-map { padding: 4px 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+    .map-row { display: flex; align-items: center; gap: 8px; margin: 9px 0; }
+    .map-lbl { width: 42px; color: var(--muted); font-size: 10px; }
+    .map-line { flex: 1; height: 1px; border-top: 1px dashed #294356; }
+    .map-line.solid { border-top: 1.5px solid #38bdf8; }
+    .map-val { font-weight: 700; }
+
+    .why-list { padding-left: 16px; font-size: 12px; line-height: 1.6; color: #cbd5e1; margin-bottom: 10px; }
+    .why-list li { margin-bottom: 6px; }
+    .exec-note { font-size: 12px; line-height: 1.55; color: #e2e8f0; border-top: 1px solid var(--border); padding-top: 8px; }
+    .btn-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .btn-row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+    .out-btn {
+      padding: 9px 6px; border-radius: 10px; border: 1px solid var(--border-hi);
+      background: var(--panel); color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .out-btn.win { border-color: rgba(52, 211, 153, 0.45); color: #34d399; }
+    .out-btn.lose { border-color: rgba(244, 63, 94, 0.45); color: #fb7185; }
+    .out-btn.accent { border-color: rgba(34, 211, 238, 0.45); color: #22d3ee; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(6, 13, 19, 0.96); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); align-items: end;
+      padding: 6px 4px calc(7px + env(safe-area-inset-bottom));
+    }
+    .nav-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      background: none; border: none; color: var(--muted); font-size: 10px; font-weight: 600;
+      cursor: pointer; padding: 4px 0; transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+    }
+    .nav-btn:active { transform: scale(0.92); }
+    .nav-btn .ico {
+      width: 34px; height: 28px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 15px;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-btn.nav-center {
+      transform: translateY(-7px);
+      font-weight: 800;
+    }
+    .nav-btn.nav-center .ico {
+      width: 48px; height: 40px; border-radius: 15px; font-size: 19px;
+      background: rgba(34, 211, 238, 0.14); border: 1px solid rgba(34, 211, 238, 0.45);
+      color: #7dd3fc; box-shadow: 0 6px 18px rgba(34, 211, 238, 0.22);
+    }
+    .nav-btn.active { color: #38bdf8; }
+    .nav-btn.active .ico { background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.45); }
+    .nav-btn.nav-center.active .ico {
+      background: linear-gradient(135deg, #22d3ee, #3b82f6);
+      color: #041019; border-color: #7dd3fc;
+      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.42);
+      transform: scale(1.06);
+    }
+
+    @keyframes appTabEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .view { display: none; }
+    .view.active { display: block; animation: appTabEnter 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="hamburger" onclick="switchView('more')">☰</span>
+      <span>Chart Analyzer</span>
+      <span class="top-wr-badge" id="topWinRateBadge">WR 0%</span>
+      <button class="top-user-btn" id="topUserBtn" onclick="openRegisterModal()">Register</button>
+    </div>
+    <div class="top-controls">
+      <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+      <div class="lang-pill" id="langPill">
+        <button class="active" onclick="setLang(this, 'EN')">EN</button>
+        <button onclick="setLang(this, 'KM')">ខ្មែរ</button>
+        <button onclick="setLang(this, 'ZH')">中文</button>
+        <button onclick="setLang(this, 'ID')">ID</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CENTERED COMPACT REGISTER MODAL -->
+  <div id="registerModal" class="reg-overlay">
+    <div class="reg-box">
+      <div class="reg-top-row">
+        <span class="neon-pill">REQUIRED • AUTO-SAVE</span>
+        <span class="autosave-pill" id="regAutoStatus">Auto-Save Ready</span>
+      </div>
+
+      <div class="reg-head">
+        <h2>Trader Register</h2>
+        <p>Create a structured account to unlock Chart Analyzer.</p>
+      </div>
+
+      <div class="profile-mini">
+        <div class="avatar-circle" id="regAvatar">Q</div>
+        <div style="flex:1;min-width:0;">
+          <strong style="font-size:13.5px;display:block;" id="regPreviewName">New Trader</strong>
+          <small style="font-size:10.5px;color:var(--muted);display:block;" id="regPreviewMeta">Age: - • Gender: - • Local Vault</small>
+        </div>
+        <span class="outcome-pill" id="regLockBadge">LOCKED</span>
+      </div>
+
+      <span class="field-label" style="margin-top:2px;">USERNAME *</span>
+      <input type="text" id="regUsername" placeholder="e.g. QIIQII168" oninput="handleUsernameInput()" />
+      <div class="err-inline" id="usernameDupErr">username is already</div>
+
+      <div class="row-2">
+        <div>
+          <span class="field-label">AGE</span>
+          <input type="number" id="regAge" min="13" max="100" placeholder="e.g. 22" oninput="autoSaveAccount()" />
+        </div>
+        <div>
+          <span class="field-label">GENDER</span>
+          <select id="regGender" onchange="autoSaveAccount()">
+            <option value="">Select</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <span class="field-label">PASSWORD *</span>
+      <input type="password" id="regPassword" placeholder="Min 6 chars + letter + number" oninput="autoSaveAccount()" />
+      <div class="pwd-meter-wrap">
+        <div class="pwd-bar-bg"><div class="pwd-bar-fill" id="pwdBarFill"></div></div>
+        <div class="pwd-rules" id="pwdRulesText">
+          <span id="ruleLen" class="bad">• 6+ chars</span> &nbsp;
+          <span id="ruleAlpha" class="bad">• Letter</span> &nbsp;
+          <span id="ruleNum" class="bad">• Number</span>
+        </div>
+      </div>
+
+      <button class="gen-btn" onclick="completeRegister()">REGISTER & UNLOCK APP</button>
+      <div class="status-line" id="regSavedLine" style="text-align:center;">Use a structured password (6+ chars, letter & number).</div>
+    </div>
+  </div>
+
+  <!-- VIEW 1: OVERVIEW -->
+  <div id="view-overview" class="view">
+    <div class="container">
+      <div class="page-title">Overview</div>
+      <div class="page-sub">Win rate tracker, watchlist, and live TP/SL alert status.</div>
+
+      <div class="stats-3">
+        <div class="stat-box"><small>WIN RATE</small><strong id="ovWinRate" style="color:#38bdf8;">0%</strong></div>
+        <div class="stat-box"><small>WINS</small><strong id="ovWins" style="color:#34d399;">0</strong></div>
+        <div class="stat-box"><small>LOSSES</small><strong id="ovLosses" style="color:#fb7185;">0</strong></div>
+      </div>
+
+      <div class="card">
+        <span class="sec-label">DIRECTIONAL EDGE BREAKDOWN</span>
+        <p style="font-size:12px;color:#cbd5e1;line-height:1.55;" id="ovEdgeBreakdown">
+          BUY Win Rate: 0% (0W / 0L) • SELL Win Rate: 0% (0W / 0L)
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="sec-label">TP / SL LIVE ALERT WATCHER</span>
+        <p style="font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:10px;" id="watcherStatusText">
+          Watcher: OFF — Enable to check TP1/TP2/SL hit notifications while app is open.
+        </p>
+        <div class="btn-row-2">
+          <button class="out-btn" onclick="requestNotifPermission()">Enable Notifications</button>
+          <button class="out-btn" id="toggleWatcherBtn" onclick="toggleWatcher()">Start TP/SL Watcher</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="sec-label">QUICK WATCHLIST</span>
+        <div class="watch-row">
+          <div><strong>XAUUSD</strong><small>Gold Spot • SMC / Liquidity</small></div>
+          <button class="mini-btn" onclick="quickSymbol('XAUUSD')">Analyze</button>
+        </div>
+        <div class="watch-row">
+          <div><strong>BTCUSD</strong><small>Bitcoin • HTF / LTF Structure</small></div>
+          <button class="mini-btn" onclick="quickSymbol('BTCUSD')">Analyze</button>
+        </div>
+        <div class="watch-row">
+          <div><strong>EURUSD</strong><small>Major FX • Session FVG</small></div>
+          <button class="mini-btn" onclick="quickSymbol('EURUSD')">Analyze</button>
+        </div>
+        <button class="gen-btn" onclick="switchView('analyzer')">OPEN CHART ANALYZER</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 2: TERMINAL -->
+  <div id="view-terminal" class="view">
+    <div class="container">
+      <div class="page-title">Trading Terminal</div>
+      <div class="page-sub">Auto-synced risk, lot size, and R:R planner from your signals.</div>
+
+      <div class="card">
+        <span class="sec-label">RISK & LOT SIZE CALCULATOR</span>
+        <div class="row-2">
+          <div>
+            <span class="field-label">ACCOUNT BALANCE ($)</span>
+            <input type="number" id="termBalance" value="1000" oninput="calcTerminal()" />
+          </div>
+          <div>
+            <span class="field-label">RISK PER TRADE (%)</span>
+            <input type="number" id="termRiskPct" value="1" step="0.5" oninput="syncRiskChipsAndCalc()" />
+          </div>
+        </div>
+        <div class="quick-risk-bar" id="quickRiskBar">
+          <button class="risk-chip" onclick="setQuickRisk(0.5)">0.5%</button>
+          <button class="risk-chip active" onclick="setQuickRisk(1)">1%</button>
+          <button class="risk-chip" onclick="setQuickRisk(2)">2%</button>
+          <button class="risk-chip" onclick="setQuickRisk(3)">3%</button>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <span class="field-label">ENTRY PRICE</span>
+            <input type="number" id="termEntry" step="any" placeholder="e.g. 2650.00" oninput="calcTerminal()" />
+          </div>
+          <div>
+            <span class="field-label">STOP LOSS PRICE</span>
+            <input type="number" id="termSL" step="any" placeholder="e.g. 2660.00" oninput="calcTerminal()" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div>
+            <span class="field-label">TAKE PROFIT 1</span>
+            <input type="number" id="termTP1" step="any" placeholder="e.g. 2630.00" oninput="calcTerminal()" />
+          </div>
+          <div>
+            <span class="field-label">SYMBOL</span>
+            <input type="text" id="termSym" value="XAUUSD" oninput="calcTerminal()" />
+          </div>
+        </div>
+
+        <div class="sub-card" style="margin-top:12px;">
+          <div class="levels-2x2">
+            <div class="lvl"><small>RISK AMOUNT</small><strong id="outRiskAmt" style="color:#fb7185;">$10.00</strong></div>
+            <div class="lvl"><small>PRICE DISTANCE</small><strong id="outDist">-</strong></div>
+            <div class="lvl"><small>EST. LOT (STD)</small><strong id="outLot" style="color:#38bdf8;">-</strong></div>
+            <div class="lvl"><small>R:R TO TP1</small><strong id="outRR" style="color:#34d399;">-</strong></div>
+          </div>
+        </div>
+
+        <div class="btn-row" style="grid-template-columns:1fr 1fr;">
+          <button class="out-btn" onclick="copyTerminalOrder()">Copy Order</button>
+          <button class="out-btn accent" onclick="saveTerminalToSignals()">Save to Signals</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 3: CHART ANALYZER -->
+  <div id="view-analyzer" class="view active">
+    <div class="container">
+      <div class="page-title" id="tTitle">Chart Analyzer</div>
+      <div class="page-sub" id="tSub">Multi-TF SMC confluence, auto risk sizing, and win tracking.</div>
+
+      <div class="card">
+        <div class="sec-row">
+          <span class="sec-label">MULTI-TF AI CHART ANALYZER</span>
+          <button class="mini-btn" onclick="resetAnalyzerInputs()">Reset Inputs</button>
+        </div>
+
+        <span class="field-label">ENTRY CHART SCREENSHOT (LTF)</span>
+        <div class="dropzone" onclick="document.getElementById('entryFile').click()">
+          <input type="file" id="entryFile" accept="image/*" hidden onchange="loadImg(event, 'entry')" />
+          <div id="entryPlaceholder">
+            <div class="up-icon" style="margin:0 auto 8px;">↑</div>
+            <p>Tap to select Entry chart screenshot<br/>(M5 / M15 / H1 / H4)</p>
+          </div>
+          <div class="preview-wrap" id="entryPrevWrap">
+            <img id="entryPrevImg" alt="Entry Chart" />
+            <button class="clear-img" onclick="clearImg(event, 'entry')">✕</button>
+          </div>
+        </div>
+
+        <span class="field-label">HIGHER TIMEFRAME SCREENSHOT (HTF CONFLUENCE)</span>
+        <div class="dropzone small" onclick="document.getElementById('htfFile').click()">
+          <input type="file" id="htfFile" accept="image/*" hidden onchange="loadImg(event, 'htf')" />
+          <div id="htfPlaceholder">
+            <div class="up-icon" style="margin:0 auto 6px;">↑</div>
+            <p>Attach HTF screenshot (H4/D1) for stronger trend & liquidity alignment</p>
+          </div>
+          <div class="preview-wrap" id="htfPrevWrap">
+            <img id="htfPrevImg" alt="HTF Chart" />
+            <button class="clear-img" onclick="clearImg(event, 'htf')">✕</button>
+          </div>
+        </div>
+
+        <span class="field-label">TIMEFRAME OF THE ENTRY CHART</span>
+        <div class="tf-grid" id="tfGrid">
+          <button class="tf-btn" onclick="pickTF(this,'M5')">M5</button>
+          <button class="tf-btn active" onclick="pickTF(this,'M15')">M15</button>
+          <button class="tf-btn" onclick="pickTF(this,'M30')">M30</button>
+          <button class="tf-btn" onclick="pickTF(this,'H1')">H1</button>
+          <button class="tf-btn" onclick="pickTF(this,'H4')">H4</button>
+          <button class="tf-btn" onclick="pickTF(this,'D1')">D1</button>
+          <button class="tf-btn" onclick="pickTF(this,'W1')">W1</button>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <span class="field-label">SYMBOL</span>
+            <input type="text" id="symbolInput" value="XAUUSD" />
+          </div>
+          <div>
+            <span class="field-label">MACRO TF</span>
+            <select id="macroTfInput">
+              <option value="H1">H1</option>
+              <option value="H4" selected>H4</option>
+              <option value="D1">D1</option>
+              <option value="W1">W1</option>
+            </select>
+          </div>
+        </div>
+
+        <span class="field-label">PRICE (OPTIONAL)</span>
+        <input type="text" id="priceInput" placeholder="e.g. 2652.40" />
+
+        <span class="field-label">NOTES FOR THE AI (OPTIONAL)</span>
+        <textarea id="notesInput" rows="2" placeholder="Example: London session sweep, high-impact news in 20m"></textarea>
+
+        <button class="gen-btn" id="genBtn" onclick="runAnalysis()">RUN MULTI-TF CONFLUENCE SIGNAL</button>
+        <div class="status-line" id="statusLine">Done - ready for multi-TF analysis.</div>
+
+        <div class="ai-box">
+          <div class="ai-top">
+            <span>SMC CONFLUENCE ENGINE</span>
+            <span id="aiRightLabel">Watching XAUUSD</span>
+          </div>
+          <div class="robot-stage">
+            <svg width="260" height="125" viewBox="0 0 260 125">
+              <rect x="24" y="34" width="64" height="52" rx="14" fill="none" stroke="#38bdf8" stroke-width="3"/>
+              <line x1="56" y1="20" x2="56" y2="34" stroke="#38bdf8" stroke-width="3"/>
+              <circle cx="56" cy="16" r="5" fill="#22d3ee"/>
+              <circle cx="43" cy="56" r="6" fill="#38bdf8"/>
+              <circle cx="69" cy="56" r="6" fill="#38bdf8"/>
+              <rect x="42" y="70" width="28" height="4" rx="2" fill="#38bdf8"/>
+              <path d="M98 62 L126 62 M118 54 L126 62 L118 70" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <line x1="142" y1="18" x2="142" y2="108" stroke="#1e3a52" stroke-width="1.5"/>
+              <text x="148" y="24" fill="#6e8ca0" font-size="9" font-weight="700">BOS</text>
+              <line x1="192" y1="18" x2="192" y2="108" stroke="#1e3a52" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <text x="198" y="24" fill="#38bdf8" font-size="9" font-weight="700">FVG</text>
+              <rect x="148" y="74" width="12" height="32" rx="3" fill="#0ea5e9" opacity="0.55"/>
+              <rect x="166" y="60" width="12" height="46" rx="3" fill="#0ea5e9" opacity="0.75"/>
+              <rect x="184" y="48" width="12" height="58" rx="3" fill="#38bdf8"/>
+              <rect x="202" y="38" width="12" height="68" rx="3" fill="#22d3ee"/>
+              <rect x="220" y="30" width="12" height="76" rx="3" fill="#38bdf8"/>
+            </svg>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progFill" style="width:100%;"></div></div>
+          <div class="ai-step-text" id="aiStepText">Watching HTF bias + LTF structure...</div>
+          <div class="ai-summary-box" id="aiSummaryBox">
+            Upload Entry + HTF chart screenshots above and tap <strong>RUN MULTI-TF CONFLUENCE SIGNAL</strong> to verify HTF trend, Liquidity Sweep, BOS/CHoCH, Order Block, and FVG before placing a trade.
+          </div>
+          <div class="ai-foot">Multi-timeframe SMC confluence structure. Not financial advice.</div>
+        </div>
+      </div>
+
+      <div class="card" id="resultCard" style="display:none;">
+        <div class="sig-top">
+          <div class="sig-left">
+            <span class="dir-badge SELL" id="resDir">SELL</span>
+            <strong style="font-size:17px;" id="resSym">XAUUSD</strong>
+            <span class="tf-chip" id="resTf">M15</span>
+          </div>
+          <strong style="font-size:16px;" id="resCurPrice">-</strong>
+        </div>
+
+        <div class="meta-chips">
+          <span class="chip live">MULTI-TF SYNC</span>
+          <span class="chip winrate" id="resWinRate">WIN RATE 68%</span>
+          <span class="chip" id="resConf">CONFLUENCE 78/100</span>
+          <span class="chip" id="resType">LIMIT</span>
+          <span class="chip tag" id="resTfPair">HTF H4 + LTF M15</span>
+        </div>
+
+        <div class="sub-card">
+          <span class="sec-label">SMC STRUCTURE & CONFLUENCE CHECKLIST</span>
+          <div class="smc-grid">
+            <div class="smc-pill"><small>LIQUIDITY SWEEP</small><strong id="smcSweep">-</strong></div>
+            <div class="smc-pill"><small>BOS / CHoCH</small><strong id="smcShift">-</strong></div>
+            <div class="smc-pill"><small>ORDER BLOCK (OB)</small><strong id="smcOB">-</strong></div>
+            <div class="smc-pill"><small>FAIR VALUE GAP (FVG)</small><strong id="smcFVG">-</strong></div>
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <span class="sec-label" id="resBiasTitle">MACRO BIAS - HTF H4</span>
+          <p style="font-size:12.5px;line-height:1.55;color:#cbd5e1;" id="resBiasText"></p>
+        </div>
+
+        <div class="sub-card">
+          <span class="sec-label" id="resTrigTitle">ENTRY TRIGGER - LTF M15</span>
+          <div class="levels-2x2">
+            <div class="lvl">
+              <small>ENTRY</small>
+              <strong id="resEntry">-</strong>
+              <span id="resOrderType">LIMIT</span>
+            </div>
+            <div class="lvl">
+              <small>STOP LOSS</small>
+              <strong style="color:#fb7185;" id="resSL">-</strong>
+              <span id="resRR">R:R 1:2.00 to TP1</span>
+            </div>
+            <div class="lvl">
+              <small>TAKE PROFIT 1</small>
+              <strong style="color:#34d399;" id="resTP1">-</strong>
+            </div>
+            <div class="lvl">
+              <small>TAKE PROFIT 2</small>
+              <strong style="color:#34d399;" id="resTP2">-</strong>
+            </div>
+          </div>
+          <button class="gen-btn" style="margin-top:10px;padding:10px;" onclick="sendSignalToTerminal()">AUTO-CALC LOT & RISK IN TERMINAL</button>
+        </div>
+
+        <div class="sub-card">
+          <span class="sec-label">TRADE MAP</span>
+          <div class="trade-map">
+            <div class="map-row"><span class="map-lbl">SL</span><div class="map-line"></div><span class="map-val" style="color:#fb7185;" id="mapSL">-</span></div>
+            <div class="map-row"><span class="map-lbl">ENTRY</span><div class="map-line solid"></div><span class="map-val" style="color:#38bdf8;" id="mapEntry">-</span></div>
+            <div class="map-row"><span class="map-lbl">TP1</span><div class="map-line"></div><span class="map-val" style="color:#34d399;" id="mapTP1">-</span></div>
+            <div class="map-row"><span class="map-lbl">TP2</span><div class="map-line"></div><span class="map-val" style="color:#34d399;" id="mapTP2">-</span></div>
+          </div>
+          <p style="font-size:11px;color:var(--muted);margin-top:6px;" id="resValid">LIMIT order - cancel the idea if price reaches TP1 before the entry fills.</p>
+        </div>
+
+        <div class="sub-card">
+          <span class="sec-label">WHY & EXECUTION DISCIPLINE</span>
+          <ul class="why-list" id="resWhyList"></ul>
+          <p class="exec-note" id="resActionNote"></p>
+        </div>
+
+        <div class="btn-row">
+          <button class="out-btn" onclick="copyReport()">Copy text</button>
+          <button class="out-btn accent" onclick="saveSignal()">Save Signal</button>
+          <button class="out-btn" onclick="toggleDetails()">Details</button>
+        </div>
+        <div id="detailsBox" style="display:none;margin-top:8px;" class="sub-card">
+          <p style="font-size:11.5px;color:#94a3b8;" id="resDetailsText"></p>
+        </div>
+        <p style="font-size:10px;color:var(--muted);margin-top:10px;line-height:1.4;">
+          An AI reading of a screenshot can be wrong. It is not financial advice. Use a small size and always keep the stop loss.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 4: SAVED SIGNALS (FILTER + WIN / LOSE + LOAD + DELETE) -->
+  <div id="view-signals" class="view">
+    <div class="container">
+      <div class="page-title">Saved Signals</div>
+      <div class="page-sub" id="sigWinSummary">Win Rate: 0% (0W / 0L)</div>
+
+      <div class="filter-bar" id="signalFilterBar">
+        <button class="filter-btn active" id="filter-ALL" onclick="setSignalFilter('ALL')">ALL</button>
+        <button class="filter-btn" id="filter-OPEN" onclick="setSignalFilter('OPEN')">OPEN</button>
+        <button class="filter-btn" id="filter-WIN" onclick="setSignalFilter('WIN')">WIN</button>
+        <button class="filter-btn" id="filter-LOSE" onclick="setSignalFilter('LOSE')">LOSE</button>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+        <button class="mini-btn" onclick="clearFilteredSignals()">Clear Filtered</button>
+      </div>
+
+      <div id="savedList"></div>
+    </div>
+  </div>
+
+  <!-- VIEW 5: SETTING -->
+  <div id="view-more" class="view">
+    <div class="container">
+      <div class="page-title">Setting</div>
+      <div class="page-sub">Creator info, Telegram supporter, and trader account.</div>
+
+      <div class="creator-card">
+        <span class="neon-pill" style="margin-bottom:10px;display:inline-block;">CREATOR & TELEGRAM SUPPORTER</span>
+        <div class="creator-row">
+          <div class="creator-avatar">Q</div>
+          <div style="flex:1;min-width:0;">
+            <strong style="font-size:15px;display:block;">QIIQII168</strong>
+            <small style="font-size:11.5px;color:#22d3ee;font-weight:700;display:block;">Telegram Supporter: @qiiqii168</small>
+            <small style="font-size:10.5px;color:var(--muted);display:block;">Chart Analyzer • SMC & AI Signal Hub</small>
+          </div>
+        </div>
+        <div class="btn-row-2" style="margin-top:12px;">
+          <a class="tg-link-btn" href="https://t.me/qiiqii168" target="_blank" rel="noopener">✈ Chat @qiiqii168</a>
+          <button class="out-btn" onclick="copySupporterHandle()">Copy @qiiqii168</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="sec-label">TRADER ACCOUNT</span>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;" id="moreAccSummary">No account saved yet.</p>
+        <div class="btn-row-2">
+          <button class="out-btn" onclick="openRegisterModal()">Edit Profile</button>
+          <button class="out-btn lose" onclick="clearAccount()">Reset Account</button>
+        </div>
+      </div>
+
+      <div class="card" id="ownerApiCard" style="display:none;">
+        <span class="sec-label">OWNER ONLY • GEMINI VISION API KEYS (1 - 4)</span>
+
+        <div class="key-slot">
+          <span class="field-label" style="margin-top:4px;">API KEY 1 (PRIMARY)</span>
+          <div class="key-input-wrap">
+            <input type="password" id="apiKey1" placeholder="AIzaSy... (Key 1)" />
+            <button type="button" class="key-toggle-btn" onclick="toggleKeyVis('apiKey1', this)">Show</button>
+          </div>
+        </div>
+
+        <div class="key-slot">
+          <span class="field-label" style="margin-top:4px;">API KEY 2 (BACKUP)</span>
+          <div class="key-input-wrap">
+            <input type="password" id="apiKey2" placeholder="AIzaSy... (Key 2)" />
+            <button type="button" class="key-toggle-btn" onclick="toggleKeyVis('apiKey2', this)">Show</button>
+          </div>
+        </div>
+
+        <div class="key-slot">
+          <span class="field-label" style="margin-top:4px;">API KEY 3 (BACKUP)</span>
+          <div class="key-input-wrap">
+            <input type="password" id="apiKey3" placeholder="AIzaSy... (Key 3)" />
+            <button type="button" class="key-toggle-btn" onclick="toggleKeyVis('apiKey3', this)">Show</button>
+          </div>
+        </div>
+
+        <div class="key-slot">
+          <span class="field-label" style="margin-top:4px;">API KEY 4 (BACKUP)</span>
+          <div class="key-input-wrap">
+            <input type="password" id="apiKey4" placeholder="AIzaSy... (Key 4)" />
+            <button type="button" class="key-toggle-btn" onclick="toggleKeyVis('apiKey4', this)">Show</button>
+          </div>
+        </div>
+
+        <span class="sec-label" style="margin-top:14px;">OWNER ONLY • LIVE PRICE API (FOR TP / SL ALERTS)</span>
+        <div class="key-slot">
+          <span class="field-label" style="margin-top:4px;">TWELVE DATA API KEY (OPTIONAL)</span>
+          <div class="key-input-wrap">
+            <input type="password" id="tdApiKey" placeholder="Twelve Data API key for live TP/SL checks" />
+            <button type="button" class="key-toggle-btn" onclick="toggleKeyVis('tdApiKey', this)">Show</button>
+          </div>
+        </div>
+
+        <button class="gen-btn" onclick="saveKeys()">SAVE ALL KEYS</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn" id="nav-overview" onclick="switchView('overview')"><div class="ico">⊞</div><span>Overview</span></button>
+    <button class="nav-btn" id="nav-terminal" onclick="switchView('terminal')"><div class="ico">▤</div><span>Terminal</span></button>
+    <button class="nav-btn nav-center active" id="nav-analyzer" onclick="switchView('analyzer')"><div class="ico">📷</div><span>Analyzer</span></button>
+    <button class="nav-btn" id="nav-signals" onclick="switchView('signals')"><div class="ico">〰</div><span>Signals</span></button>
+    <button class="nav-btn" id="nav-more" onclick="switchView('more')"><div class="ico">⚙</div><span>Setting</span></button>
+  </div>
+
+  <script>
+    const OWNER_USERNAME = 'QiiXiiqq';
+    const TAKEN_USERNAMES_KEY = 'chart_taken_usernames';
+
+    (function(){
+      function buildPngIconDataUrl(size) {
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext('2d');
+        const pad = Math.round(size * 0.06);
+        const r = Math.round(size * 0.22);
+
+        ctx.fillStyle = '#060d13';
+        ctx.fillRect(0, 0, size, size);
+
+        ctx.fillStyle = '#0b161f';
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = Math.max(4, Math.round(size * 0.02));
+        ctx.beginPath();
+        ctx.roundRect(pad, pad, size - pad * 2, size - pad * 2, r);
+        ctx.fill();
+        ctx.stroke();
+
+        const grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, '#22d3ee');
+        grad.addColorStop(1, '#3b82f6');
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = Math.max(8, Math.round(size * 0.055));
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(size * 0.22, size * 0.66);
+        ctx.lineTo(size * 0.40, size * 0.48);
+        ctx.lineTo(size * 0.54, size * 0.58);
+        ctx.lineTo(size * 0.78, size * 0.30);
+        ctx.stroke();
+
+        ctx.fillStyle = '#22d3ee';
+        ctx.beginPath();
+        ctx.arc(size * 0.78, size * 0.30, Math.max(6, size * 0.045), 0, Math.PI * 2);
+        ctx.fill();
+
+        return c.toDataURL('image/png');
+      }
+
+      const png180 = buildPngIconDataUrl(180);
+      const png512 = buildPngIconDataUrl(512);
+      document.getElementById('appleIconLink').href = png180;
+      const manifest = {
+        name: 'Chart Analyzer', short_name: 'Chart Analyzer', start_url: './',
+        display: 'standalone', background_color: '#060d13', theme_color: '#060d13',
+        icons: [
+          { src: png180, sizes: '180x180', type: 'image/png' },
+          { src: png512, sizes: '512x512', type: 'image/png' }
+        ]
+      };
+      document.getElementById('manifestLink').href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], {type:'application/json'}));
+    })();
+
+    let entryImg = null, htfImg = null, selectedTF = 'M15', currentLang = 'EN', lastReport = null;
+    let watcherTimer = null;
+    let currentSignalFilter = 'ALL';
+
+    function toggleKeyVis(inputId, btn) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      if (el.type === 'password') {
+        el.type = 'text';
+        btn.innerText = 'Hide';
+      } else {
+        el.type = 'password';
+        btn.innerText = 'Show';
+      }
+    }
+
+    function setQuickRisk(pct) {
+      document.getElementById('termRiskPct').value = pct;
+      syncRiskChipsAndCalc();
+    }
+
+    function syncRiskChipsAndCalc() {
+      const val = parseFloat(document.getElementById('termRiskPct').value);
+      document.querySelectorAll('#quickRiskBar .risk-chip').forEach(btn => {
+        const chipVal = parseFloat(btn.innerText);
+        btn.classList.toggle('active', !isNaN(val) && Math.abs(val - chipVal) < 0.001);
+      });
+      calcTerminal();
+    }
+
+    function resetAnalyzerInputs() {
+      clearImg({ stopPropagation: () => {} }, 'entry');
+      clearImg({ stopPropagation: () => {} }, 'htf');
+      document.getElementById('priceInput').value = '';
+      document.getElementById('notesInput').value = '';
+      document.getElementById('statusLine').innerText = 'Inputs reset - ready for next setup.';
+    }
+
+    function getTakenUsernames() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(TAKEN_USERNAMES_KEY) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch(e) {
+        return [];
+      }
+    }
+
+    function addTakenUsername(uname) {
+      const clean = (uname || '').trim().toLowerCase();
+      if (!clean) return;
+      const list = getTakenUsernames();
+      if (!list.includes(clean)) {
+        list.push(clean);
+        localStorage.setItem(TAKEN_USERNAMES_KEY, JSON.stringify(list));
+      }
+    }
+
+    function removeTakenUsername(uname) {
+      const clean = (uname || '').trim().toLowerCase();
+      if (!clean) return;
+      const filtered = getTakenUsernames().filter(x => x !== clean);
+      localStorage.setItem(TAKEN_USERNAMES_KEY, JSON.stringify(filtered));
+    }
+
+    function isUsernameTaken(uname) {
+      const clean = (uname || '').trim().toLowerCase();
+      if (!clean) return false;
+      const curAcc = getSavedAccount();
+      const curName = curAcc && curAcc.username ? curAcc.username.trim().toLowerCase() : '';
+      if (curName && clean === curName) return false;
+      return getTakenUsernames().includes(clean);
+    }
+
+    function updateDuplicateUsernameUI(uname) {
+      const inputEl = document.getElementById('regUsername');
+      const errEl = document.getElementById('usernameDupErr');
+      const dup = isUsernameTaken(uname);
+      if (dup) {
+        inputEl.classList.add('input-err');
+        errEl.innerText = 'username is already';
+        errEl.classList.add('show');
+      } else {
+        inputEl.classList.remove('input-err');
+        errEl.classList.remove('show');
+      }
+      return dup;
+    }
+
+    function handleUsernameInput() {
+      const uname = document.getElementById('regUsername').value.trim();
+      updateDuplicateUsernameUI(uname);
+      autoSaveAccount();
+    }
+
+    function isOwnerUser(acc) {
+      return !!(acc && acc.username && acc.username.trim() === OWNER_USERNAME);
+    }
+
+    function applyOwnerVisibility(acc) {
+      const ownerCard = document.getElementById('ownerApiCard');
+      if (!ownerCard) return;
+      ownerCard.style.display = isOwnerUser(acc) ? 'block' : 'none';
+    }
+
+    function checkPasswordPolicy(pwd) {
+      const val = pwd || '';
+      const hasLen = val.length >= 6;
+      const hasAlpha = /[A-Za-z]/.test(val);
+      const hasNum = /[0-9]/.test(val);
+      return { hasLen, hasAlpha, hasNum, valid: hasLen && hasAlpha && hasNum };
+    }
+
+    function updatePasswordMeter(pwd) {
+      const st = checkPasswordPolicy(pwd);
+      const score = (st.hasLen ? 1 : 0) + (st.hasAlpha ? 1 : 0) + (st.hasNum ? 1 : 0);
+      const fill = document.getElementById('pwdBarFill');
+      if (!fill) return;
+      fill.style.width = (score / 3 * 100) + '%';
+      fill.style.background = score === 3 ? '#34d399' : (score === 2 ? '#fbbf24' : '#fb7185');
+
+      const elLen = document.getElementById('ruleLen');
+      const elAlpha = document.getElementById('ruleAlpha');
+      const elNum = document.getElementById('ruleNum');
+      if (elLen) elLen.className = st.hasLen ? 'ok' : 'bad';
+      if (elAlpha) elAlpha.className = st.hasAlpha ? 'ok' : 'bad';
+      if (elNum) elNum.className = st.hasNum ? 'ok' : 'bad';
+    }
+
+    function copySupporterHandle() {
+      navigator.clipboard.writeText('@qiiqii168');
+      alert('Copied @qiiqii168');
+    }
+
+    function getSavedKeys() {
+      try {
+        const arr = JSON.parse(localStorage.getItem('chart_analyzer_keys') || '[]');
+        if (Array.isArray(arr) && arr.length) return arr;
+      } catch(e){}
+      const legacy = localStorage.getItem('chart_analyzer_key');
+      return legacy ? [legacy] : [];
+    }
+
+    function getSavedAccount() {
+      try {
+        return JSON.parse(localStorage.getItem('chart_trader_account') || 'null');
+      } catch(e){
+        return null;
+      }
+    }
+
+    function isAccountValid(acc) {
+      if (!acc || !acc.username || acc.username.trim().length < 2) return false;
+      if (isUsernameTaken(acc.username)) return false;
+      return checkPasswordPolicy(acc.password).valid;
+    }
+
+    function openRegisterModal() {
+      const acc = getSavedAccount();
+      const uname = acc ? (acc.username || '') : '';
+      updatePasswordMeter(acc ? acc.password : '');
+      updateDuplicateUsernameUI(uname);
+      document.getElementById('registerModal').classList.add('active');
+      document.body.classList.add('locked');
+    }
+
+    function closeRegisterModalIfValid() {
+      const acc = getSavedAccount();
+      if (!isAccountValid(acc)) {
+        openRegisterModal();
+        return false;
+      }
+      document.getElementById('registerModal').classList.remove('active');
+      document.body.classList.remove('locked');
+      return true;
+    }
+
+    function loadSavedAccount() {
+      const acc = getSavedAccount();
+      if (!acc) {
+        refreshAccountUI(null);
+        updatePasswordMeter('');
+        applyOwnerVisibility(null);
+        updateDuplicateUsernameUI('');
+        return null;
+      }
+      document.getElementById('regUsername').value = acc.username || '';
+      document.getElementById('regAge').value = acc.age || '';
+      document.getElementById('regGender').value = acc.gender || '';
+      document.getElementById('regPassword').value = acc.password || '';
+      refreshAccountUI(acc);
+      updatePasswordMeter(acc.password || '');
+      applyOwnerVisibility(acc);
+      updateDuplicateUsernameUI(acc.username || '');
+      return acc;
+    }
+
+    function refreshAccountUI(acc) {
+      const uname = (acc && acc.username) ? acc.username.trim() : '';
+      const age = (acc && acc.age) ? String(acc.age).trim() : '';
+      const gender = (acc && acc.gender) ? acc.gender.trim() : '';
+      const valid = isAccountValid(acc);
+      const owner = isOwnerUser(acc);
+
+      document.getElementById('regAvatar').innerText = (uname ? uname[0] : 'Q').toUpperCase();
+      document.getElementById('regPreviewName').innerText = uname || 'New Trader';
+      document.getElementById('regPreviewMeta').innerText = `Age: ${age || '-'} • Gender: ${gender || '-'} • Local Vault`;
+      document.getElementById('topUserBtn').innerText = uname || 'Register';
+
+      const badge = document.getElementById('regLockBadge');
+      badge.innerText = valid ? (owner ? 'OWNER' : 'VERIFIED') : 'LOCKED';
+      badge.className = valid ? 'outcome-pill WIN' : 'outcome-pill';
+
+      document.getElementById('moreAccSummary').innerText = uname
+        ? `Account: ${uname} (Age: ${age || '-'}, Gender: ${gender || '-'})`
+        : 'No account saved yet.';
+    }
+
+    function autoSaveAccount() {
+      const uname = document.getElementById('regUsername').value.trim();
+      const dup = updateDuplicateUsernameUI(uname);
+      const acc = {
+        username: uname,
+        age: document.getElementById('regAge').value.trim(),
+        gender: document.getElementById('regGender').value.trim(),
+        password: document.getElementById('regPassword').value
+      };
+      localStorage.setItem('chart_trader_account', JSON.stringify(acc));
+      refreshAccountUI(acc);
+      updatePasswordMeter(acc.password);
+      applyOwnerVisibility(acc);
+      const now = new Date().toLocaleTimeString();
+      document.getElementById('regAutoStatus').innerText = dup ? 'Duplicate Name' : ('Auto-saved ' + now);
+      document.getElementById('regSavedLine').innerText = dup
+        ? 'username is already'
+        : (isAccountValid(acc)
+            ? 'Password valid & auto-saved at ' + now + '.'
+            : 'Password needs 6+ chars, at least 1 letter & 1 number.');
+    }
+
+    function completeRegister() {
+      const uname = document.getElementById('regUsername').value.trim();
+      if (!uname || uname.length < 2) {
+        return alert('សូមបញ្ចូល Username យ៉ាងតិច ២ តួអក្សរ។');
+      }
+      if (updateDuplicateUsernameUI(uname)) {
+        return alert('username is already');
+      }
+      const pwd = document.getElementById('regPassword').value;
+      const pol = checkPasswordPolicy(pwd);
+      if (!pol.valid) {
+        return alert('Password ត្រូវមានយ៉ាងតិច ៦ តួអក្សរ មានទាំងអក្សរ (A-Z / a-z) និងលេខ (0-9)។');
+      }
+
+      addTakenUsername(uname);
+      autoSaveAccount();
+      const acc = getSavedAccount();
+      applyOwnerVisibility(acc);
+      closeRegisterModalIfValid();
+      switchView('analyzer');
+    }
+
+    function clearAccount() {
+      const prev = getSavedAccount();
+      if (prev && prev.username) {
+        removeTakenUsername(prev.username);
+      }
+      localStorage.removeItem('chart_trader_account');
+      document.getElementById('regUsername').value = '';
+      document.getElementById('regAge').value = '';
+      document.getElementById('regGender').value = '';
+      document.getElementById('regPassword').value = '';
+      refreshAccountUI(null);
+      updatePasswordMeter('');
+      applyOwnerVisibility(null);
+      updateDuplicateUsernameUI('');
+      document.getElementById('regAutoStatus').innerText = 'Reset';
+      document.getElementById('regSavedLine').innerText = 'Account reset. Registration required.';
+      openRegisterModal();
+    }
+
+    window.onload = () => {
+      const keys = getSavedKeys();
+      for (let i = 1; i <= 4; i++) {
+        if (keys[i - 1]) document.getElementById('apiKey' + i).value = keys[i - 1];
+      }
+      const td = localStorage.getItem('chart_td_key');
+      if (td) document.getElementById('tdApiKey').value = td;
+      const acc = loadSavedAccount();
+      renderSaved();
+      updateWinStats();
+      syncRiskChipsAndCalc();
+
+      if (!isAccountValid(acc)) {
+        openRegisterModal();
+      } else {
+        closeRegisterModalIfValid();
+      }
+    };
+
+    function playAlertSound() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+      } catch(e){}
+    }
+
+    function sendAlert(title, body) {
+      playAlertSound();
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification(title, { body });
+      }
+      alert(title + '\n' + body);
+    }
+
+    async function requestNotifPermission() {
+      if (!closeRegisterModalIfValid()) return;
+      if (!('Notification' in window)) return alert('Browser does not support notifications.');
+      const perm = await Notification.requestPermission();
+      alert('Notification permission: ' + perm);
+    }
+
+    function toggleWatcher() {
+      if (!closeRegisterModalIfValid()) return;
+      if (watcherTimer) {
+        clearInterval(watcherTimer);
+        watcherTimer = null;
+        document.getElementById('toggleWatcherBtn').innerText = 'Start TP/SL Watcher';
+        document.getElementById('watcherStatusText').innerText = 'Watcher: OFF — Enable to check TP1/TP2/SL hit notifications while app is open.';
+        return;
+      }
+      const tdKey = localStorage.getItem('chart_td_key');
+      if (!tdKey) {
+        alert('Live price alert key is managed by Owner.');
+        return;
+      }
+      document.getElementById('toggleWatcherBtn').innerText = 'Stop TP/SL Watcher';
+      document.getElementById('watcherStatusText').innerText = 'Watcher: ON — Checking TP1/TP2/SL every 30s...';
+      checkLiveTpSl(tdKey);
+      watcherTimer = setInterval(() => checkLiveTpSl(tdKey), 30000);
+    }
+
+    function parseNum(v) {
+      if (!v) return NaN;
+      const n = parseFloat(String(v).replace(/[^0-9.-]/g, ''));
+      return isNaN(n) ? NaN : n;
+    }
+
+    async function checkLiveTpSl(tdKey) {
+      const list = JSON.parse(localStorage.getItem('saved_chart_signals') || '[]');
+      const openTrades = list.filter(s => !s.outcome || s.outcome === 'OPEN');
+      if (!openTrades.length) return;
+
+      for (let i = 0; i < openTrades.length; i++) {
+        const trade = openTrades[i];
+        const symClean = (trade.sym || '').replace('/', '').toUpperCase();
+        try {
+          const r = await fetch(`https://api.twelvedata.com/price?symbol=${encodeURIComponent(symClean)}&apikey=${encodeURIComponent(tdKey)}`);
+          const d = await r.json();
+          const cur = parseFloat(d.price);
+          if (isNaN(cur)) continue;
+
+          const sl = parseNum(trade.sl);
+          const tp1 = parseNum(trade.tp1);
+          const tp2 = parseNum(trade.tp2);
+          const isBuy = trade.direction === 'BUY';
+
+          let hit = null;
+          if (isBuy) {
+            if (!isNaN(tp2) && cur >= tp2) hit = { outcome: 'WIN', msg: `TP2 (${tp2}) hit at ${cur}` };
+            else if (!isNaN(tp1) && cur >= tp1) hit = { outcome: 'WIN', msg: `TP1 (${tp1}) hit at ${cur}` };
+            else if (!isNaN(sl) && cur <= sl) hit = { outcome: 'LOSE', msg: `SL (${sl}) hit at ${cur}` };
+          } else {
+            if (!isNaN(tp2) && cur <= tp2) hit = { outcome: 'WIN', msg: `TP2 (${tp2}) hit at ${cur}` };
+            else if (!isNaN(tp1) && cur <= tp1) hit = { outcome: 'WIN', msg: `TP1 (${tp1}) hit at ${cur}` };
+            else if (!isNaN(sl) && cur >= sl) hit = { outcome: 'LOSE', msg: `SL (${sl}) hit at ${cur}` };
+          }
+
+          if (hit) {
+            setSignalOutcomeById(trade.id, hit.outcome);
+            sendAlert(`${hit.outcome}: ${trade.direction} ${trade.sym}`, hit.msg);
+          }
+        } catch(e){}
+      }
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('light');
+      document.getElementById('themeBtn').innerText = document.body.classList.contains('light') ? '☀️' : '🌙';
+    }
+
+    function setLang(btn, lang) {
+      document.querySelectorAll('#langPill button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentLang = lang;
+      const titles = {
+        EN: ['Chart Analyzer', 'Multi-TF SMC confluence, auto risk sizing, and win tracking.'],
+        KM: ['កម្មវិធីវិភាគក្រាហ្វ', 'វិភាគ Multi-TF SMC, គណនា Risk/Lot ស្វ័យប្រវត្តិ និងតាមដាន Win/Lose។'],
+        ZH: ['图表分析器', '多周期 SMC 共振、自动仓位计算与胜率追踪。'],
+        ID: ['Analis Grafik', 'Konfluensi SMC multi-TF, ukuran lot otomatis, dan pelacakan win rate.']
+      };
+      document.getElementById('tTitle').innerText = titles[lang][0];
+      document.getElementById('tSub').innerText = titles[lang][1];
+    }
+
+    function switchView(v) {
+      if (!closeRegisterModalIfValid()) return;
+      applyOwnerVisibility(getSavedAccount());
+      document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('view-' + v);
+      if (target) target.classList.add('active');
+      const nav = document.getElementById('nav-' + v);
+      if (nav) nav.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (v === 'overview') updateWinStats();
+      if (v === 'signals') renderSaved();
+    }
+
+    function quickSymbol(sym) {
+      if (!closeRegisterModalIfValid()) return;
+      document.getElementById('symbolInput').value = sym;
+      document.getElementById('aiRightLabel').innerText = 'Watching ' + sym;
+      switchView('analyzer');
+    }
+
+    function updateWinStats() {
+      const list = JSON.parse(localStorage.getItem('saved_chart_signals') || '[]');
+      const wins = list.filter(x => x.outcome === 'WIN').length;
+      const losses = list.filter(x => x.outcome === 'LOSE').length;
+      const totalWL = wins + losses;
+      const wr = totalWL > 0 ? Math.round((wins / totalWL) * 100) : 0;
+
+      const buyW = list.filter(x => x.direction === 'BUY' && x.outcome === 'WIN').length;
+      const buyL = list.filter(x => x.direction === 'BUY' && x.outcome === 'LOSE').length;
+      const buyWr = (buyW + buyL) > 0 ? Math.round((buyW / (buyW + buyL)) * 100) : 0;
+
+      const sellW = list.filter(x => x.direction === 'SELL' && x.outcome === 'WIN').length;
+      const sellL = list.filter(x => x.direction === 'SELL' && x.outcome === 'LOSE').length;
+      const sellWr = (sellW + sellL) > 0 ? Math.round((sellW / (sellW + sellL)) * 100) : 0;
+
+      document.getElementById('ovWinRate').innerText = wr + '%';
+      document.getElementById('ovWins').innerText = wins;
+      document.getElementById('ovLosses').innerText = losses;
+      document.getElementById('topWinRateBadge').innerText = 'WR ' + wr + '%';
+      document.getElementById('sigWinSummary').innerText = `Win Rate: ${wr}% (${wins}W / ${losses}L) • BUY ${buyWr}% • SELL ${sellWr}%`;
+      const edgeEl = document.getElementById('ovEdgeBreakdown');
+      if (edgeEl) {
+        edgeEl.innerText = `BUY Win Rate: ${buyWr}% (${buyW}W / ${buyL}L) • SELL Win Rate: ${sellWr}% (${sellW}W / ${sellL}L)`;
+      }
+    }
+
+    function extractMidPrice(val) {
+      if (!val) return NaN;
+      const matches = String(val).replace(/,/g, '').match(/-?\d+(\.\d+)?/g);
+      if (!matches || !matches.length) return NaN;
+      const nums = matches.map(Number).filter(n => !isNaN(n));
+      if (!nums.length) return NaN;
+      if (nums.length >= 2) return (nums[0] + nums[1]) / 2;
+      return nums[0];
+    }
+
+    function loadSignalDataToTerminal(sig) {
+      if (!closeRegisterModalIfValid()) return;
+      if (!sig) return;
+      const entryNum = extractMidPrice(sig.map_entry || sig.entry);
+      const slNum = extractMidPrice(sig.sl);
+      const tp1Num = extractMidPrice(sig.tp1);
+
+      if (!isNaN(entryNum)) document.getElementById('termEntry').value = entryNum;
+      if (!isNaN(slNum)) document.getElementById('termSL').value = slNum;
+      if (!isNaN(tp1Num)) document.getElementById('termTP1').value = tp1Num;
+      if (sig.sym) document.getElementById('termSym').value = sig.sym;
+
+      calcTerminal();
+      switchView('terminal');
+    }
+
+    function loadSavedSignalById(id) {
+      const list = JSON.parse(localStorage.getItem('saved_chart_signals') || '[]');
+      const found = list.find(item => item.id === id);
+      if (found) loadSignalDataToTerminal(found);
+    }
+
+    function sendSignalToTerminal() {
+      if (!lastReport) return alert('No active signal to load.');
+      loadSignalDataToTerminal(lastReport);
+    }
+
+    function calcTerminal() {
+      const bal = parseFloat(document.getElementById('termBalance').value) || 0;
+      const riskPct = parseFloat(document.getElementById('termRiskPct').value) || 0;
+      const entry = parseFloat(document.getElementById('termEntry').value);
+      const sl = parseFloat(document.getElementById('termSL').value);
+      const tp1 = parseFloat(document.getElementById('termTP1').value);
+      const sym = (document.getElementById('termSym').value || 'XAUUSD').toUpperCase();
+
+      const riskAmt = bal * (riskPct / 100);
+      document.getElementById('outRiskAmt').innerText = '$' + riskAmt.toFixed(2);
+
+      if (!isNaN(entry) && !isNaN(sl) && entry !== sl) {
+        const dist = Math.abs(entry - sl);
+        document.getElementById('outDist').innerText = dist.toFixed(2);
+        const pipFactor = sym.includes('XAU') ? 100 : (sym.includes('JPY') ? 100 : 10000);
+        const pips = Math.max(dist * pipFactor, 0.1);
+        const estLot = Math.max(riskAmt / (pips * 10), 0.01);
+        document.getElementById('outLot').innerText = estLot.toFixed(2) + ' lot';
+
+        if (!isNaN(tp1) && entry !== tp1) {
+          const reward = Math.abs(tp1 - entry);
+          document.getElementById('outRR').innerText = '1:' + (reward / dist).toFixed(2);
+        } else {
+          document.getElementById('outRR').innerText = '-';
+        }
+      } else {
+        document.getElementById('outDist').innerText = '-';
+        document.getElementById('outLot').innerText = '-';
+        document.getElementById('outRR').innerText = '-';
+      }
+    }
+
+    function copyTerminalOrder() {
+      if (!closeRegisterModalIfValid()) return;
+      const sym = document.getElementById('termSym').value || 'XAUUSD';
+      const entry = document.getElementById('termEntry').value || '-';
+      const sl = document.getElementById('termSL').value || '-';
+      const tp1 = document.getElementById('termTP1').value || '-';
+      const lot = document.getElementById('outLot').innerText;
+      const risk = document.getElementById('outRiskAmt').innerText;
+      const rr = document.getElementById('outRR').innerText;
+      const txt = `${sym} Order Plan\nEntry: ${entry}\nSL: ${sl}\nTP1: ${tp1}\nLot: ${lot} (Risk: ${risk} • ${rr})`;
+      navigator.clipboard.writeText(txt);
+      alert('Copied order plan!');
+    }
+
+    function saveTerminalToSignals() {
+      if (!closeRegisterModalIfValid()) return;
+      const sym = document.getElementById('termSym').value || 'XAUUSD';
+      const entry = parseFloat(document.getElementById('termEntry').value);
+      const sl = parseFloat(document.getElementById('termSL').value);
+      const tp1 = parseFloat(document.getElementById('termTP1').value);
+      if (isNaN(entry) || isNaN(sl)) return alert('Please enter Entry and Stop Loss first.');
+      const dir = entry > sl ? 'BUY' : 'SELL';
+      const item = {
+        id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        direction: dir, sym, tf: selectedTF, macroTf: 'H4',
+        win_rate: '68%', outcome: 'OPEN',
+        entry: entry.toString(), sl: sl.toString(),
+        tp1: isNaN(tp1) ? '-' : tp1.toString(), tp2: '-',
+        time: new Date().toLocaleString()
+      };
+      const list = JSON.parse(localStorage.getItem('saved_chart_signals') || '[]');
+      list.unshift(item);
+      localStorage.setItem('saved_chart_signals', JSON.stringify(list.slice(0, 40)));
+      renderSaved();
+      updateWinStats();
+      alert('Saved to Live Signals!');
+    }
+
+    function pickTF(btn, tf) {
+      document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedTF = tf;
+    }
+
+    function loadImg(e, slot) {
+      if (!closeRegisterModalIfValid()) return;
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const obj = { mime: file.type || 'image/jpeg', data: reader.result.split(',')[1] };
+        if (slot === 'entry') {
+          entryImg = obj;
+          document.getElementById('entryPrevImg').src = reader.result;
+          document.getElementById('entryPrevWrap').style.display = 'block';
+          document.getElementById('entryPlaceholder').style.display = 'none';
+        } else {
+          htfImg = obj;
+          document.getElementById('htfPrevImg').src = reader.result;
+          document.getElementById('htfPrevWrap').style.display = 'block';
+          document.getElementById('htfPlaceholder').style.display = 'none';
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearImg(e, slot) {
+      e.stopPropagation();
+      if (slot === 'entry') {
+        entryImg = null;
+        document.getElementById('entryFile').value = '';
+        document.getElementById('entryPrevWrap').style.display = 'none';
+        document.getElementById('entryPlaceholder').style.display = 'block';
+      } else {
+        htfImg = null;
+        document.getElementById('htfFile').value = '';
+        document.getElementById('htfPrevWrap').style.display = 'none';
+        document.getElementById('htfPlaceholder').style.display = 'block';
+      }
+    }
+
+    function saveKeys() {
+      if (!closeRegisterModalIfValid()) return;
+      if (!isOwnerUser(getSavedAccount())) {
+        return alert('Only Owner (QiiXiiqq) can manage API keys.');
+      }
+      const keys = [];
+      for (let i = 1; i <= 4; i++) {
+        const val = document.getElementById('apiKey' + i).value.trim();
+        if (val) keys.push(val);
+      }
+      const tdKey = document.getElementById('tdApiKey').value.trim();
+      localStorage.setItem('chart_td_key', tdKey);
+
+      if (!keys.length && !tdKey) return alert('Please enter at least one API Key');
+      localStorage.setItem('chart_analyzer_keys', JSON.stringify(keys));
+      alert(`Saved ${keys.length} Gemini key(s)${tdKey ? ' + Twelve Data key' : ''}!`);
+      switchView('analyzer');
+    }
+
+    function toggleDetails() {
+      const box = document.getElementById('detailsBox');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    async function callGeminiWithFallback(keys, payload) {
+      let lastErr = null;
+      for (let i = 0; i < keys.length; i++) {
+        const key = keys[i];
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${key}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (data.error) {
+            lastErr = new Error(`Key ${i + 1}: ${data.error.message}`);
+            continue;
+          }
+          return data;
+        } catch (e) {
+          lastErr = new Error(`Key ${i + 1}: ${e.message}`);
+        }
+      }
+      throw lastErr || new Error('All API keys failed.');
+    }
+
+    async function runAnalysis() {
+      if (!closeRegisterModalIfValid()) return;
+      const keys = getSavedKeys();
+      if (!keys.length) {
+        alert('API key is not configured yet.');
+        return;
+      }
+      if (!entryImg) return alert('Please upload the Entry Chart Screenshot first.');
+
+      const sym = document.getElementById('symbolInput').value.trim() || 'XAUUSD';
+      const macroTf = document.getElementById('macroTfInput').value;
+      const price = document.getElementById('priceInput').value.trim();
+      const notes = document.getElementById('notesInput').value.trim();
+
+      const btn = document.getElementById('genBtn');
+      btn.disabled = true;
+      btn.innerText = 'ANALYZING MULTI-TF...';
+      document.getElementById('aiRightLabel').innerText = 'Scanning HTF + LTF...';
+      document.getElementById('statusLine').innerText = 'AI is verifying HTF bias, liquidity sweeps, BOS/CHoCH, OB & FVG...';
+      document.getElementById('resultCard').style.display = 'none';
+      document.getElementById('detailsBox').style.display = 'none';
+
+      const steps = [
+        `Aligning ${macroTf} macro bias with ${selectedTF} entry`,
+        'Detecting liquidity sweeps & equal highs/lows',
+        'Confirming BOS / CHoCH structure shift',
+        'Locating Order Block (OB) & Fair Value Gap (FVG)',
+        'Calculating Entry, SL, TP1/TP2 & R:R plan'
+      ];
+      let idx = 0;
+      document.getElementById('progFill').style.width = '20%';
+      document.getElementById('aiStepText').innerText = steps[0];
+      const timer = setInterval(() => {
+        idx = Math.min(idx + 1, steps.length - 1);
+        document.getElementById('aiStepText').innerText = steps[idx];
+        document.getElementById('progFill').style.width = ((idx + 1) * 20) + '%';
+      }, 1400);
+
+      const langNames = { EN: 'English', KM: 'Khmer', ZH: 'Simplified Chinese', ID: 'Indonesian' };
+      const hasHtf = !!htfImg;
+      const prompt = `You are a high-precision institutional price-action and Smart Money Concepts (SMC) multi-timeframe chart analyst.
+First image is Entry Chart (${selectedTF}). ${hasHtf ? `Second image is Higher Timeframe Chart (${macroTf}).` : `No separate HTF image attached; infer ${macroTf} context carefully from ${selectedTF} structure and note single-screenshot limitation.`}
+Perform strict step-by-step confluence:
+1) HTF (${macroTf}) directional bias & key liquidity pools.
+2) Liquidity sweep / stop hunt or inducement prior to shift.
+3) Market structure shift: BOS (continuation) or CHoCH (reversal) on ${selectedTF}.
+4) High-probability Order Block (OB) and/or Fair Value Gap (FVG) entry zone & invalidation SL.
+5) Realistic TP1 and TP2 with risk-to-reward ratio. If confluence is weak or conflicting, return WAIT.
+
+Symbol: ${sym}
+Entry Timeframe: ${selectedTF}
+Macro Timeframe: ${macroTf}
+Multi-TF Screenshot Attached: ${hasHtf ? 'YES (Entry + HTF)' : 'NO (Entry only)'}
+${price ? 'Current Price: ' + price : ''}
+${notes ? 'Trader Notes: ' + notes : ''}
+Language for all text fields: ${langNames[currentLang]}.
+
+Return ONLY valid JSON (no markdown) matching this exact structure:
+{
+  "direction": "BUY" or "SELL" or "WAIT",
+  "win_rate": "e.g. 72%",
+  "current_price": "price shown on chart or input",
+  "confidence": "e.g. 78/100",
+  "order_type": "LIMIT" or "MARKET" or "WAIT",
+  "liquidity_sweep": "concise sweep / liquidity note",
+  "structure_shift": "concise BOS / CHoCH note",
+  "order_block": "concise OB zone note",
+  "fvg_zone": "concise FVG / imbalance note",
+  "summary": "2-3 sentence concise multi-TF confluence summary",
+  "macro_bias": "HTF trend, key structure & alignment explanation",
+  "entry": "e.g. 2648.00 - 2651.50",
+  "map_entry": "exact or midpoint entry price",
+  "sl": "exact invalidation stop loss price",
+  "rr": "e.g. R:R 1:2.10 to TP1",
+  "tp1": "exact TP1 price",
+  "tp2": "exact TP2 price",
+  "valid_rule": "order validity & invalidation condition",
+  "why_bullets": ["confluence reason 1", "confluence reason 2", "confluence reason 3"],
+  "execution_note": "clear entry trigger & risk management rule",
+  "details": "Full multi-TF confluence breakdown, invalidation, and risk notes"
+}`;
+
+      const parts = [{ text: prompt }, { inline_data: { mime_type: entryImg.mime, data: entryImg.data } }];
+      if (htfImg) parts.push({ inline_data: { mime_type: htfImg.mime, data: htfImg.data } });
+
+      try {
+        const data = await callGeminiWithFallback(keys, { contents: [{ parts }] });
+
+        clearInterval(timer);
+        document.getElementById('progFill').style.width = '100%';
+        document.getElementById('aiStepText').innerText = 'Multi-TF confluence ready';
+        document.getElementById('aiRightLabel').innerText = 'Analysis ready';
+
+        let raw = data.candidates[0].content.parts[0].text.trim().replace(/```json/gi, '').replace(/```/g, '').trim();
+        const r = JSON.parse(raw);
+        lastReport = {
+          ...r,
+          id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          sym, tf: selectedTF, macroTf, outcome: 'OPEN',
+          time: new Date().toLocaleString()
+        };
+
+        document.getElementById('statusLine').innerText = `Done - ${r.direction} signal (${r.confidence || 'Confluence'}) ready.`;
+        document.getElementById('aiSummaryBox').innerText = r.summary;
+
+        const dirEl = document.getElementById('resDir');
+        dirEl.innerText = r.direction;
+        dirEl.className = 'dir-badge ' + (['BUY','SELL','WAIT'].includes(r.direction) ? r.direction : 'WAIT');
+
+        document.getElementById('resSym').innerText = sym;
+        document.getElementById('resTf').innerText = selectedTF;
+        document.getElementById('resCurPrice').innerText = r.current_price || price || '';
+        document.getElementById('resWinRate').innerText = 'WIN RATE ' + (r.win_rate || '68%');
+        document.getElementById('resConf').innerText = 'CONFLUENCE ' + (r.confidence || '70/100');
+        document.getElementById('resType').innerText = r.order_type || 'LIMIT';
+        document.getElementById('resTfPair').innerText = hasHtf ? `HTF ${macroTf} + LTF ${selectedTF}` : `LTF ${selectedTF} (No HTF Img)`;
+
+        document.getElementById('smcSweep').innerText = r.liquidity_sweep || 'Checking liquidity';
+        document.getElementById('smcShift').innerText = r.structure_shift || 'Checking BOS/CHoCH';
+        document.getElementById('smcOB').innerText = r.order_block || 'Checking Order Block';
+        document.getElementById('smcFVG').innerText = r.fvg_zone || 'Checking FVG';
+
+        document.getElementById('resBiasTitle').innerText = `MACRO BIAS - HTF ${macroTf}`;
+        document.getElementById('resBiasText').innerText = r.macro_bias;
+        document.getElementById('resTrigTitle').innerText = `ENTRY TRIGGER - LTF ${selectedTF}`;
+        document.getElementById('resEntry').innerText = r.entry;
+        document.getElementById('resOrderType').innerText = r.order_type || 'LIMIT';
+        document.getElementById('resSL').innerText = r.sl;
+        document.getElementById('resRR').innerText = r.rr || 'R:R 1:2.00 to TP1';
+        document.getElementById('resTP1').innerText = r.tp1;
+        document.getElementById('resTP2').innerText = r.tp2;
+
+        document.getElementById('mapSL').innerText = r.sl;
+        document.getElementById('mapEntry').innerText = r.map_entry || r.entry;
+        document.getElementById('mapTP1').innerText = r.tp1;
+        document.getElementById('mapTP2').innerText = r.tp2;
+        if (r.valid_rule) document.getElementById('resValid').innerText = r.valid_rule;
+
+        document.getElementById('resWhyList').innerHTML = (r.why_bullets || []).map(x => `<li>${x}</li>`).join('');
+        document.getElementById('resActionNote').innerText = r.execution_note || '';
+        document.getElementById('resDetailsText').innerText = r.details || r.summary;
+        document.getElementById('resultCard').style.display = 'block';
+      } catch (err) {
+        clearInterval(timer);
+        document.getElementById('aiStepText').innerText = 'Error: ' + err.message;
+        alert('Analysis error: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'RUN MULTI-TF CONFLUENCE SIGNAL';
+      }
+    }
+
+    function copyReport() {
+      if (!lastReport) return;
+      const r = lastReport;
+      const txt = `${r.direction} ${r.sym} (HTF ${r.macroTf} + LTF ${r.tf}) • Win Rate: ${r.win_rate || '68%'} • ${r.rr || ''}\nEntry: ${r.entry}\nSL: ${r.sl}\nTP1: ${r.tp1}\nTP2: ${r.tp2}\n\nSMC CONFLUENCE:\n- Sweep: ${r.liquidity_sweep || '-'}\n- Shift: ${r.structure_shift || '-'}\n- OB: ${r.order_block || '-'}\n- FVG: ${r.fvg_zone || '-'}\n\nMACRO BIAS - HTF ${r.macroTf}:\n${r.macro_bias}\n\nWHY:\n- ${(r.why_bullets||[]).join('\n- ')}\n\n${r.execution_note}`;
+      navigator.clipboard.writeText(txt);
+      alert('Copied trade plan!');
+    }
+
+    function saveSignal() {
+      if (!closeRegisterModalIfValid()) return;
+      if (!lastReport) return;
+      const list = JSON.parse(localStorage.getItem('saved_chart_signals') || '[]');
+      list.unshift(lastReport);
+      localStorage.setItem('saved_chart_signals', JSON.stringify(list.slice(0, 40)));
+      renderSaved();
+      updateWinStats();
+      alert('Saved to Live Signals tab!');
+    }
+
+    function setSignalOutcomeById(id, outcome) {
+      if (!closeRegisterModalIfValid()) return;
+      const list = JSON.parse(localStorage.getItem('saved_chart_signals') || '[]');
+      const updated = list.map(item => item.id === id ? { ...item, outcome } : item);
+      localStorage.setItem('saved_chart_signals', JSON.stringify(updated));
+      renderSaved();
+      updateWinStats();
+    }
+
+    function deleteSignalById(id) {
+      if (!closeRegisterModalIfValid()) return;
+      const list = JSON.parse(localStorage.getItem('saved_chart_signals') || '[]');
+      const updated = list.filter(item => item.id !== id);
+      localStorage.setItem('saved_chart_signals', JSON.stringify(updated));
+      renderSaved();
+      updateWinStats();
+    }
+
+    function clearFilteredSignals() {
+      if (!closeRegisterModalIfValid()) return;
+      const list = JSON.parse(localStorage.getItem('saved_chart_signals') || '[]');
+      if (!list.length) return;
+      const remaining = currentSignalFilter === 'ALL'
+        ? []
+        : list.filter(s => (s.outcome || 'OPEN') !== currentSignalFilter);
+      localStorage.setItem('saved_chart_signals', JSON.stringify(remaining));
+      renderSaved();
+      updateWinStats();
+    }
+
+    function setSignalFilter(filterName) {
+      currentSignalFilter = filterName || 'ALL';
+      document.querySelectorAll('#signalFilterBar .filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.id === 'filter-' + currentSignalFilter);
+      });
+      renderSaved();
+    }
+
+    function renderSaved() {
+      const list = JSON.parse(localStorage.getItem('saved_chart_signals') || '[]');
+      const filtered = list.filter(s => {
+        const oc = s.outcome || 'OPEN';
+        if (currentSignalFilter === 'ALL') return true;
+        return oc === currentSignalFilter;
+      });
+
+      const box = document.getElementById('savedList');
+      if (!filtered.length) {
+        box.innerHTML = `<div class="card"><p style="font-size:12px;color:var(--muted);">No signals in ${currentSignalFilter} filter.</p></div>`;
+        return;
+      }
+      box.innerHTML = filtered.map(s => {
+        const oc = s.outcome || 'OPEN';
+        return `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>${s.direction} • ${s.sym} (${s.tf}) • ${s.win_rate || '68%'}</strong>
+              <span class="outcome-pill ${oc}">${oc}</span>
+            </div>
+            <div style="font-size:12px;color:#cbd5e1;margin-bottom:8px;">Entry: ${s.entry} | SL: ${s.sl} | TP1: ${s.tp1} | TP2: ${s.tp2}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:10.5px;color:var(--muted);">${s.time}</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="out-btn accent" style="padding:5px 10px;font-size:10.5px;" onclick="loadSavedSignalById('${s.id}')">Load</button>
+                <button class="out-btn win" style="padding:5px 10px;font-size:10.5px;" onclick="setSignalOutcomeById('${s.id}','WIN')">WIN</button>
+                <button class="out-btn lose" style="padding:5px 10px;font-size:10.5px;" onclick="setSignalOutcomeById('${s.id}','LOSE')">LOSE</button>
+                <button class="out-btn lose" style="padding:5px 8px;font-size:10.5px;" onclick="deleteSignalById('${s.id}')">Del</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>
