@@ -440,13 +440,19 @@
     }
     .ai-foot { font-size: 10px; color: var(--muted); margin-top: 8px; }
 
-    .sig-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .sig-left { display: flex; align-items: center; gap: 8px; }
+    .sig-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .sig-left { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .dir-badge { padding: 5px 12px; border-radius: 8px; font-size: 13px; font-weight: 900; letter-spacing: 0.5px; }
     .SELL { background: rgba(244, 63, 94, 0.18); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.45); }
     .BUY { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45); }
     .WAIT { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
-    .tf-chip { font-size: 11px; padding: 3px 8px; border-radius: 99px; background: var(--panel2); border: 1px solid var(--border); color: var(--muted); }
+    .tf-chip { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: var(--panel2); border: 1px solid var(--border); color: var(--muted); }
+    .snap-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 10.5px; font-weight: 700; color: #34d399;
+      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(52, 211, 153, 0.3);
+      border-radius: 99px; padding: 4px 10px; margin-bottom: 10px;
+    }
     .meta-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
     .chip { font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 6px; background: var(--panel2); border: 1px solid var(--border); color: #94a3b8; }
     .chip.live { color: #34d399; border-color: rgba(52, 211, 153, 0.3); }
@@ -464,6 +470,9 @@
       background: var(--panel2); border: 1px solid var(--border);
       border-radius: 12px; padding: 12px; margin-bottom: 10px;
     }
+    .zone-headline {
+      font-size: 15px; font-weight: 800; line-height: 1.42; color: var(--text); margin: 4px 0 10px;
+    }
     .levels-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .lvl {
       background: var(--panel); border: 1px solid var(--border);
@@ -471,7 +480,13 @@
     }
     .lvl small { font-size: 9px; font-weight: 700; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 4px; }
     .lvl strong { font-size: 14.5px; font-weight: 800; display: block; }
-    .lvl span { font-size: 10px; color: var(--muted); margin-top: 3px; display: block; }
+    .lvl span { font-size: 10px; color: var(--muted); margin-top: 3px; display: block; line-height: 1.35; }
+    .lvl .rr-tag { color: var(--accent); font-weight: 800; margin-top: 2px; }
+    .rule-callout {
+      margin-top: 10px; padding: 10px 11px; border-radius: 10px;
+      background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 11.5px; line-height: 1.5; color: #fde68a;
+    }
 
     .trade-map { padding: 4px 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
     .map-row { display: flex; align-items: center; gap: 8px; margin: 9px 0; }
@@ -819,21 +834,19 @@
           <button class="tf-btn" onclick="pickTF(this,'W1')">W1</button>
         </div>
 
-        <div class="row-2">
-          <div>
-            <span class="field-label">SYMBOL</span>
-            <input type="text" id="symbolInput" value="XAUUSD" />
-          </div>
-          <div>
-            <span class="field-label">MACRO TF</span>
-            <select id="macroTfInput">
-              <option value="H1">H1</option>
-              <option value="H4" selected>H4</option>
-              <option value="D1">D1</option>
-              <option value="W1">W1</option>
-            </select>
-          </div>
+        <span class="field-label">MACRO TF (HTF BIAS)</span>
+        <div class="tf-grid" id="macroTfGrid">
+          <button class="tf-btn" onclick="pickMacroTF(this,'M5')">M5</button>
+          <button class="tf-btn" onclick="pickMacroTF(this,'M15')">M15</button>
+          <button class="tf-btn" onclick="pickMacroTF(this,'M30')">M30</button>
+          <button class="tf-btn" onclick="pickMacroTF(this,'H1')">H1</button>
+          <button class="tf-btn active" onclick="pickMacroTF(this,'H4')">H4</button>
+          <button class="tf-btn" onclick="pickMacroTF(this,'D1')">D1</button>
+          <button class="tf-btn" onclick="pickMacroTF(this,'W1')">W1</button>
         </div>
+
+        <span class="field-label">SYMBOL</span>
+        <input type="text" id="symbolInput" value="XAUUSD" />
 
         <span class="field-label">PRICE (OPTIONAL)</span>
         <input type="text" id="priceInput" placeholder="e.g. 2652.40" />
@@ -934,18 +947,57 @@
         <div class="sig-top">
           <div class="sig-left">
             <span class="dir-badge SELL" id="resDir">SELL</span>
-            <strong style="font-size:17px;" id="resSym">XAUUSD</strong>
+            <span class="tf-chip" id="resType">LIMIT</span>
+            <strong style="font-size:16px;" id="resSym">XAUUSD</strong>
             <span class="tf-chip" id="resTf">M15</span>
           </div>
-          <strong style="font-size:16px;" id="resCurPrice">-</strong>
+          <strong style="font-size:17px;" id="resCurPrice">-</strong>
         </div>
+
+        <div class="snap-pill" id="resSnapTime">● Price when the read was made · GMT+7</div>
 
         <div class="meta-chips">
           <span class="chip live">MULTI-TF SYNC</span>
           <span class="chip winrate" id="resWinRate">WIN RATE 68%</span>
           <span class="chip" id="resConf">CONFLUENCE 78/100</span>
-          <span class="chip" id="resType">LIMIT</span>
           <span class="chip tag" id="resTfPair">HTF H4 + LTF M15</span>
+        </div>
+
+        <div class="sub-card">
+          <span class="sec-label" id="resTrigTitle">ENTRY TRIGGER - LTF M15</span>
+          <div class="zone-headline" id="resEntryHeadline">-</div>
+
+          <div class="levels-2x2">
+            <div class="lvl">
+              <small>STOP LOSS</small>
+              <strong style="color:#fb7185;" id="resSL">-</strong>
+              <span id="resSLNote">Invalidation below/above setup</span>
+            </div>
+            <div class="lvl">
+              <small>TAKE PROFIT 1</small>
+              <strong style="color:#34d399;" id="resTP1">-</strong>
+              <div class="rr-tag" id="resRR1">R:R 1:1.00</div>
+              <span id="resTP1Note">Take partial & protect stop</span>
+            </div>
+            <div class="lvl">
+              <small>TAKE PROFIT 2</small>
+              <strong style="color:#34d399;" id="resTP2">-</strong>
+              <div class="rr-tag" id="resRR2">R:R 1:2.00</div>
+              <span id="resTP2Note">Primary structure target</span>
+            </div>
+            <div class="lvl">
+              <small>TAKE PROFIT 3</small>
+              <strong style="color:#34d399;" id="resTP3">-</strong>
+              <div class="rr-tag" id="resRR3">R:R 1:3.00</div>
+              <span id="resTP3Note">Extended liquidity target</span>
+            </div>
+          </div>
+
+          <div class="rule-callout" id="resValid">
+            LIMIT order - cancel the idea if price reaches TP2 before the entry fills.
+          </div>
+
+          <button class="gen-btn" style="margin-top:10px;padding:10px;" onclick="sendSignalToTerminal()">AUTO-CALC LOT & RISK IN TERMINAL</button>
         </div>
 
         <div class="sub-card">
@@ -964,39 +1016,14 @@
         </div>
 
         <div class="sub-card">
-          <span class="sec-label" id="resTrigTitle">ENTRY TRIGGER - LTF M15</span>
-          <div class="levels-2x2">
-            <div class="lvl">
-              <small>ENTRY</small>
-              <strong id="resEntry">-</strong>
-              <span id="resOrderType">LIMIT</span>
-            </div>
-            <div class="lvl">
-              <small>STOP LOSS</small>
-              <strong style="color:#fb7185;" id="resSL">-</strong>
-              <span id="resRR">R:R 1:2.00 to TP1</span>
-            </div>
-            <div class="lvl">
-              <small>TAKE PROFIT 1</small>
-              <strong style="color:#34d399;" id="resTP1">-</strong>
-            </div>
-            <div class="lvl">
-              <small>TAKE PROFIT 2</small>
-              <strong style="color:#34d399;" id="resTP2">-</strong>
-            </div>
-          </div>
-          <button class="gen-btn" style="margin-top:10px;padding:10px;" onclick="sendSignalToTerminal()">AUTO-CALC LOT & RISK IN TERMINAL</button>
-        </div>
-
-        <div class="sub-card">
           <span class="sec-label">TRADE MAP</span>
           <div class="trade-map">
             <div class="map-row"><span class="map-lbl">SL</span><div class="map-line"></div><span class="map-val" style="color:#fb7185;" id="mapSL">-</span></div>
             <div class="map-row"><span class="map-lbl">ENTRY</span><div class="map-line solid"></div><span class="map-val" style="color:#38bdf8;" id="mapEntry">-</span></div>
             <div class="map-row"><span class="map-lbl">TP1</span><div class="map-line"></div><span class="map-val" style="color:#34d399;" id="mapTP1">-</span></div>
             <div class="map-row"><span class="map-lbl">TP2</span><div class="map-line"></div><span class="map-val" style="color:#34d399;" id="mapTP2">-</span></div>
+            <div class="map-row"><span class="map-lbl">TP3</span><div class="map-line"></div><span class="map-val" style="color:#34d399;" id="mapTP3">-</span></div>
           </div>
-          <p style="font-size:11px;color:var(--muted);margin-top:6px;" id="resValid">LIMIT order - cancel the idea if price reaches TP1 before the entry fills.</p>
         </div>
 
         <div class="sub-card">
@@ -1474,9 +1501,23 @@
       document.getElementById("manifestLink").href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], {type:"application/json"}));
     })();
 
-    let entryImg = null, htfImg = null, selectedTF = "M15", currentLang = "EN", lastReport = null;
+    let entryImg = null, htfImg = null, selectedTF = "M15", selectedMacroTF = "H4", currentLang = "EN", lastReport = null;
     let watcherTimer = null;
     let currentSignalFilter = "ALL";
+
+    function formatGmt7Timestamp() {
+      try {
+        const d = new Date();
+        const parts = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Phnom_Penh",
+          hour: "2-digit", minute: "2-digit", second: "2-digit",
+          hour12: false
+        }).format(d);
+        return `Price when the read was made · ${parts} GMT+7`;
+      } catch (_) {
+        return "Price when the read was made · GMT+7";
+      }
+    }
 
     function safeParseJson(rawText) {
       let s = String(rawText || "")
@@ -1530,17 +1571,30 @@
       const riskDist = Math.max(Math.abs(entryMid - slNum), step * 0.25);
 
       if (!hasValidNumber(r.tp1)) {
-        const tp1Val = isBuy ? (entryMid + riskDist * 2) : (entryMid - riskDist * 2);
+        const tp1Val = isBuy ? (entryMid + riskDist * 1.2) : (entryMid - riskDist * 1.2);
         r.tp1 = tp1Val.toFixed(decimals);
       }
       if (!hasValidNumber(r.tp2)) {
-        const tp2Val = isBuy ? (entryMid + riskDist * 3) : (entryMid - riskDist * 3);
+        const tp2Val = isBuy ? (entryMid + riskDist * 2.0) : (entryMid - riskDist * 2.0);
         r.tp2 = tp2Val.toFixed(decimals);
+      }
+      if (!hasValidNumber(r.tp3)) {
+        const tp3Val = isBuy ? (entryMid + riskDist * 3.0) : (entryMid - riskDist * 3.0);
+        r.tp3 = tp3Val.toFixed(decimals);
+      }
+      if (!r.rr1) r.rr1 = "R:R 1:1.20";
+      if (!r.rr2) r.rr2 = "R:R 1:2.00";
+      if (!r.rr3) r.rr3 = "R:R 1:3.00";
+      if (!r.tp1_note) r.tp1_note = "Take partial & move SL to breakeven.";
+      if (!r.tp2_note) r.tp2_note = "Main structure target.";
+      if (!r.tp3_note) r.tp3_note = "Extended liquidity target.";
+      if (!r.entry_headline) {
+        r.entry_headline = `Limit zone between ${r.entry} on pullback.`;
       }
       if (!r.order_type || r.order_type === "WAIT" || /^n\/?a$/i.test(r.order_type)) {
         r.order_type = isBuy ? "BUY LIMIT" : "SELL LIMIT";
       }
-      if (!r.rr || /^n\/?a$/i.test(r.rr)) r.rr = "R:R 1:2.00 to TP1";
+      if (!r.rr || /^n\/?a$/i.test(r.rr)) r.rr = "R:R 1:2.00 to TP2";
       return r;
     }
 
@@ -2089,10 +2143,10 @@
       const dir = entry > sl ? "BUY" : "SELL";
       const item = {
         id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        direction: dir, sym, tf: selectedTF, macroTf: "H4",
+        direction: dir, sym, tf: selectedTF, macroTf: selectedMacroTF,
         win_rate: "68%", outcome: "OPEN",
         entry: entry.toString(), sl: sl.toString(),
-        tp1: isNaN(tp1) ? "-" : tp1.toString(), tp2: "-",
+        tp1: isNaN(tp1) ? "-" : tp1.toString(), tp2: "-", tp3: "-",
         time: new Date().toLocaleString()
       };
       const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
@@ -2104,9 +2158,15 @@
     }
 
     function pickTF(btn, tf) {
-      document.querySelectorAll(".tf-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll("#tfGrid .tf-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       selectedTF = tf;
+    }
+
+    function pickMacroTF(btn, tf) {
+      document.querySelectorAll("#macroTfGrid .tf-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedMacroTF = tf;
     }
 
     function loadImg(e, slot) {
@@ -2203,7 +2263,7 @@
       if (!entryImg) return alert("Please upload the Entry Chart Screenshot first.");
 
       const sym = document.getElementById("symbolInput").value.trim() || "XAUUSD";
-      const macroTf = document.getElementById("macroTfInput").value;
+      const macroTf = selectedMacroTF;
       const price = document.getElementById("priceInput").value.trim();
       const notes = document.getElementById("notesInput").value.trim();
 
@@ -2222,7 +2282,7 @@
         "Detecting liquidity sweeps & equal highs/lows",
         "Confirming BOS / CHoCH structure shift",
         "Locating Order Block (OB) & Fair Value Gap (FVG)",
-        "Calculating Entry, SL, TP1/TP2 & R:R plan"
+        "Calculating Entry, SL, TP1/TP2/TP3 & R:R plan"
       ];
       let idx = 0;
       document.getElementById("progFill").style.width = "20%";
@@ -2242,8 +2302,8 @@ Perform strict step-by-step confluence:
 2) Liquidity sweep / stop hunt or inducement prior to shift.
 3) Market structure shift: BOS (continuation) or CHoCH (reversal) on ${selectedTF}.
 4) High-probability Order Block (OB) and/or Fair Value Gap (FVG) entry zone & invalidation SL.
-5) Realistic TP1 and TP2 with risk-to-reward ratio.
-CRITICAL PRICE RULE: NEVER output "N/A", "-", or empty values for entry, map_entry, sl, tp1, or tp2! Even if direction is "WAIT", read the exact price axis on the chart and ALWAYS provide concrete numeric Limit Order levels from the nearest Order Block / FVG / Swing High-Low so the trader can set a pending Limit order immediately.
+5) Realistic TP1, TP2, and TP3 with individual risk-to-reward ratios (e.g. R:R 1:1.10, R:R 1:2.00, R:R 1:3.00) and concise trade management notes.
+CRITICAL PRICE RULE: NEVER output "N/A", "-", or empty values for entry, map_entry, sl, tp1, tp2, or tp3! Even if direction is "WAIT", read the exact price axis on the chart and ALWAYS provide concrete numeric Limit Order levels from the nearest Order Block / FVG / Swing High-Low so the trader can set a pending Limit order immediately.
 
 Symbol: ${sym}
 Entry Timeframe: ${selectedTF}
@@ -2260,6 +2320,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "current_price": "numeric price shown on chart or input",
   "confidence": "e.g. 78/100",
   "order_type": "BUY LIMIT" or "SELL LIMIT" or "MARKET",
+  "entry_headline": "clear 1-2 line limit entry zone instruction with exact prices",
   "liquidity_sweep": "concise sweep / liquidity note",
   "structure_shift": "concise BOS / CHoCH note",
   "order_block": "concise OB zone with exact price numbers",
@@ -2269,10 +2330,18 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "entry": "exact numeric zone e.g. 3718.50 - 3720.00 (NEVER N/A)",
   "map_entry": "exact numeric midpoint entry e.g. 3719.25 (NEVER N/A)",
   "sl": "exact numeric invalidation stop loss e.g. 3714.00 (NEVER N/A)",
-  "rr": "e.g. R:R 1:2.00 to TP1",
-  "tp1": "exact numeric TP1 price e.g. 3729.75 (NEVER N/A)",
-  "tp2": "exact numeric TP2 price e.g. 3735.00 (NEVER N/A)",
-  "valid_rule": "limit order validity & invalidation condition",
+  "sl_note": "short invalidation note",
+  "rr": "e.g. R:R 1:2.00 to TP2",
+  "tp1": "exact numeric TP1 price (NEVER N/A)",
+  "rr1": "e.g. R:R 1:1.10",
+  "tp1_note": "short action note e.g. Take partial & move SL to entry",
+  "tp2": "exact numeric TP2 price (NEVER N/A)",
+  "rr2": "e.g. R:R 1:2.00",
+  "tp2_note": "short target note",
+  "tp3": "exact numeric TP3 price (NEVER N/A)",
+  "rr3": "e.g. R:R 1:3.00",
+  "tp3_note": "short extended target note",
+  "valid_rule": "limit order validity & cancel/invalidation condition",
   "why_bullets": ["confluence reason 1", "confluence reason 2", "confluence reason 3"],
   "execution_note": "clear limit entry trigger & risk management rule",
   "details": "Full multi-TF confluence breakdown, invalidation, and risk notes"
@@ -2290,10 +2359,12 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
 
         const parsed = safeParseJson(proxyRes.text);
         const r = ensureNumericLevels(parsed, price);
+        const snapTime = formatGmt7Timestamp();
         lastReport = {
           ...r,
           id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
           sym, tf: selectedTF, macroTf, outcome: "OPEN",
+          snapTime,
           time: new Date().toLocaleString()
         };
 
@@ -2307,6 +2378,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         document.getElementById("resSym").innerText = sym;
         document.getElementById("resTf").innerText = selectedTF;
         document.getElementById("resCurPrice").innerText = r.current_price || price || "";
+        document.getElementById("resSnapTime").innerText = "● " + snapTime;
         document.getElementById("resWinRate").innerText = "WIN RATE " + (r.win_rate || "68%");
         document.getElementById("resConf").innerText = "CONFLUENCE " + (r.confidence || "70/100");
         document.getElementById("resType").innerText = r.order_type || "LIMIT";
@@ -2320,17 +2392,24 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         document.getElementById("resBiasTitle").innerText = `MACRO BIAS - HTF ${macroTf}`;
         document.getElementById("resBiasText").innerText = r.macro_bias;
         document.getElementById("resTrigTitle").innerText = `ENTRY TRIGGER - LTF ${selectedTF}`;
-        document.getElementById("resEntry").innerText = r.entry;
-        document.getElementById("resOrderType").innerText = r.order_type || "LIMIT";
+        document.getElementById("resEntryHeadline").innerText = r.entry_headline || `Limit zone: ${r.entry}`;
         document.getElementById("resSL").innerText = r.sl;
-        document.getElementById("resRR").innerText = r.rr || "R:R 1:2.00 to TP1";
+        if (r.sl_note) document.getElementById("resSLNote").innerText = r.sl_note;
         document.getElementById("resTP1").innerText = r.tp1;
+        document.getElementById("resRR1").innerText = r.rr1 || "R:R 1:1.10";
+        if (r.tp1_note) document.getElementById("resTP1Note").innerText = r.tp1_note;
         document.getElementById("resTP2").innerText = r.tp2;
+        document.getElementById("resRR2").innerText = r.rr2 || "R:R 1:2.00";
+        if (r.tp2_note) document.getElementById("resTP2Note").innerText = r.tp2_note;
+        document.getElementById("resTP3").innerText = r.tp3;
+        document.getElementById("resRR3").innerText = r.rr3 || "R:R 1:3.00";
+        if (r.tp3_note) document.getElementById("resTP3Note").innerText = r.tp3_note;
 
         document.getElementById("mapSL").innerText = r.sl;
         document.getElementById("mapEntry").innerText = r.map_entry || r.entry;
         document.getElementById("mapTP1").innerText = r.tp1;
         document.getElementById("mapTP2").innerText = r.tp2;
+        document.getElementById("mapTP3").innerText = r.tp3;
         if (r.valid_rule) document.getElementById("resValid").innerText = r.valid_rule;
 
         document.getElementById("resWhyList").innerHTML = (r.why_bullets || []).map(x => `<li>${x}</li>`).join("");
@@ -2351,7 +2430,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
     function copyReport() {
       if (!lastReport) return;
       const r = lastReport;
-      const txt = `${r.direction} ${r.sym} (HTF ${r.macroTf} + LTF ${r.tf}) • Win Rate: ${r.win_rate || "68%"} • ${r.rr || ""}\nEntry: ${r.entry}\nSL: ${r.sl}\nTP1: ${r.tp1}\nTP2: ${r.tp2}\n\nSMC CONFLUENCE:\n- Sweep: ${r.liquidity_sweep || "-"}\n- Shift: ${r.structure_shift || "-"}\n- OB: ${r.order_block || "-"}\n- FVG: ${r.fvg_zone || "-"}\n\nMACRO BIAS - HTF ${r.macroTf}:\n${r.macro_bias}\n\nWHY:\n- ${(r.why_bullets||[]).join("\n- ")}\n\n${r.execution_note}`;
+      const txt = `${r.direction} ${r.sym} (HTF ${r.macroTf} + LTF ${r.tf}) • ${r.snapTime || ""}\n${r.entry_headline || ""}\nEntry: ${r.entry}\nSL: ${r.sl}\nTP1: ${r.tp1} (${r.rr1 || ""})\nTP2: ${r.tp2} (${r.rr2 || ""})\nTP3: ${r.tp3} (${r.rr3 || ""})\n\nSMC CONFLUENCE:\n- Sweep: ${r.liquidity_sweep || "-"}\n- Shift: ${r.structure_shift || "-"}\n- OB: ${r.order_block || "-"}\n- FVG: ${r.fvg_zone || "-"}\n\nMACRO BIAS - HTF ${r.macroTf}:\n${r.macro_bias}\n\nWHY:\n- ${(r.why_bullets||[]).join("\n- ")}\n\n${r.execution_note}`;
       navigator.clipboard.writeText(txt);
       alert("Copied trade plan!");
     }
@@ -2426,7 +2505,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
               <strong>${s.direction} • ${s.sym} (${s.tf}) • ${s.win_rate || "68%"}</strong>
               <span class="outcome-pill ${oc}">${oc}</span>
             </div>
-            <div style="font-size:12px;color:#cbd5e1;margin-bottom:8px;">Entry: ${s.entry} | SL: ${s.sl} | TP1: ${s.tp1} | TP2: ${s.tp2}</div>
+            <div style="font-size:12px;color:#cbd5e1;margin-bottom:8px;">Entry: ${s.entry} | SL: ${s.sl} | TP1: ${s.tp1} | TP2: ${s.tp2} | TP3: ${s.tp3 || "-"}</div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
               <span style="font-size:10.5px;color:var(--muted);">${s.time}</span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
