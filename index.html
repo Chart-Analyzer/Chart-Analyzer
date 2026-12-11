@@ -1966,26 +1966,51 @@
     }
 
     async function callGeminiWithFallback(keys, payload) {
+      const modelsToTry = [
+        'gemini-3.5-flash-lite',
+        'gemini-2.5-flash',
+        'gemini-2.5-flash-lite'
+      ];
       let lastErr = null;
-      for (let i = 0; i < keys.length; i++) {
-        const key = keys[i];
-        try {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${key}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          const data = await res.json();
-          if (data.error) {
-            lastErr = new Error(`Key ${i + 1}: ${data.error.message}`);
-            continue;
+
+      for (let m = 0; m < modelsToTry.length; m++) {
+        const modelName = modelsToTry[m];
+        for (let i = 0; i < keys.length; i++) {
+          const key = keys[i];
+          for (let attempt = 1; attempt <= 2; attempt++) {
+            try {
+              const res = await fetch(
+                `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(key)}`,
+                {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify(payload)
+                }
+              );
+              const data = await res.json();
+              if (data.error) {
+                const msg = data.error.message || 'Unknown API error';
+                lastErr = new Error(`Key ${i + 1} (${modelName}): ${msg}`);
+                const isDemandSpike = /high demand|overloaded|unavailable|quota|rate|429|503/i.test(msg) || res.status === 429 || res.status === 503;
+                if (isDemandSpike && attempt < 2) {
+                  await new Promise(r => setTimeout(r, 900 * attempt));
+                  continue;
+                }
+                break;
+              }
+              return data;
+            } catch (e) {
+              lastErr = new Error(`Key ${i + 1} (${modelName}): ${e.message}`);
+              if (attempt < 2) {
+                await new Promise(r => setTimeout(r, 900 * attempt));
+                continue;
+              }
+            }
           }
-          return data;
-        } catch (e) {
-          lastErr = new Error(`Key ${i + 1}: ${e.message}`);
         }
       }
-      throw lastErr || new Error('All API keys failed.');
+
+      throw lastErr || new Error('All API keys and fallback models are currently busy. Please try again in a moment.');
     }
 
     async function runAnalysis() {
