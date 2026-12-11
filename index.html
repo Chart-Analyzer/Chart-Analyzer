@@ -627,7 +627,7 @@
       <!-- MODE 2: LOGIN EXISTING ACCOUNT -->
       <div id="panel-login" class="auth-panel">
         <span class="field-label" style="margin-top:2px;">EXISTING USERNAME *</span>
-        <input type="text" id="loginUsername" placeholder="Enter your registered username" oninput="clearAuthFeedback()" />
+        <input type="text" id="loginUsername" placeholder="Enter your registered username (e.g. QiiXiiqq)" oninput="clearAuthFeedback()" />
 
         <span class="field-label">PASSWORD *</span>
         <input type="password" id="loginPassword" placeholder="Enter password for this username" oninput="clearAuthFeedback()" />
@@ -640,7 +640,7 @@
       <!-- MODE 3: FORGET PASSWORD BY USERNAME -->
       <div id="panel-forgot" class="auth-panel">
         <span class="field-label" style="margin-top:2px;">USERNAME *</span>
-        <input type="text" id="forgotUsername" placeholder="Enter registered username to reset" oninput="clearAuthFeedback()" />
+        <input type="text" id="forgotUsername" placeholder="Enter registered username (e.g. QiiXiiqq)" oninput="clearAuthFeedback()" />
 
         <span class="field-label">NEW PASSWORD *</span>
         <input type="password" id="forgotNewPassword" placeholder="New password (6+ chars, letter & number)" oninput="updateForgotMeter()" />
@@ -1136,6 +1136,7 @@
 
   <script>
     const OWNER_USERNAME = 'QiiXiiqq';
+    const OWNER_DEFAULT_PASS = 'Owner168';
     const TAKEN_USERNAMES_KEY = 'chart_taken_usernames';
     const ACCOUNTS_REGISTRY_KEY = 'chart_accounts_registry_v1';
     const PANEL_THEME_KEY = 'chart_panel_theme_v1';
@@ -1164,6 +1165,21 @@
       localStorage.setItem(ACCOUNTS_REGISTRY_KEY, JSON.stringify(reg));
     }
 
+    function ensureSeedOwnerInRegistry() {
+      const reg = getAccountsRegistry();
+      const ownerKey = OWNER_USERNAME.toLowerCase();
+      if (!reg[ownerKey]) {
+        reg[ownerKey] = {
+          username: OWNER_USERNAME,
+          age: '',
+          gender: '',
+          password: OWNER_DEFAULT_PASS
+        };
+        saveAccountsRegistry(reg);
+      }
+      addTakenUsername(OWNER_USERNAME);
+    }
+
     function upsertRegistryAccount(acc) {
       if (!acc || !acc.username) return;
       const key = acc.username.trim().toLowerCase();
@@ -1180,6 +1196,7 @@
     }
 
     function findRegistryAccount(uname) {
+      ensureSeedOwnerInRegistry();
       const key = (uname || '').trim().toLowerCase();
       if (!key) return null;
       const reg = getAccountsRegistry();
@@ -1205,6 +1222,7 @@
     }
 
     function switchAuthMode(mode) {
+      ensureSeedOwnerInRegistry();
       clearAuthFeedback();
       const target = ['register', 'login', 'forgot'].includes(mode) ? mode : 'register';
       document.querySelectorAll('#authModeTabs .auth-tab-btn').forEach(b => {
@@ -1247,6 +1265,7 @@
     }
 
     function completeLogin() {
+      ensureSeedOwnerInRegistry();
       clearAuthFeedback();
       const uname = document.getElementById('loginUsername').value.trim();
       const pwd = document.getElementById('loginPassword').value;
@@ -1290,6 +1309,7 @@
     }
 
     function completeForgotPassword() {
+      ensureSeedOwnerInRegistry();
       clearAuthFeedback();
       const uname = document.getElementById('forgotUsername').value.trim();
       const newPwd = document.getElementById('forgotNewPassword').value;
@@ -1640,13 +1660,6 @@
       }
     }
 
-    function removeTakenUsername(uname) {
-      const clean = (uname || '').trim().toLowerCase();
-      if (!clean || SEED_TAKEN_USERNAMES.includes(clean)) return;
-      const filtered = getTakenUsernames().filter(x => x !== clean);
-      localStorage.setItem(TAKEN_USERNAMES_KEY, JSON.stringify(filtered));
-    }
-
     function isUsernameTaken(uname) {
       const clean = (uname || '').trim().toLowerCase();
       if (!clean) return false;
@@ -1679,7 +1692,7 @@
     }
 
     function isOwnerUser(acc) {
-      return !!(acc && acc.username && acc.username.trim() === OWNER_USERNAME);
+      return !!(acc && acc.username && acc.username.trim().toLowerCase() === OWNER_USERNAME.toLowerCase());
     }
 
     function applyOwnerVisibility(acc) {
@@ -1742,6 +1755,7 @@
     }
 
     function openRegisterModal(defaultTab = 'register') {
+      ensureSeedOwnerInRegistry();
       const acc = getSavedAccount();
       const uname = acc ? (acc.username || '') : '';
       updatePasswordMeter(acc ? acc.password : '');
@@ -1752,6 +1766,7 @@
     }
 
     function closeRegisterModalIfValid() {
+      ensureSeedOwnerInRegistry();
       const acc = getSavedAccount();
       if (!isAccountValid(acc)) {
         openRegisterModal('register');
@@ -1763,6 +1778,7 @@
     }
 
     function loadSavedAccount() {
+      ensureSeedOwnerInRegistry();
       const acc = getSavedAccount();
       if (acc && acc.username && acc.password) {
         upsertRegistryAccount(acc);
@@ -1832,6 +1848,7 @@
     }
 
     function completeRegister() {
+      ensureSeedOwnerInRegistry();
       const uname = document.getElementById('regUsername').value.trim();
       if (!uname || uname.length < 2) {
         return alert('សូមបញ្ចូល Username យ៉ាងតិច ២ តួអក្សរ។');
@@ -1877,6 +1894,7 @@
     }
 
     window.onload = () => {
+      ensureSeedOwnerInRegistry();
       loadSavedPanelColors();
       const keys = getSavedKeys();
       for (let i = 1; i <= 4; i++) {
