@@ -1137,6 +1137,8 @@
   <script>
     const OWNER_USERNAME = 'QiiXiiqq';
     const OWNER_DEFAULT_PASS = 'Owner168';
+    const SHARED_GEMINI_KEYS = [];
+    let SHARED_TD_KEY = '';
     const TAKEN_USERNAMES_KEY = 'chart_taken_usernames';
     const ACCOUNTS_REGISTRY_KEY = 'chart_accounts_registry_v1';
     const PANEL_THEME_KEY = 'chart_panel_theme_v1';
@@ -1731,12 +1733,30 @@
     }
 
     function getSavedKeys() {
+      const merged = [];
       try {
         const arr = JSON.parse(localStorage.getItem('chart_analyzer_keys') || '[]');
-        if (Array.isArray(arr) && arr.length) return arr;
+        if (Array.isArray(arr)) {
+          arr.forEach(k => {
+            const clean = String(k || '').trim();
+            if (clean && !merged.includes(clean)) merged.push(clean);
+          });
+        }
       } catch(e){}
-      const legacy = localStorage.getItem('chart_analyzer_key');
-      return legacy ? [legacy] : [];
+      const legacy = (localStorage.getItem('chart_analyzer_key') || '').trim();
+      if (legacy && !merged.includes(legacy)) merged.push(legacy);
+      if (Array.isArray(SHARED_GEMINI_KEYS)) {
+        SHARED_GEMINI_KEYS.forEach(k => {
+          const clean = String(k || '').trim();
+          if (clean && !merged.includes(clean)) merged.push(clean);
+        });
+      }
+      return merged;
+    }
+
+    function getEffectiveTdKey() {
+      const localTd = (localStorage.getItem('chart_td_key') || '').trim();
+      return localTd || String(SHARED_TD_KEY || '').trim();
     }
 
     function getSavedAccount() {
@@ -1900,7 +1920,7 @@
       for (let i = 1; i <= 4; i++) {
         if (keys[i - 1]) document.getElementById('apiKey' + i).value = keys[i - 1];
       }
-      const td = localStorage.getItem('chart_td_key');
+      const td = getEffectiveTdKey();
       if (td) document.getElementById('tdApiKey').value = td;
       const acc = loadSavedAccount();
       renderSaved();
@@ -1953,7 +1973,7 @@
         document.getElementById('watcherStatusText').innerText = 'Watcher: OFF — Enable to check TP1/TP2/SL hit notifications while app is open.';
         return;
       }
-      const tdKey = localStorage.getItem('chart_td_key');
+      const tdKey = getEffectiveTdKey();
       if (!tdKey) {
         alert('Live price alert key is managed by Owner.');
         return;
@@ -2236,9 +2256,11 @@
       }
       const tdKey = document.getElementById('tdApiKey').value.trim();
       localStorage.setItem('chart_td_key', tdKey);
+      SHARED_TD_KEY = tdKey;
 
       if (!keys.length && !tdKey) return alert('Please enter at least one API Key');
       localStorage.setItem('chart_analyzer_keys', JSON.stringify(keys));
+      SHARED_GEMINI_KEYS.splice(0, SHARED_GEMINI_KEYS.length, ...keys);
       alert(`Saved ${keys.length} Gemini key(s)${tdKey ? ' + Twelve Data key' : ''}!`);
       switchView('analyzer');
     }
