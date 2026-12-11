@@ -437,13 +437,13 @@
         <div class="avatar-circle" id="regAvatar">Q</div>
         <div style="flex:1;min-width:0;">
           <strong style="font-size:13.5px;display:block;" id="regPreviewName">New Trader</strong>
-          <small style="font-size:10.5px;color:var(--muted);display:block;" id="regPreviewMeta">Age: - • Gender: - • Local Vault</small>
+          <small style="font-size:10.5px;color:var(--muted);display:block;" id="regPreviewMeta">Age: - • Gender: - • Shared Registry</small>
         </div>
         <span class="outcome-pill" id="regLockBadge">LOCKED</span>
       </div>
 
       <span class="field-label" style="margin-top:2px;">USERNAME *</span>
-      <input type="text" id="regUsername" placeholder="e.g. QIIQII168" oninput="handleUsernameInput()" />
+      <input type="text" id="regUsername" placeholder="e.g. TraderKhmer88" oninput="handleUsernameInput()" />
       <div class="err-inline" id="usernameDupErr">username is already</div>
 
       <div class="row-2">
@@ -900,52 +900,119 @@
   <script>
     const OWNER_USERNAME = 'QiiXiiqq';
     const TAKEN_USERNAMES_KEY = 'chart_taken_usernames';
+    const SEED_TAKEN_USERNAMES = [
+      'qiixiiqq', 'qiiqii168', 'admin', 'administrator', 'root', 'owner',
+      'trader', 'pro', 'vip', 'guest', 'test', 'demo', 'xauusd', 'btcusd'
+    ];
 
     (function(){
-      function buildPngIconDataUrl(size) {
+      function buildAnimePngIconDataUrl(size) {
         const c = document.createElement('canvas');
         c.width = size;
         c.height = size;
         const ctx = c.getContext('2d');
-        const pad = Math.round(size * 0.06);
-        const r = Math.round(size * 0.22);
 
-        ctx.fillStyle = '#060d13';
+        // Dark cyber-anime background gradient
+        const bgGrad = ctx.createLinearGradient(0, 0, size, size);
+        bgGrad.addColorStop(0, '#050b14');
+        bgGrad.addColorStop(0.55, '#09192c');
+        bgGrad.addColorStop(1, '#05101d');
+        ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, size, size);
 
-        ctx.fillStyle = '#0b161f';
+        // Subtle anime speed / aura ring
+        const aura = ctx.createRadialGradient(size * 0.5, size * 0.46, size * 0.06, size * 0.5, size * 0.46, size * 0.44);
+        aura.addColorStop(0, 'rgba(34, 211, 238, 0.34)');
+        aura.addColorStop(0.6, 'rgba(59, 130, 246, 0.14)');
+        aura.addColorStop(1, 'rgba(5, 11, 20, 0)');
+        ctx.fillStyle = aura;
+        ctx.fillRect(0, 0, size, size);
+
+        // Anime hair / visor silhouette framing
+        ctx.save();
+        const hairGrad = ctx.createLinearGradient(0, size * 0.12, size, size * 0.85);
+        hairGrad.addColorStop(0, '#1e293b');
+        hairGrad.addColorStop(0.5, '#0f172a');
+        hairGrad.addColorStop(1, '#090d16');
+
+        ctx.fillStyle = hairGrad;
         ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = Math.max(4, Math.round(size * 0.02));
+        ctx.lineWidth = Math.max(3, size * 0.015);
         ctx.beginPath();
-        ctx.roundRect(pad, pad, size - pad * 2, size - pad * 2, r);
+        ctx.moveTo(size * 0.22, size * 0.78);
+        ctx.lineTo(size * 0.18, size * 0.38);
+        ctx.lineTo(size * 0.33, size * 0.18);
+        ctx.lineTo(size * 0.50, size * 0.13);
+        ctx.lineTo(size * 0.68, size * 0.18);
+        ctx.lineTo(size * 0.82, size * 0.38);
+        ctx.lineTo(size * 0.78, size * 0.78);
+        ctx.lineTo(size * 0.67, size * 0.56);
+        ctx.lineTo(size * 0.56, size * 0.70);
+        ctx.lineTo(size * 0.46, size * 0.55);
+        ctx.lineTo(size * 0.34, size * 0.68);
+        ctx.closePath();
         ctx.fill();
         ctx.stroke();
 
-        const grad = ctx.createLinearGradient(0, 0, size, size);
-        grad.addColorStop(0, '#22d3ee');
-        grad.addColorStop(1, '#3b82f6');
+        // Glowing anime eyes (cyan & sky blue)
+        const eyeGrad = ctx.createLinearGradient(0, size * 0.36, 0, size * 0.50);
+        eyeGrad.addColorStop(0, '#67e8f9');
+        eyeGrad.addColorStop(1, '#2563eb');
 
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = Math.max(8, Math.round(size * 0.055));
+        // Left eye
+        ctx.fillStyle = eyeGrad;
+        ctx.beginPath();
+        ctx.moveTo(size * 0.29, size * 0.42);
+        ctx.quadraticCurveTo(size * 0.37, size * 0.37, size * 0.44, size * 0.43);
+        ctx.quadraticCurveTo(size * 0.37, size * 0.50, size * 0.29, size * 0.42);
+        ctx.fill();
+
+        // Right eye
+        ctx.beginPath();
+        ctx.moveTo(size * 0.56, size * 0.43);
+        ctx.quadraticCurveTo(size * 0.63, size * 0.37, size * 0.71, size * 0.42);
+        ctx.quadraticCurveTo(size * 0.63, size * 0.50, size * 0.56, size * 0.43);
+        ctx.fill();
+
+        // Anime eye highlights
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(size * 0.35, size * 0.41, Math.max(2.5, size * 0.022), 0, Math.PI * 2);
+        ctx.arc(size * 0.62, size * 0.41, Math.max(2.5, size * 0.022), 0, Math.PI * 2);
+        ctx.fill();
+
+        // Chart trend spark across lower visor
+        const lineGrad = ctx.createLinearGradient(size * 0.22, size * 0.82, size * 0.82, size * 0.64);
+        lineGrad.addColorStop(0, '#22d3ee');
+        lineGrad.addColorStop(1, '#34d399');
+        ctx.strokeStyle = lineGrad;
+        ctx.lineWidth = Math.max(4, size * 0.028);
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         ctx.beginPath();
-        ctx.moveTo(size * 0.22, size * 0.66);
-        ctx.lineTo(size * 0.40, size * 0.48);
-        ctx.lineTo(size * 0.54, size * 0.58);
-        ctx.lineTo(size * 0.78, size * 0.30);
+        ctx.moveTo(size * 0.24, size * 0.84);
+        ctx.lineTo(size * 0.42, size * 0.72);
+        ctx.lineTo(size * 0.56, size * 0.79);
+        ctx.lineTo(size * 0.76, size * 0.63);
         ctx.stroke();
 
+        // Sparkle star accent (top-right anime sparkle)
         ctx.fillStyle = '#22d3ee';
+        const sx = size * 0.80, sy = size * 0.22, sr = size * 0.055;
         ctx.beginPath();
-        ctx.arc(size * 0.78, size * 0.30, Math.max(6, size * 0.045), 0, Math.PI * 2);
+        ctx.moveTo(sx, sy - sr);
+        ctx.quadraticCurveTo(sx, sy, sx + sr, sy);
+        ctx.quadraticCurveTo(sx, sy, sx, sy + sr);
+        ctx.quadraticCurveTo(sx, sy, sx - sr, sy);
+        ctx.quadraticCurveTo(sx, sy, sx, sy - sr);
         ctx.fill();
+        ctx.restore();
 
         return c.toDataURL('image/png');
       }
 
-      const png180 = buildPngIconDataUrl(180);
-      const png512 = buildPngIconDataUrl(512);
+      const png180 = buildAnimePngIconDataUrl(180);
+      const png512 = buildAnimePngIconDataUrl(512);
       document.getElementById('appleIconLink').href = png180;
       const manifest = {
         name: 'Chart Analyzer', short_name: 'Chart Analyzer', start_url: './',
@@ -999,9 +1066,10 @@
     function getTakenUsernames() {
       try {
         const arr = JSON.parse(localStorage.getItem(TAKEN_USERNAMES_KEY) || '[]');
-        return Array.isArray(arr) ? arr : [];
+        const combined = [...SEED_TAKEN_USERNAMES, ...(Array.isArray(arr) ? arr : [])];
+        return Array.from(new Set(combined.map(x => String(x || '').trim().toLowerCase()).filter(Boolean)));
       } catch(e) {
-        return [];
+        return [...SEED_TAKEN_USERNAMES];
       }
     }
 
@@ -1017,7 +1085,7 @@
 
     function removeTakenUsername(uname) {
       const clean = (uname || '').trim().toLowerCase();
-      if (!clean) return;
+      if (!clean || SEED_TAKEN_USERNAMES.includes(clean)) return;
       const filtered = getTakenUsernames().filter(x => x !== clean);
       localStorage.setItem(TAKEN_USERNAMES_KEY, JSON.stringify(filtered));
     }
@@ -1163,7 +1231,7 @@
 
       document.getElementById('regAvatar').innerText = (uname ? uname[0] : 'Q').toUpperCase();
       document.getElementById('regPreviewName').innerText = uname || 'New Trader';
-      document.getElementById('regPreviewMeta').innerText = `Age: ${age || '-'} • Gender: ${gender || '-'} • Local Vault`;
+      document.getElementById('regPreviewMeta').innerText = `Age: ${age || '-'} • Gender: ${gender || '-'} • Shared Registry`;
       document.getElementById('topUserBtn').innerText = uname || 'Register';
 
       const badge = document.getElementById('regLockBadge');
@@ -1189,7 +1257,7 @@
       updatePasswordMeter(acc.password);
       applyOwnerVisibility(acc);
       const now = new Date().toLocaleTimeString();
-      document.getElementById('regAutoStatus').innerText = dup ? 'Duplicate Name' : ('Auto-saved ' + now);
+      document.getElementById('regAutoStatus').innerText = dup ? 'username is already' : ('Auto-saved ' + now);
       document.getElementById('regSavedLine').innerText = dup
         ? 'username is already'
         : (isAccountValid(acc)
