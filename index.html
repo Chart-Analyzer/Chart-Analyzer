@@ -183,6 +183,21 @@
     .err-inline.show { display: block; }
     input.input-err { border-color: #fb7185 !important; }
 
+    .auth-mode-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      margin-bottom: 10px;
+    }
+    .auth-tab-btn {
+      padding: 7px 4px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--panel2); color: var(--muted); font-size: 11px; font-weight: 800;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .auth-tab-btn.active {
+      background: rgba(34, 211, 238, 0.16); color: #7dd3fc; border-color: var(--accent);
+    }
+    .auth-panel { display: none; }
+    .auth-panel.active { display: block; }
+
     .reg-overlay {
       position: fixed; inset: 0; z-index: 120;
       display: none; align-items: center; justify-content: center;
@@ -198,6 +213,7 @@
       border-radius: 20px;
       padding: 16px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 24px rgba(34, 211, 238, 0.14);
+      max-height: 92dvh; overflow-y: auto;
     }
     .reg-top-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
@@ -208,7 +224,7 @@
       background: rgba(34, 211, 238, 0.14); color: var(--accent-2); border: 1px solid rgba(34, 211, 238, 0.35);
     }
     .autosave-pill { font-size: 10px; font-weight: 700; color: #34d399; }
-    .reg-head { text-align: center; margin-bottom: 12px; }
+    .reg-head { text-align: center; margin-bottom: 10px; }
     .reg-head h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.2px; }
     .reg-head p { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
     .profile-mini {
@@ -543,7 +559,7 @@
     </div>
   </div>
 
-  <!-- CENTERED COMPACT REGISTER MODAL -->
+  <!-- CENTERED COMPACT REGISTER / LOGIN / FORGET MODAL -->
   <div id="registerModal" class="reg-overlay">
     <div class="reg-box">
       <div class="reg-top-row">
@@ -552,8 +568,14 @@
       </div>
 
       <div class="reg-head">
-        <h2>Trader Register</h2>
-        <p>Create a structured account to unlock Chart Analyzer.</p>
+        <h2 id="authModalTitle">Trader Register</h2>
+        <p id="authModalSub">Create a structured account to unlock Chart Analyzer.</p>
+      </div>
+
+      <div class="auth-mode-tabs" id="authModeTabs">
+        <button type="button" class="auth-tab-btn active" id="tab-register" onclick="switchAuthMode('register')">Register</button>
+        <button type="button" class="auth-tab-btn" id="tab-login" onclick="switchAuthMode('login')">Login</button>
+        <button type="button" class="auth-tab-btn" id="tab-forgot" onclick="switchAuthMode('forgot')">Forget</button>
       </div>
 
       <div class="profile-mini">
@@ -565,39 +587,79 @@
         <span class="outcome-pill" id="regLockBadge">LOCKED</span>
       </div>
 
-      <span class="field-label" style="margin-top:2px;">USERNAME *</span>
-      <input type="text" id="regUsername" placeholder="e.g. TraderKhmer88" oninput="handleUsernameInput()" />
-      <div class="err-inline" id="usernameDupErr">username is already</div>
+      <!-- MODE 1: REGISTER -->
+      <div id="panel-register" class="auth-panel active">
+        <span class="field-label" style="margin-top:2px;">USERNAME *</span>
+        <input type="text" id="regUsername" placeholder="e.g. TraderKhmer88" oninput="handleUsernameInput()" />
+        <div class="err-inline" id="usernameDupErr">username is already</div>
 
-      <div class="row-2">
-        <div>
-          <span class="field-label">AGE</span>
-          <input type="number" id="regAge" min="13" max="100" placeholder="e.g. 22" oninput="autoSaveAccount()" />
+        <div class="row-2">
+          <div>
+            <span class="field-label">AGE</span>
+            <input type="number" id="regAge" min="13" max="100" placeholder="e.g. 22" oninput="autoSaveAccount()" />
+          </div>
+          <div>
+            <span class="field-label">GENDER</span>
+            <select id="regGender" onchange="autoSaveAccount()">
+              <option value="">Select</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
         </div>
-        <div>
-          <span class="field-label">GENDER</span>
-          <select id="regGender" onchange="autoSaveAccount()">
-            <option value="">Select</option>
-            <option value="Male">Male</option>
-            <option value="Female">Female</option>
-            <option value="Other">Other</option>
-          </select>
+
+        <span class="field-label">PASSWORD *</span>
+        <input type="password" id="regPassword" placeholder="Min 6 chars + letter + number" oninput="autoSaveAccount()" />
+        <div class="pwd-meter-wrap">
+          <div class="pwd-bar-bg"><div class="pwd-bar-fill" id="pwdBarFill"></div></div>
+          <div class="pwd-rules" id="pwdRulesText">
+            <span id="ruleLen" class="bad">• 6+ chars</span> &nbsp;
+            <span id="ruleAlpha" class="bad">• Letter</span> &nbsp;
+            <span id="ruleNum" class="bad">• Number</span>
+          </div>
         </div>
+
+        <button class="gen-btn" onclick="completeRegister()">REGISTER & UNLOCK APP</button>
+        <div class="status-line" id="regSavedLine" style="text-align:center;">Use a structured password (6+ chars, letter & number).</div>
       </div>
 
-      <span class="field-label">PASSWORD *</span>
-      <input type="password" id="regPassword" placeholder="Min 6 chars + letter + number" oninput="autoSaveAccount()" />
-      <div class="pwd-meter-wrap">
-        <div class="pwd-bar-bg"><div class="pwd-bar-fill" id="pwdBarFill"></div></div>
-        <div class="pwd-rules" id="pwdRulesText">
-          <span id="ruleLen" class="bad">• 6+ chars</span> &nbsp;
-          <span id="ruleAlpha" class="bad">• Letter</span> &nbsp;
-          <span id="ruleNum" class="bad">• Number</span>
-        </div>
+      <!-- MODE 2: LOGIN EXISTING ACCOUNT -->
+      <div id="panel-login" class="auth-panel">
+        <span class="field-label" style="margin-top:2px;">EXISTING USERNAME *</span>
+        <input type="text" id="loginUsername" placeholder="Enter your registered username" oninput="clearAuthFeedback()" />
+
+        <span class="field-label">PASSWORD *</span>
+        <input type="password" id="loginPassword" placeholder="Enter password for this username" oninput="clearAuthFeedback()" />
+
+        <div class="err-inline" id="loginErrMsg"></div>
+        <button class="gen-btn" onclick="completeLogin()">LOGIN & UNLOCK APP</button>
+        <div class="status-line" id="loginHintLine" style="text-align:center;">Matches your username with its saved password.</div>
       </div>
 
-      <button class="gen-btn" onclick="completeRegister()">REGISTER & UNLOCK APP</button>
-      <div class="status-line" id="regSavedLine" style="text-align:center;">Use a structured password (6+ chars, letter & number).</div>
+      <!-- MODE 3: FORGET PASSWORD BY USERNAME -->
+      <div id="panel-forgot" class="auth-panel">
+        <span class="field-label" style="margin-top:2px;">USERNAME *</span>
+        <input type="text" id="forgotUsername" placeholder="Enter registered username to reset" oninput="clearAuthFeedback()" />
+
+        <span class="field-label">NEW PASSWORD *</span>
+        <input type="password" id="forgotNewPassword" placeholder="New password (6+ chars, letter & number)" oninput="updateForgotMeter()" />
+        <div class="pwd-meter-wrap">
+          <div class="pwd-bar-bg"><div class="pwd-bar-fill" id="forgotPwdBarFill"></div></div>
+          <div class="pwd-rules">
+            <span id="fRuleLen" class="bad">• 6+ chars</span> &nbsp;
+            <span id="fRuleAlpha" class="bad">• Letter</span> &nbsp;
+            <span id="fRuleNum" class="bad">• Number</span>
+          </div>
+        </div>
+
+        <span class="field-label">CONFIRM NEW PASSWORD *</span>
+        <input type="password" id="forgotConfirmPassword" placeholder="Re-enter new password" oninput="clearAuthFeedback()" />
+
+        <div class="err-inline" id="forgotErrMsg"></div>
+        <button class="gen-btn" onclick="completeForgotPassword()">RESET PASSWORD & LOGIN</button>
+        <div class="status-line" id="forgotHintLine" style="text-align:center;">Requires an existing username before setting a new password.</div>
+      </div>
     </div>
   </div>
 
@@ -1010,7 +1072,7 @@
         <span class="sec-label">TRADER ACCOUNT</span>
         <p style="font-size:12px;color:var(--muted);margin-bottom:10px;" id="moreAccSummary">No account saved yet.</p>
         <div class="btn-row-2">
-          <button class="out-btn" onclick="openRegisterModal()">Edit Profile</button>
+          <button class="out-btn" onclick="openRegisterModal()">Edit / Login</button>
           <button class="out-btn lose" onclick="clearAccount()">Reset Account</button>
         </div>
       </div>
@@ -1075,6 +1137,7 @@
   <script>
     const OWNER_USERNAME = 'QiiXiiqq';
     const TAKEN_USERNAMES_KEY = 'chart_taken_usernames';
+    const ACCOUNTS_REGISTRY_KEY = 'chart_accounts_registry_v1';
     const PANEL_THEME_KEY = 'chart_panel_theme_v1';
     const SEED_TAKEN_USERNAMES = [
       'qiixiiqq', 'qiiqii168', 'admin', 'administrator', 'root', 'owner',
@@ -1087,6 +1150,195 @@
       gold: { bg: '#060c18', panel: '#0b162a', panel2: '#11223e', accent: '#fbbf24', accent2: '#f59e0b', btn: 'linear-gradient(90deg, #fbbf24, #38bdf8)' },
       neon: { bg: '#070612', panel: '#110d24', panel2: '#1a1436', accent: '#a78bfa', accent2: '#22d3ee', btn: 'linear-gradient(90deg, #22d3ee, #a78bfa)' }
     };
+
+    function getAccountsRegistry() {
+      try {
+        const reg = JSON.parse(localStorage.getItem(ACCOUNTS_REGISTRY_KEY) || '{}');
+        return (reg && typeof reg === 'object') ? reg : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveAccountsRegistry(reg) {
+      localStorage.setItem(ACCOUNTS_REGISTRY_KEY, JSON.stringify(reg));
+    }
+
+    function upsertRegistryAccount(acc) {
+      if (!acc || !acc.username) return;
+      const key = acc.username.trim().toLowerCase();
+      if (!key) return;
+      const reg = getAccountsRegistry();
+      reg[key] = {
+        username: acc.username.trim(),
+        age: acc.age || '',
+        gender: acc.gender || '',
+        password: acc.password || ''
+      };
+      saveAccountsRegistry(reg);
+      addTakenUsername(acc.username.trim());
+    }
+
+    function findRegistryAccount(uname) {
+      const key = (uname || '').trim().toLowerCase();
+      if (!key) return null;
+      const reg = getAccountsRegistry();
+      return reg[key] || null;
+    }
+
+    function clearAuthFeedback() {
+      ['loginErrMsg', 'forgotErrMsg'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.innerText = '';
+          el.classList.remove('show');
+        }
+      });
+    }
+
+    function showAuthError(id, msg) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.innerText = msg;
+        el.classList.add('show');
+      }
+    }
+
+    function switchAuthMode(mode) {
+      clearAuthFeedback();
+      const target = ['register', 'login', 'forgot'].includes(mode) ? mode : 'register';
+      document.querySelectorAll('#authModeTabs .auth-tab-btn').forEach(b => {
+        b.classList.toggle('active', b.id === 'tab-' + target);
+      });
+      document.querySelectorAll('.auth-panel').forEach(p => {
+        p.classList.toggle('active', p.id === 'panel-' + target);
+      });
+
+      const titleEl = document.getElementById('authModalTitle');
+      const subEl = document.getElementById('authModalSub');
+      if (target === 'register') {
+        titleEl.innerText = 'Trader Register';
+        subEl.innerText = 'Create a structured account to unlock Chart Analyzer.';
+      } else if (target === 'login') {
+        titleEl.innerText = 'Account Login';
+        subEl.innerText = 'Enter your registered username and matching password.';
+      } else {
+        titleEl.innerText = 'Forget Password';
+        subEl.innerText = 'Verify your username first, then set a new password.';
+      }
+    }
+
+    function updateForgotMeter() {
+      clearAuthFeedback();
+      const pwd = document.getElementById('forgotNewPassword').value || '';
+      const st = checkPasswordPolicy(pwd);
+      const score = (st.hasLen ? 1 : 0) + (st.hasAlpha ? 1 : 0) + (st.hasNum ? 1 : 0);
+      const fill = document.getElementById('forgotPwdBarFill');
+      if (fill) {
+        fill.style.width = (score / 3 * 100) + '%';
+        fill.style.background = score === 3 ? '#34d399' : (score === 2 ? '#fbbf24' : '#fb7185');
+      }
+      const fLen = document.getElementById('fRuleLen');
+      const fAlpha = document.getElementById('fRuleAlpha');
+      const fNum = document.getElementById('fRuleNum');
+      if (fLen) fLen.className = st.hasLen ? 'ok' : 'bad';
+      if (fAlpha) fAlpha.className = st.hasAlpha ? 'ok' : 'bad';
+      if (fNum) fNum.className = st.hasNum ? 'ok' : 'bad';
+    }
+
+    function completeLogin() {
+      clearAuthFeedback();
+      const uname = document.getElementById('loginUsername').value.trim();
+      const pwd = document.getElementById('loginPassword').value;
+      if (!uname) {
+        return showAuthError('loginErrMsg', 'សូមបញ្ចូល Username ជាមុនសិន។');
+      }
+      if (!pwd) {
+        return showAuthError('loginErrMsg', 'សូមបញ្ចូល Password សម្រាប់ Username នេះ។');
+      }
+
+      const found = findRegistryAccount(uname);
+      const curAcc = getSavedAccount();
+      const matchedAcc = found || (curAcc && curAcc.username && curAcc.username.trim().toLowerCase() === uname.toLowerCase() ? curAcc : null);
+
+      if (!matchedAcc) {
+        return showAuthError('loginErrMsg', 'រកមិនឃើញ Username នេះទេ។ សូមពិនិត្យម្ដងទៀត ឬចុច Register។');
+      }
+      if (matchedAcc.password !== pwd) {
+        return showAuthError('loginErrMsg', 'Password មិនត្រឹមត្រូវសម្រាប់ Username នេះទេ។');
+      }
+
+      const activeAcc = {
+        username: matchedAcc.username,
+        age: matchedAcc.age || '',
+        gender: matchedAcc.gender || '',
+        password: matchedAcc.password
+      };
+      upsertRegistryAccount(activeAcc);
+      localStorage.setItem('chart_trader_account', JSON.stringify(activeAcc));
+
+      document.getElementById('regUsername').value = activeAcc.username;
+      document.getElementById('regAge').value = activeAcc.age;
+      document.getElementById('regGender').value = activeAcc.gender;
+      document.getElementById('regPassword').value = activeAcc.password;
+
+      refreshAccountUI(activeAcc);
+      updatePasswordMeter(activeAcc.password);
+      applyOwnerVisibility(activeAcc);
+      closeRegisterModalIfValid();
+      switchView('analyzer');
+    }
+
+    function completeForgotPassword() {
+      clearAuthFeedback();
+      const uname = document.getElementById('forgotUsername').value.trim();
+      const newPwd = document.getElementById('forgotNewPassword').value;
+      const confirmPwd = document.getElementById('forgotConfirmPassword').value;
+
+      if (!uname) {
+        return showAuthError('forgotErrMsg', 'សូមបញ្ចូល Username ដែលបានចុះឈ្មោះ។');
+      }
+
+      const found = findRegistryAccount(uname);
+      const curAcc = getSavedAccount();
+      const targetAcc = found || (curAcc && curAcc.username && curAcc.username.trim().toLowerCase() === uname.toLowerCase() ? curAcc : null);
+
+      if (!targetAcc) {
+        return showAuthError('forgotErrMsg', 'Username នេះមិនទាន់មានក្នុងប្រព័ន្ធទេ។ មិនអាចដូរ Password បានទេ។');
+      }
+
+      const pol = checkPasswordPolicy(newPwd);
+      if (!pol.valid) {
+        return showAuthError('forgotErrMsg', 'Password ថ្មីត្រូវមានយ៉ាងតិច ៦ តួអក្សរ មានទាំងអក្សរ និងលេខ។');
+      }
+      if (newPwd !== confirmPwd) {
+        return showAuthError('forgotErrMsg', 'Confirm Password មិនដូចគ្នាទេ។');
+      }
+
+      const updatedAcc = {
+        username: targetAcc.username,
+        age: targetAcc.age || '',
+        gender: targetAcc.gender || '',
+        password: newPwd
+      };
+      upsertRegistryAccount(updatedAcc);
+      localStorage.setItem('chart_trader_account', JSON.stringify(updatedAcc));
+
+      document.getElementById('regUsername').value = updatedAcc.username;
+      document.getElementById('regAge').value = updatedAcc.age;
+      document.getElementById('regGender').value = updatedAcc.gender;
+      document.getElementById('regPassword').value = updatedAcc.password;
+      document.getElementById('forgotNewPassword').value = '';
+      document.getElementById('forgotConfirmPassword').value = '';
+      updateForgotMeter();
+
+      refreshAccountUI(updatedAcc);
+      updatePasswordMeter(updatedAcc.password);
+      applyOwnerVisibility(updatedAcc);
+      alert('ដូរ Password ថ្មីជោគជ័យសម្រាប់ Username: ' + updatedAcc.username);
+      closeRegisterModalIfValid();
+      switchView('analyzer');
+    }
 
     function applyPanelColorConfig(cfg, save = true) {
       if (!cfg) return;
@@ -1398,6 +1650,7 @@
     function isUsernameTaken(uname) {
       const clean = (uname || '').trim().toLowerCase();
       if (!clean) return false;
+      if (findRegistryAccount(clean)) return true;
       const curAcc = getSavedAccount();
       const curName = curAcc && curAcc.username ? curAcc.username.trim().toLowerCase() : '';
       if (curName && clean === curName) return false;
@@ -1483,15 +1736,17 @@
 
     function isAccountValid(acc) {
       if (!acc || !acc.username || acc.username.trim().length < 2) return false;
-      if (isUsernameTaken(acc.username)) return false;
+      const regMatch = findRegistryAccount(acc.username);
+      if (regMatch && regMatch.password !== acc.password) return false;
       return checkPasswordPolicy(acc.password).valid;
     }
 
-    function openRegisterModal() {
+    function openRegisterModal(defaultTab = 'register') {
       const acc = getSavedAccount();
       const uname = acc ? (acc.username || '') : '';
       updatePasswordMeter(acc ? acc.password : '');
       updateDuplicateUsernameUI(uname);
+      switchAuthMode(defaultTab);
       document.getElementById('registerModal').classList.add('active');
       document.body.classList.add('locked');
     }
@@ -1499,7 +1754,7 @@
     function closeRegisterModalIfValid() {
       const acc = getSavedAccount();
       if (!isAccountValid(acc)) {
-        openRegisterModal();
+        openRegisterModal('register');
         return false;
       }
       document.getElementById('registerModal').classList.remove('active');
@@ -1509,6 +1764,9 @@
 
     function loadSavedAccount() {
       const acc = getSavedAccount();
+      if (acc && acc.username && acc.password) {
+        upsertRegistryAccount(acc);
+      }
       if (!acc) {
         refreshAccountUI(null);
         updatePasswordMeter('');
@@ -1557,14 +1815,17 @@
         gender: document.getElementById('regGender').value.trim(),
         password: document.getElementById('regPassword').value
       };
-      localStorage.setItem('chart_trader_account', JSON.stringify(acc));
+      if (!dup && acc.username && checkPasswordPolicy(acc.password).valid) {
+        localStorage.setItem('chart_trader_account', JSON.stringify(acc));
+        upsertRegistryAccount(acc);
+      }
       refreshAccountUI(acc);
       updatePasswordMeter(acc.password);
       applyOwnerVisibility(acc);
       const now = new Date().toLocaleTimeString();
       document.getElementById('regAutoStatus').innerText = dup ? 'username is already' : ('Auto-saved ' + now);
       document.getElementById('regSavedLine').innerText = dup
-        ? 'username is already'
+        ? 'username is already (Switch to Login or Forget)'
         : (isAccountValid(acc)
             ? 'Password valid & auto-saved at ' + now + '.'
             : 'Password needs 6+ chars, at least 1 letter & 1 number.');
@@ -1584,19 +1845,23 @@
         return alert('Password ត្រូវមានយ៉ាងតិច ៦ តួអក្សរ មានទាំងអក្សរ (A-Z / a-z) និងលេខ (0-9)។');
       }
 
-      addTakenUsername(uname);
-      autoSaveAccount();
-      const acc = getSavedAccount();
-      applyOwnerVisibility(acc);
+      const acc = {
+        username: uname,
+        age: document.getElementById('regAge').value.trim(),
+        gender: document.getElementById('regGender').value.trim(),
+        password: pwd
+      };
+      localStorage.setItem('chart_trader_account', JSON.stringify(acc));
+      upsertRegistryAccount(acc);
+
+      const savedAcc = getSavedAccount();
+      refreshAccountUI(savedAcc);
+      applyOwnerVisibility(savedAcc);
       closeRegisterModalIfValid();
       switchView('analyzer');
     }
 
     function clearAccount() {
-      const prev = getSavedAccount();
-      if (prev && prev.username) {
-        removeTakenUsername(prev.username);
-      }
       localStorage.removeItem('chart_trader_account');
       document.getElementById('regUsername').value = '';
       document.getElementById('regAge').value = '';
@@ -1606,9 +1871,9 @@
       updatePasswordMeter('');
       applyOwnerVisibility(null);
       updateDuplicateUsernameUI('');
-      document.getElementById('regAutoStatus').innerText = 'Reset';
-      document.getElementById('regSavedLine').innerText = 'Account reset. Registration required.';
-      openRegisterModal();
+      document.getElementById('regAutoStatus').innerText = 'Logged out';
+      document.getElementById('regSavedLine').innerText = 'Active session cleared. Login or Register to continue.';
+      openRegisterModal('login');
     }
 
     window.onload = () => {
@@ -1625,7 +1890,7 @@
       syncRiskChipsAndCalc();
 
       if (!isAccountValid(acc)) {
-        openRegisterModal();
+        openRegisterModal('register');
       } else {
         closeRegisterModalIfValid();
       }
