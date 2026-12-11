@@ -912,7 +912,6 @@
         c.height = size;
         const ctx = c.getContext('2d');
 
-        // Dark cyber-anime background gradient
         const bgGrad = ctx.createLinearGradient(0, 0, size, size);
         bgGrad.addColorStop(0, '#050b14');
         bgGrad.addColorStop(0.55, '#09192c');
@@ -920,7 +919,6 @@
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, size, size);
 
-        // Subtle anime speed / aura ring
         const aura = ctx.createRadialGradient(size * 0.5, size * 0.46, size * 0.06, size * 0.5, size * 0.46, size * 0.44);
         aura.addColorStop(0, 'rgba(34, 211, 238, 0.34)');
         aura.addColorStop(0.6, 'rgba(59, 130, 246, 0.14)');
@@ -928,7 +926,6 @@
         ctx.fillStyle = aura;
         ctx.fillRect(0, 0, size, size);
 
-        // Anime hair / visor silhouette framing
         ctx.save();
         const hairGrad = ctx.createLinearGradient(0, size * 0.12, size, size * 0.85);
         hairGrad.addColorStop(0, '#1e293b');
@@ -954,12 +951,10 @@
         ctx.fill();
         ctx.stroke();
 
-        // Glowing anime eyes (cyan & sky blue)
         const eyeGrad = ctx.createLinearGradient(0, size * 0.36, 0, size * 0.50);
         eyeGrad.addColorStop(0, '#67e8f9');
         eyeGrad.addColorStop(1, '#2563eb');
 
-        // Left eye
         ctx.fillStyle = eyeGrad;
         ctx.beginPath();
         ctx.moveTo(size * 0.29, size * 0.42);
@@ -967,21 +962,18 @@
         ctx.quadraticCurveTo(size * 0.37, size * 0.50, size * 0.29, size * 0.42);
         ctx.fill();
 
-        // Right eye
         ctx.beginPath();
         ctx.moveTo(size * 0.56, size * 0.43);
         ctx.quadraticCurveTo(size * 0.63, size * 0.37, size * 0.71, size * 0.42);
         ctx.quadraticCurveTo(size * 0.63, size * 0.50, size * 0.56, size * 0.43);
         ctx.fill();
 
-        // Anime eye highlights
         ctx.fillStyle = '#ffffff';
         ctx.beginPath();
         ctx.arc(size * 0.35, size * 0.41, Math.max(2.5, size * 0.022), 0, Math.PI * 2);
         ctx.arc(size * 0.62, size * 0.41, Math.max(2.5, size * 0.022), 0, Math.PI * 2);
         ctx.fill();
 
-        // Chart trend spark across lower visor
         const lineGrad = ctx.createLinearGradient(size * 0.22, size * 0.82, size * 0.82, size * 0.64);
         lineGrad.addColorStop(0, '#22d3ee');
         lineGrad.addColorStop(1, '#34d399');
@@ -996,7 +988,6 @@
         ctx.lineTo(size * 0.76, size * 0.63);
         ctx.stroke();
 
-        // Sparkle star accent (top-right anime sparkle)
         ctx.fillStyle = '#22d3ee';
         const sx = size * 0.80, sy = size * 0.22, sr = size * 0.055;
         ctx.beginPath();
@@ -1028,6 +1019,34 @@
     let entryImg = null, htfImg = null, selectedTF = 'M15', currentLang = 'EN', lastReport = null;
     let watcherTimer = null;
     let currentSignalFilter = 'ALL';
+
+    function safeParseJson(rawText) {
+      let s = String(rawText || '')
+        .replace(/```json/gi, '')
+        .replace(/```/g, '')
+        .trim();
+
+      const firstBrace = s.indexOf('{');
+      const lastBrace = s.lastIndexOf('}');
+      if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+        s = s.slice(firstBrace, lastBrace + 1);
+      }
+
+      try {
+        return JSON.parse(s);
+      } catch (_) {}
+
+      // Strip // comments outside strings
+      s = s.replace(/(^|[^:])\/\/.*$/gm, '$1');
+      // Remove trailing commas before } or ]
+      s = s.replace(/,\s*([}\]])/g, '$1');
+      // Quote unquoted object keys: { key: "val" } or , key: "val"
+      s = s.replace(/([{,]\s*)([A-Za-z0-9_$-]+)\s*:/g, '$1"$2":');
+      // Remove trailing commas again after normalization
+      s = s.replace(/,\s*([}\]])/g, '$1');
+
+      return JSON.parse(s);
+    }
 
     function toggleKeyVis(inputId, btn) {
       const el = document.getElementById(inputId);
@@ -1739,7 +1758,7 @@ ${price ? 'Current Price: ' + price : ''}
 ${notes ? 'Trader Notes: ' + notes : ''}
 Language for all text fields: ${langNames[currentLang]}.
 
-Return ONLY valid JSON (no markdown) matching this exact structure:
+Return ONLY valid JSON with double-quoted property names (no markdown, no comments, no trailing commas) matching this exact structure:
 {
   "direction": "BUY" or "SELL" or "WAIT",
   "win_rate": "e.g. 72%",
@@ -1768,15 +1787,18 @@ Return ONLY valid JSON (no markdown) matching this exact structure:
       if (htfImg) parts.push({ inline_data: { mime_type: htfImg.mime, data: htfImg.data } });
 
       try {
-        const data = await callGeminiWithFallback(keys, { contents: [{ parts }] });
+        const data = await callGeminiWithFallback(keys, {
+          contents: [{ parts }],
+          generationConfig: { responseMimeType: 'application/json' }
+        });
 
         clearInterval(timer);
         document.getElementById('progFill').style.width = '100%';
         document.getElementById('aiStepText').innerText = 'Multi-TF confluence ready';
         document.getElementById('aiRightLabel').innerText = 'Analysis ready';
 
-        let raw = data.candidates[0].content.parts[0].text.trim().replace(/```json/gi, '').replace(/```/g, '').trim();
-        const r = JSON.parse(raw);
+        const raw = data.candidates[0].content.parts[0].text;
+        const r = safeParseJson(raw);
         lastReport = {
           ...r,
           id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
