@@ -484,6 +484,66 @@
     .gen-btn:disabled { opacity: 0.6; }
     .status-line { font-size: 11px; color: var(--muted); margin-top: 8px; }
 
+    /* === LIVE CHART VIEW ENHANCEMENTS === */
+    .live-top-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .live-scan-corner-btn {
+      flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 13px; border: none; border-radius: 12px;
+      font-size: 11px; font-weight: 900; letter-spacing: 0.3px;
+      color: #041019;
+      background: linear-gradient(135deg, #facc15 0%, #22d3ee 55%, #3b82f6 100%);
+      box-shadow: 0 4px 16px rgba(34, 211, 238, 0.32);
+      cursor: pointer; white-space: nowrap;
+      transition: transform 0.16s ease, opacity 0.2s ease;
+    }
+    .live-scan-corner-btn:active { transform: scale(0.95); }
+    .live-scan-corner-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .live-control-strip {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--panel); border: 1px solid var(--border-hi);
+      border-radius: 12px; padding: 6px 8px; margin-bottom: 10px;
+    }
+    .live-price-input-box {
+      position: relative; flex: 1; display: flex; align-items: center; min-width: 0;
+    }
+    .live-price-input-box input {
+      padding: 7px 26px 7px 9px; font-size: 13px; font-weight: 800;
+      border-radius: 8px; background: var(--panel2); border: 1px solid var(--border);
+    }
+    .live-clear-x {
+      position: absolute; right: 6px; background: none; border: none;
+      color: var(--muted); font-size: 14px; font-weight: 800; cursor: pointer; padding: 2px 4px;
+    }
+    .live-expand-btn {
+      padding: 7px 10px; border-radius: 8px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.14);
+      color: #fbbf24; font-size: 11px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .live-chart-shell {
+      position: relative;
+      width: 100%;
+      height: 58vh;
+      min-height: 440px;
+      max-height: 85vh;
+      resize: vertical;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid var(--border-hi);
+      background: var(--panel2);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+      transition: height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .live-chart-shell.expanded {
+      height: 80vh;
+    }
+
     .ai-box {
       background: radial-gradient(circle at 22% 20%, rgba(34, 211, 238, 0.22), rgba(59, 130, 246, 0.12), var(--panel2) 78%);
       border: 1px solid var(--border-hi);
@@ -1264,29 +1324,51 @@
     </div>
   </div>
 
-  <!-- VIEW LIVE CHART (SEPARATE VIEW FROM SCREENSHOT ANALYZER) -->
+  <!-- VIEW LIVE CHART (LARGE EXPANDABLE GRAPH + LIVE PRICE INPUT + CORNER SCAN BUTTON) -->
   <div id="view-live-chart" class="view">
     <div class="container">
-      <div class="page-title">Live Gold Chart</div>
-      <div class="page-sub">Real-time chart view + full Gold scan (swings, OB, FVG, Buy/Sell levels & news) on live price.</div>
-
-      <div class="card">
-        <div class="sec-row" style="margin-bottom:8px;">
-          <span class="sec-label" style="margin-bottom:0;">LIVE CHART & REAL-TIME GOLD PRICE</span>
-          <span class="tf-chip" id="liveGoldPriceBadge">XAUUSD: Checking...</span>
+      <div class="live-top-bar">
+        <div style="min-width:0;">
+          <div class="page-title" style="font-size:20px;">Live Gold Chart</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="liveGoldFeedStatus">
+            XAUUSD (M15) • Real-time graph & live price scan
+          </div>
         </div>
 
-        <div class="sec-row" style="margin-bottom:8px;gap:8px;">
-          <small style="font-size:10.5px;color:var(--muted);" id="liveGoldFeedStatus">Feed: Checking live price...</small>
-          <button type="button" class="mini-btn" onclick="refreshLiveGoldPriceBadge(true)">↻ Sync Price</button>
-        </div>
-
-        <div id="tv_live_chart_container" style="width:100%;height:290px;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:var(--panel2);"></div>
-
-        <button type="button" class="gen-btn" id="analyzeLiveGoldFullBtn" onclick="runLiveGoldFullAnalysis()">
-          FULL LIVE GOLD SCAN: LEVELS, OB, FVG, SWINGS & SIGNAL
+        <button type="button" class="live-scan-corner-btn" id="analyzeLiveGoldFullBtn" onclick="runLiveGoldFullAnalysis()">
+          <span>⚡</span>
+          <span>FULL LIVE SCAN</span>
         </button>
-        <div class="status-line" id="liveChartStatusLine">Separate Live Graph view ready — syncs live price before full scan.</div>
+      </div>
+
+      <div class="live-control-strip">
+        <span class="tf-chip" id="liveGoldPriceBadge" style="flex-shrink:0;color:#fbbf24;border-color:rgba(251,191,36,0.38);">XAU</span>
+
+        <div class="live-price-input-box">
+          <input
+            type="number"
+            inputmode="decimal"
+            step="any"
+            id="liveTabPriceInput"
+            placeholder="Live Price (e.g. 3732.05)"
+            oninput="syncLivePriceFromTab(this.value)"
+          />
+          <button type="button" class="live-clear-x" onclick="clearLiveTabPrice()" title="Clear">×</button>
+        </div>
+
+        <button type="button" class="mini-btn" style="flex-shrink:0;" onclick="refreshLiveGoldPriceBadge(true)">↻ Sync</button>
+
+        <button type="button" class="live-expand-btn" id="btnExpandLiveChart" onclick="toggleLiveChartExpand()">
+          ⤢ ពង្រីក
+        </button>
+      </div>
+
+      <div id="liveChartFrameWrap" class="live-chart-shell">
+        <div id="tv_live_chart_container" style="width:100%;height:100%;"></div>
+      </div>
+
+      <div class="status-line" id="liveChartStatusLine" style="margin-top:8px;">
+        មើលតម្លៃផ្ទាល់លើក្រាហ្វ រួចវាយតម្លៃចូល Live Price ហើយចុច ⚡ FULL LIVE SCAN នៅខាងលើស្តាំ។
       </div>
     </div>
   </div>
@@ -1396,6 +1478,7 @@
     let detectedNewsEvents = [];
     let autoNewsInterval = null;
     let liveGoldSyncTimer = null;
+    let isLiveChartExpanded = false;
 
     function getGmt7Now() {
       const now = new Date();
@@ -1614,6 +1697,45 @@
       box.appendChild(script);
     }
 
+    function syncLivePriceFromTab(val) {
+      const clean = String(val || "").trim();
+      const mainPriceInp = document.getElementById("priceInput");
+      if (mainPriceInp) mainPriceInp.value = clean;
+
+      const sym = (document.getElementById("symbolInput")?.value || "XAUUSD").trim().toUpperCase();
+      const tf = selectedTF || "M15";
+      const badge = document.getElementById("liveGoldPriceBadge");
+      const feedEl = document.getElementById("liveGoldFeedStatus");
+
+      if (badge) {
+        badge.innerText = clean ? `${sym}: ${clean}` : sym;
+      }
+      if (feedEl) {
+        feedEl.innerText = clean
+          ? `${sym} (${tf}) • Live Price: ${clean} (Synced)`
+          : `${sym} (${tf}) • Enter price from chart or click Sync`;
+      }
+    }
+
+    function clearLiveTabPrice() {
+      const inp = document.getElementById("liveTabPriceInput");
+      if (inp) {
+        inp.value = "";
+        syncLivePriceFromTab("");
+        inp.focus();
+      }
+    }
+
+    function toggleLiveChartExpand() {
+      const wrap = document.getElementById("liveChartFrameWrap");
+      const btn = document.getElementById("btnExpandLiveChart");
+      if (!wrap || !btn) return;
+
+      isLiveChartExpanded = !isLiveChartExpanded;
+      wrap.classList.toggle("expanded", isLiveChartExpanded);
+      btn.innerHTML = isLiveChartExpanded ? "⤡ បង្រួម" : "⤢ ពង្រីក";
+    }
+
     async function fetchRealGoldPriceNow() {
       const sym = (document.getElementById("symbolInput")?.value || "XAUUSD").trim().toUpperCase();
       const tdKey = getEffectiveTdKey();
@@ -1643,6 +1765,11 @@
         } catch (_) {}
       }
 
+      const tabVal = extractMidPrice(document.getElementById("liveTabPriceInput")?.value || "");
+      if (!isNaN(tabVal) && tabVal > 0) {
+        return { price: tabVal.toFixed(2), source: "Live Input" };
+      }
+
       const manual = extractMidPrice(document.getElementById("priceInput")?.value || "");
       if (!isNaN(manual) && manual > 0) {
         return { price: manual.toFixed(2), source: "Price Input" };
@@ -1658,15 +1785,20 @@
 
       const badge = document.getElementById("liveGoldPriceBadge");
       const feedEl = document.getElementById("liveGoldFeedStatus");
+      const tabInp = document.getElementById("liveTabPriceInput");
+      const mainInp = document.getElementById("priceInput");
+
       if (badge) {
-        badge.innerText = info.price ? `${sym} (${tf}): ${info.price}` : `${sym} (${tf}): Set Price / API`;
+        badge.innerText = info.price ? `${sym}: ${info.price}` : sym;
       }
       if (feedEl) {
-        feedEl.innerText = info.price ? `Feed: ${info.source}` : "Feed: Enter price in Price field or TwelveData key";
+        feedEl.innerText = info.price
+          ? `${sym} (${tf}) • ${info.source}: ${info.price}`
+          : `${sym} (${tf}) • Enter price from chart above`;
       }
-      if (info.price && document.getElementById("priceInput")) {
-        const pInp = document.getElementById("priceInput");
-        if (fillInput || !pInp.value.trim()) pInp.value = info.price;
+      if (info.price) {
+        if (tabInp && (fillInput || !tabInp.value.trim())) tabInp.value = info.price;
+        if (mainInp && (fillInput || !mainInp.value.trim())) mainInp.value = info.price;
       }
       return info;
     }
@@ -1678,11 +1810,17 @@
       const sym = (document.getElementById("symbolInput")?.value || "XAUUSD").trim().toUpperCase();
       const macroTf = selectedMacroTF || "H4";
       const tf = selectedTF || "M15";
-      const liveInfo = await refreshLiveGoldPriceBadge(true);
-      const price = liveInfo.price || (document.getElementById("priceInput")?.value || "").trim();
+
+      const tabRaw = (document.getElementById("liveTabPriceInput")?.value || "").trim();
+      if (tabRaw) syncLivePriceFromTab(tabRaw);
+
+      const liveInfo = await refreshLiveGoldPriceBadge(false);
+      const price = tabRaw || liveInfo.price || (document.getElementById("priceInput")?.value || "").trim();
 
       if (!price) {
-        return alert("សូមបញ្ចូលតម្លៃ Gold បច្ចុប្បន្នក្នុង Price ឬដាក់ Twelve Data API key ជាមុន ដើម្បីឱ្យ AI វិភាគលើតម្លៃពិតជាក់ស្តែង។");
+        const tabInp = document.getElementById("liveTabPriceInput");
+        if (tabInp) tabInp.focus();
+        return alert("សូមវាយបញ្ចូលតម្លៃ Gold បច្ចុប្បន្នដែលឃើញលើក្រាហ្វ (ឧទាហរណ៍ 3732.05) ទៅក្នុងប្រអប់ Live Price ជាមុនសិន!");
       }
 
       const newsData = (document.getElementById("newsInput")?.value || "").trim();
@@ -1695,7 +1833,7 @@
 
       const btn = document.getElementById("analyzeLiveGoldFullBtn");
       const liveStatus = document.getElementById("liveChartStatusLine");
-      if (btn) { btn.disabled = true; btn.innerText = "FULL LIVE GOLD SCAN: STRUCTURE, OB, FVG, SWINGS & LEVELS..."; }
+      if (btn) { btn.disabled = true; btn.innerHTML = "<span>⏳</span><span>SCANNING...</span>"; }
       if (liveStatus) liveStatus.innerText = `Scanning live ${sym} @ ${price} (${liveInfo.source}) — swings, OB, FVG, Buy/Sell levels & news...`;
 
       try {
@@ -1865,7 +2003,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         if (liveStatus) liveStatus.innerText = "Error: " + err.message;
         alert("Live Gold analysis error: " + err.message);
       } finally {
-        if (btn) { btn.disabled = false; btn.innerText = "FULL LIVE GOLD SCAN: LEVELS, OB, FVG, SWINGS & SIGNAL"; }
+        if (btn) { btn.disabled = false; btn.innerHTML = "<span>⚡</span><span>FULL LIVE SCAN</span>"; }
       }
     }
 
@@ -2388,6 +2526,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       clearImg({ stopPropagation: () => {} }, "entry");
       clearImg({ stopPropagation: () => {} }, "htf");
       document.getElementById("priceInput").value = "";
+      if (document.getElementById("liveTabPriceInput")) document.getElementById("liveTabPriceInput").value = "";
       document.getElementById("newsInput").value = "";
       document.getElementById("journalNoteInput").value = "";
       document.getElementById("notesInput").value = "";
@@ -2650,6 +2789,17 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         symInp.addEventListener("change", () => {
           renderDedicatedLiveChart();
           refreshLiveGoldPriceBadge(false);
+        });
+      }
+
+      const mainPriceInp = document.getElementById("priceInput");
+      if (mainPriceInp) {
+        mainPriceInp.addEventListener("input", () => {
+          const tabInp = document.getElementById("liveTabPriceInput");
+          if (tabInp && tabInp.value !== mainPriceInp.value) {
+            tabInp.value = mainPriceInp.value;
+            syncLivePriceFromTab(mainPriceInp.value);
+          }
         });
       }
 
