@@ -3037,7 +3037,6 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       updateWinStats();
       syncRiskChipsAndCalc();
 
-      // Auto-start TP/SL watcher so alerts work automatically when app is open
       startWatcherLoop(true);
 
       if (!isAccountValid(acc)) {
@@ -3062,13 +3061,42 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       } catch(e){}
     }
 
-    function sendAlert(title, body) {
+    // ផ្ញើសារ Alert ទៅ Cloudflare Worker (/alert) -> Telegram Bot
+    async function sendAlertToTelegramWorker(payload) {
+      const proxyUrl = getEffectiveWorkerUrl();
+      if (!proxyUrl) return;
+      try {
+        await fetch(`${proxyUrl}/alert`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {
+        console.warn("Telegram worker alert failed:", e);
+      }
+    }
+
+    function sendAlert(title, body, meta = {}) {
       playAlertSound();
       if ("Notification" in window && Notification.permission === "granted") {
         try {
           new Notification(title, { body });
         } catch (_) {}
       }
+      sendAlertToTelegramWorker({
+        outcome: meta.outcome || (title.includes("WIN") ? "WIN" : (title.includes("LOSE") ? "LOSE" : "ALERT")),
+        direction: meta.direction || "",
+        sym: meta.sym || (document.getElementById("symbolInput")?.value || "XAUUSD"),
+        tf: meta.tf || selectedTF || "M15",
+        reason: body,
+        price: meta.price || "",
+        entry: meta.entry || "",
+        sl: meta.sl || "",
+        tp1: meta.tp1 || "",
+        tp2: meta.tp2 || "",
+        tp3: meta.tp3 || "",
+        message: `*${title}*\n${body}`
+      });
       alert(title + "\n" + body);
     }
 
@@ -3141,7 +3169,18 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         if (hit) {
           setSignalOutcomeById(trade.id, hit.outcome);
           triggeredCount++;
-          sendAlert(`${hit.outcome} ALERT: ${trade.direction} ${trade.sym}`, hit.msg);
+          sendAlert(`${hit.outcome} ALERT: ${trade.direction} ${trade.sym}`, hit.msg, {
+            outcome: hit.outcome,
+            direction: trade.direction,
+            sym: trade.sym,
+            tf: trade.tf,
+            price: String(curPrice),
+            entry: trade.entry,
+            sl: trade.sl,
+            tp1: trade.tp1,
+            tp2: trade.tp2,
+            tp3: trade.tp3
+          });
         }
       }
       return triggeredCount;
