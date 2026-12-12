@@ -484,7 +484,6 @@
     .gen-btn:disabled { opacity: 0.6; }
     .status-line { font-size: 11px; color: var(--muted); margin-top: 8px; }
 
-    /* === LIVE CHART VIEW ENHANCEMENTS (EQUAL TO ANALYZER BLOCK) === */
     .live-top-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       margin-bottom: 10px;
@@ -503,10 +502,46 @@
     .live-scan-corner-btn:active { transform: scale(0.95); }
     .live-scan-corner-btn:disabled { opacity: 0.6; cursor: wait; }
 
+    .live-tf-selector-card {
+      background: var(--panel);
+      border: 1px solid var(--border-hi);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+    .live-tf-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      margin-bottom: 6px;
+    }
+    .live-tf-row:last-child { margin-bottom: 0; }
+    .live-tf-lbl {
+      font-size: 10px; font-weight: 800; color: var(--muted);
+      min-width: 68px; text-transform: uppercase;
+    }
+    .live-tf-pills {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; flex: 1;
+    }
+    .live-tf-pill {
+      padding: 6px 0; border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel2); color: var(--muted);
+      font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .live-tf-pill.active {
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc; border-color: var(--accent);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.22);
+    }
+
     .live-control-strip {
       display: flex; align-items: center; gap: 6px;
       background: var(--panel); border: 1px solid var(--border-hi);
       border-radius: 12px; padding: 6px 8px; margin-bottom: 10px;
+    }
+    .live-sym-select {
+      width: auto; max-width: 98px; padding: 7px 6px; font-size: 11px; font-weight: 800;
+      border-radius: 8px; color: #fbbf24; border-color: rgba(251, 191, 36, 0.38);
+      flex-shrink: 0;
     }
     .live-price-input-box {
       position: relative; flex: 1; display: flex; align-items: center; min-width: 0;
@@ -526,7 +561,6 @@
       color: #fbbf24; font-size: 11px; font-weight: 800;
       cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
-    /* Matched to Analyzer full block height so Analyzer is never larger than Live Chart */
     .live-chart-shell {
       position: relative;
       width: 100%;
@@ -868,29 +902,30 @@
   <div id="view-overview" class="view">
     <div class="container">
       <div class="page-title">Overview</div>
-      <div class="page-sub">Win rate tracker, watchlist, and live TP/SL alert status.</div>
+      <div class="page-sub">Clear win rate tracker, auto-save status & live TP/SL alert watcher.</div>
 
       <div class="stats-3">
-        <div class="stat-box"><small>WIN RATE</small><strong id="ovWinRate" style="color:#38bdf8;">0%</strong></div>
-        <div class="stat-box"><small>WINS</small><strong id="ovWins" style="color:#34d399;">0</strong></div>
-        <div class="stat-box"><small>LOSSES</small><strong id="ovLosses" style="color:#fb7185;">0</strong></div>
+        <div class="stat-box"><small>WIN RATE (W/(W+L))</small><strong id="ovWinRate" style="color:#38bdf8;">0%</strong></div>
+        <div class="stat-box"><small>WINS (TP HIT)</small><strong id="ovWins" style="color:#34d399;">0</strong></div>
+        <div class="stat-box"><small>LOSSES (SL HIT)</small><strong id="ovLosses" style="color:#fb7185;">0</strong></div>
       </div>
 
       <div class="card">
-        <span class="sec-label">DIRECTIONAL EDGE BREAKDOWN</span>
+        <span class="sec-label">WIN RATE CLARITY & DIRECTIONAL EDGE</span>
         <p style="font-size:12px;color:#cbd5e1;line-height:1.55;" id="ovEdgeBreakdown">
-          BUY Win Rate: 0% (0W / 0L) • SELL Win Rate: 0% (0W / 0L)
+          Closed Trades: 0 (0W / 0L) • Open Signals: 0 • BUY WR: 0% (0W/0L) • SELL WR: 0% (0W/0L)
         </p>
       </div>
 
       <div class="card">
-        <span class="sec-label">TP / SL LIVE ALERT WATCHER</span>
+        <span class="sec-label">AUTO-SAVE SIGNAL & TP/SL NOTIFICATION ALERT</span>
         <p style="font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:10px;" id="watcherStatusText">
-          Watcher: OFF — Enable to check TP1/TP2/SL hit notifications while app is open.
+          Watcher: Ready — Auto-checks OPEN signals against live price for TP1/TP2/TP3/SL alerts.
         </p>
-        <div class="btn-row-2">
-          <button class="out-btn" onclick="requestNotifPermission()">Enable Notifications</button>
-          <button class="out-btn" id="toggleWatcherBtn" onclick="toggleWatcher()">Start TP/SL Watcher</button>
+        <div class="btn-row" style="grid-template-columns:1fr 1fr 1fr;">
+          <button class="out-btn" onclick="requestNotifPermission()">Allow Alert</button>
+          <button class="out-btn accent" id="toggleWatcherBtn" onclick="toggleWatcher()">Start Watcher</button>
+          <button class="out-btn win" onclick="runManualPriceCheckNow()">Check Now</button>
         </div>
       </div>
 
@@ -984,8 +1019,14 @@
 
       <div class="card">
         <div class="sec-row">
-          <span class="sec-label">FULL GOLD SCAN • SINGLE EXACT LEVELS</span>
-          <button class="mini-btn" onclick="resetAnalyzerInputs()">Reset Inputs</button>
+          <span class="sec-label">FULL GOLD SCAN • AUTO-SAVE & ALERTS</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <label style="display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;color:#34d399;cursor:pointer;">
+              <input type="checkbox" id="autoSaveSignalChk" checked onchange="saveAutoSavePref()" style="width:auto;" />
+              <span>Auto-Save</span>
+            </label>
+            <button class="mini-btn" onclick="resetAnalyzerInputs()">Reset</button>
+          </div>
         </div>
 
         <span class="field-label">ENTRY CHART SCREENSHOT (LTF)</span>
@@ -1052,8 +1093,8 @@
           </div>
         </div>
 
-        <span class="field-label">CURRENT PRICE (OPTIONAL — ANCHORS EXACT LEVELS)</span>
-        <input type="text" id="priceInput" placeholder="e.g. 2652.40" />
+        <span class="field-label">CURRENT PRICE (OPTIONAL — ANCHORS EXACT LEVELS & TP/SL CHECK)</span>
+        <input type="text" id="priceInput" placeholder="e.g. 2652.40" oninput="runManualPriceCheckNow(true)" />
 
         <div class="auto-news-box" id="autoNewsBox">
           <div class="auto-news-head">
@@ -1081,7 +1122,7 @@
         <textarea id="notesInput" rows="2" placeholder="Example: Full scan of swings, OB, FVG/IVG, Buy & Sell levels"></textarea>
 
         <button class="gen-btn" id="genBtn" onclick="runAnalysis()">FULL SCAN: STRUCTURE, OB, FVG, SWINGS & LEVELS</button>
-        <div class="status-line" id="statusLine">Ready — full Gold scan, Buy/Sell exact levels, SL wick guard & auto news active.</div>
+        <div class="status-line" id="statusLine">Ready — Auto-Save Signal, TP/SL Alert & Clear Win Rate active.</div>
 
         <div class="ai-box" id="aiBoxCard">
           <div class="sec-row" style="margin-bottom:8px;">
@@ -1109,7 +1150,7 @@
           </div>
 
           <div class="ai-top">
-            <span>FULL GOLD SCAN • SINGLE EXACT LEVELS • HOLO AI</span>
+            <span>FULL GOLD SCAN • AUTO-SAVE + SL/TP ALERT</span>
             <span id="aiRightLabel">Watching XAUUSD</span>
           </div>
           <div class="robot-stage">
@@ -1165,7 +1206,7 @@
           <div class="ai-summary-box" id="aiSummaryBox">
             Upload Entry + HTF chart screenshots above and tap <strong>FULL SCAN: STRUCTURE, OB, FVG, SWINGS & LEVELS</strong> for a complete market report, separate SELL & BUY levels, and single exact Entry/SL/TP prices.
           </div>
-          <div class="ai-foot">Full Gold scan + SMC + news guard. Not financial advice.</div>
+          <div class="ai-foot">Full Gold scan + Auto-Save + TP/SL Alert. Not financial advice.</div>
         </div>
       </div>
 
@@ -1184,7 +1225,7 @@
 
         <div class="meta-chips">
           <span class="chip live" id="resSourceBadge">AI CHART READ</span>
-          <span class="chip winrate" id="resWinRate">WIN RATE 68%</span>
+          <span class="chip winrate" id="resWinRate">WIN RATE 0%</span>
           <span class="chip" id="resConf">CONFLUENCE 78/100</span>
           <span class="chip tag" id="resTfPair">HTF H4 + LTF M15</span>
         </div>
@@ -1326,14 +1367,14 @@
     </div>
   </div>
 
-  <!-- VIEW LIVE CHART (EQUAL TO ANALYZER BLOCK + UNRESTRICTED SCAN + INLINE RESULTS BELOW GRAPH) -->
+  <!-- VIEW LIVE CHART -->
   <div id="view-live-chart" class="view">
     <div class="container">
       <div class="live-top-bar">
         <div style="min-width:0;">
-          <div class="page-title" style="font-size:20px;">Live Gold Chart</div>
+          <div class="page-title" style="font-size:20px;">Live Chart</div>
           <div style="font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="liveGoldFeedStatus">
-            XAUUSD (M15) • Real-time graph & live price scan
+            XAUUSD (H4 + M15) • Select M5-H4 & Scan
           </div>
         </div>
 
@@ -1343,15 +1384,43 @@
         </button>
       </div>
 
+      <div class="live-tf-selector-card" id="liveTfSelectorCard">
+        <div class="live-tf-row">
+          <span class="live-tf-lbl">ENTRY TF:</span>
+          <div class="live-tf-pills" id="liveEntryTfBar">
+            <button type="button" class="live-tf-pill" data-tf="M5" onclick="setLiveChartTF('M5')">M5</button>
+            <button type="button" class="live-tf-pill active" data-tf="M15" onclick="setLiveChartTF('M15')">M15</button>
+            <button type="button" class="live-tf-pill" data-tf="M30" onclick="setLiveChartTF('M30')">M30</button>
+            <button type="button" class="live-tf-pill" data-tf="H1" onclick="setLiveChartTF('H1')">H1</button>
+            <button type="button" class="live-tf-pill" data-tf="H4" onclick="setLiveChartTF('H4')">H4</button>
+          </div>
+        </div>
+        <div class="live-tf-row">
+          <span class="live-tf-lbl">MACRO HTF:</span>
+          <div class="live-tf-pills" id="liveMacroTfBar">
+            <button type="button" class="live-tf-pill" data-tf="M5" onclick="setLiveMacroTF('M5')">M5</button>
+            <button type="button" class="live-tf-pill" data-tf="M15" onclick="setLiveMacroTF('M15')">M15</button>
+            <button type="button" class="live-tf-pill" data-tf="M30" onclick="setLiveMacroTF('M30')">M30</button>
+            <button type="button" class="live-tf-pill" data-tf="H1" onclick="setLiveMacroTF('H1')">H1</button>
+            <button type="button" class="live-tf-pill active" data-tf="H4" onclick="setLiveMacroTF('H4')">H4</button>
+          </div>
+        </div>
+      </div>
+
       <div class="live-control-strip">
-        <span class="tf-chip" id="liveGoldPriceBadge" style="flex-shrink:0;color:#fbbf24;border-color:rgba(251,191,36,0.38);">XAU</span>
+        <select id="liveSymSelect" class="live-sym-select" onchange="onLiveSymbolChange(this.value)">
+          <option value="XAUUSD">XAUUSD</option>
+          <option value="BTCUSD">BTCUSD</option>
+          <option value="ETHUSD">ETHUSD</option>
+          <option value="EURUSD">EURUSD</option>
+        </select>
 
         <div class="live-price-input-box">
           <input
             type="text"
             inputmode="decimal"
             id="liveTabPriceInput"
-            placeholder="Live Price (ដាក់ក៏បាន ទុកទទេក៏ Scan បាន)"
+            placeholder="តម្លៃ (ទទេក៏បាន / វាយក៏បាន)"
             oninput="syncLivePriceFromTab(this.value)"
           />
           <button type="button" class="live-clear-x" onclick="clearLiveTabPrice()" title="Clear">×</button>
@@ -1369,10 +1438,9 @@
       </div>
 
       <div class="status-line" id="liveChartStatusLine" style="margin-top:8px;">
-        អាចវាយតម្លៃចូលក៏បាន ឬចុច ⚡ FULL LIVE SCAN លើក្រាហ្វផ្ទាល់ក៏បាន — លទ្ធផល និងតម្លៃដែលគូស/មិនគូសនឹងបង្ហាញខាងក្រោម។
+        រើស Entry TF (M5–H4) & Macro HTF ខាងលើ រួចចុច ⚡ FULL LIVE SCAN — Auto-Save & SL/TP Alert កំពុងដំណើរការ។
       </div>
 
-      <!-- ប្រអប់បង្ហាញលទ្ធផល Scan និងតម្លៃដែលគូស/មិនគូស នៅខាងក្រោមក្រាហ្វផ្ទាល់ -->
       <div id="liveChartInlineResult" class="card" style="display:none;margin-top:12px;"></div>
     </div>
   </div>
@@ -1381,7 +1449,7 @@
   <div id="view-signals" class="view">
     <div class="container">
       <div class="page-title">Saved Signals</div>
-      <div class="page-sub" id="sigWinSummary">Win Rate: 0% (0W / 0L)</div>
+      <div class="page-sub" id="sigWinSummary">Win Rate: 0% (0W / 0L • 0 OPEN)</div>
 
       <div class="filter-bar" id="signalFilterBar">
         <button class="filter-btn active" id="filter-ALL" onclick="setSignalFilter('ALL')">ALL</button>
@@ -1390,7 +1458,8 @@
         <button class="filter-btn" id="filter-LOSE" onclick="setSignalFilter('LOSE')">LOSE</button>
       </div>
 
-      <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+        <button class="mini-btn" onclick="runManualPriceCheckNow()">🔔 Check SL / TP Now</button>
         <button class="mini-btn" onclick="clearFilteredSignals()">Clear Filtered</button>
       </div>
 
@@ -1467,6 +1536,7 @@
     const TAKEN_USERNAMES_KEY = "chart_taken_usernames";
     const ACCOUNTS_REGISTRY_KEY = "chart_accounts_registry_v1";
     const PANEL_THEME_KEY = "chart_panel_theme_v1";
+    const AUTO_SAVE_PREF_KEY = "chart_auto_save_signal_v1";
     const SEED_TAKEN_USERNAMES = [
       "qiixiiqq", "qiiqii168", "admin", "administrator", "root", "owner",
       "trader", "pro", "vip", "guest", "test", "demo", "xauusd", "btcusd"
@@ -1483,6 +1553,55 @@
     let autoNewsInterval = null;
     let liveGoldSyncTimer = null;
     let isLiveChartExpanded = false;
+    let lastAutoSavedSignature = "";
+
+    function isAutoSaveEnabled() {
+      const el = document.getElementById("autoSaveSignalChk");
+      if (el) return !!el.checked;
+      const saved = localStorage.getItem(AUTO_SAVE_PREF_KEY);
+      return saved === null ? true : saved === "true";
+    }
+
+    function saveAutoSavePref() {
+      const el = document.getElementById("autoSaveSignalChk");
+      if (!el) return;
+      localStorage.setItem(AUTO_SAVE_PREF_KEY, el.checked ? "true" : "false");
+    }
+
+    function autoSaveGeneratedSignal(reportObj) {
+      if (!reportObj || !isAutoSaveEnabled()) return false;
+      if (reportObj.direction === "WAIT") return false;
+
+      const sigKey = `${reportObj.sym}|${reportObj.tf}|${reportObj.direction}|${reportObj.entry}|${reportObj.sl}|${reportObj.tp1}|${reportObj.tp2}`;
+      if (sigKey === lastAutoSavedSignature) return false;
+
+      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
+      const alreadyExists = list.slice(0, 5).some(item =>
+        item.sym === reportObj.sym &&
+        item.direction === reportObj.direction &&
+        item.entry === reportObj.entry &&
+        item.sl === reportObj.sl &&
+        item.tp1 === reportObj.tp1 &&
+        (item.outcome || "OPEN") === "OPEN"
+      );
+      if (alreadyExists) {
+        lastAutoSavedSignature = sigKey;
+        return false;
+      }
+
+      const toSave = {
+        ...reportObj,
+        outcome: "OPEN",
+        autoSaved: true,
+        journal_note: (document.getElementById("journalNoteInput")?.value || "").trim() || reportObj.journal_note || ""
+      };
+      list.unshift(toSave);
+      localStorage.setItem("saved_chart_signals", JSON.stringify(list.slice(0, 50)));
+      lastAutoSavedSignature = sigKey;
+      renderSaved();
+      updateWinStats();
+      return true;
+    }
 
     function getGmt7Now() {
       const now = new Date();
@@ -1675,10 +1794,58 @@
       return map[String(tf || "M15").toUpperCase()] || "15";
     }
 
+    function syncLiveTfPillsUI() {
+      document.querySelectorAll("#liveEntryTfBar .live-tf-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tf === selectedTF);
+      });
+      document.querySelectorAll("#liveMacroTfBar .live-tf-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tf === selectedMacroTF);
+      });
+      document.querySelectorAll("#tfGrid .tf-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.innerText.trim() === selectedTF);
+      });
+      document.querySelectorAll("#macroTfGrid .tf-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.innerText.trim() === selectedMacroTF);
+      });
+
+      const sym = (document.getElementById("symbolInput")?.value || "XAUUSD").trim().toUpperCase();
+      const feedEl = document.getElementById("liveGoldFeedStatus");
+      if (feedEl) {
+        feedEl.innerText = `${sym} (${selectedMacroTF} + ${selectedTF}) • Live Graph & Scan`;
+      }
+    }
+
+    function setLiveChartTF(tf) {
+      selectedTF = tf;
+      syncLiveTfPillsUI();
+      renderDedicatedLiveChart();
+      refreshLiveGoldPriceBadge(false);
+    }
+
+    function setLiveMacroTF(tf) {
+      selectedMacroTF = tf;
+      syncLiveTfPillsUI();
+    }
+
+    function onLiveSymbolChange(symVal) {
+      const sym = String(symVal || "XAUUSD").trim().toUpperCase();
+      const symInp = document.getElementById("symbolInput");
+      if (symInp) symInp.value = sym;
+      const aiRight = document.getElementById("aiRightLabel");
+      if (aiRight) aiRight.innerText = "Watching " + sym;
+      syncLiveTfPillsUI();
+      renderDedicatedLiveChart();
+      refreshLiveGoldPriceBadge(true);
+    }
+
     function renderDedicatedLiveChart() {
       const box = document.getElementById("tv_live_chart_container");
       if (!box) return;
       const sym = (document.getElementById("symbolInput")?.value || "XAUUSD").trim().toUpperCase();
+      const symSel = document.getElementById("liveSymSelect");
+      if (symSel && Array.from(symSel.options).some(o => o.value === sym)) {
+        symSel.value = sym;
+      }
       const tf = typeof selectedTF !== "undefined" ? selectedTF : "M15";
 
       box.innerHTML = "";
@@ -1701,23 +1868,33 @@
       box.appendChild(script);
     }
 
+    function normalizeAssetPrice(rawVal, sym) {
+      const n = extractMidPrice(rawVal);
+      if (isNaN(n) || n <= 0) return NaN;
+      const s = String(sym || "").toUpperCase();
+      if (s.includes("BTC") && n < 500) {
+        return n * 1000;
+      }
+      if (s.includes("ETH") && n < 20) {
+        return n * 1000;
+      }
+      return n;
+    }
+
     function syncLivePriceFromTab(val) {
       const clean = String(val || "").trim();
       const mainPriceInp = document.getElementById("priceInput");
       if (mainPriceInp) mainPriceInp.value = clean;
 
       const sym = (document.getElementById("symbolInput")?.value || "XAUUSD").trim().toUpperCase();
-      const tf = selectedTF || "M15";
-      const badge = document.getElementById("liveGoldPriceBadge");
       const feedEl = document.getElementById("liveGoldFeedStatus");
-
-      if (badge) {
-        badge.innerText = clean ? `${sym}: ${clean}` : sym;
-      }
       if (feedEl) {
         feedEl.innerText = clean
-          ? `${sym} (${tf}) • Live Price: ${clean} (Synced)`
-          : `${sym} (${tf}) • Scan line graph directly or enter price`;
+          ? `${sym} (${selectedMacroTF} + ${selectedTF}) • Anchor: ${clean}`
+          : `${sym} (${selectedMacroTF} + ${selectedTF}) • Live Graph & Scan`;
+      }
+      if (clean) {
+        evaluateOpenSignalsAgainstPrice(sym, parseFloat(clean));
       }
     }
 
@@ -1740,8 +1917,8 @@
       btn.innerHTML = isLiveChartExpanded ? "⤡ បង្រួម" : "⤢ ពង្រីក";
     }
 
-    async function fetchRealGoldPriceNow() {
-      const sym = (document.getElementById("symbolInput")?.value || "XAUUSD").trim().toUpperCase();
+    async function fetchRealPriceForSymbol(symRaw) {
+      const sym = String(symRaw || "XAUUSD").trim().toUpperCase();
       const tdKey = getEffectiveTdKey();
       const proxyUrl = getEffectiveWorkerUrl();
 
@@ -1751,7 +1928,7 @@
           const data = await res.json();
           const p = parseFloat(data.price);
           if (!isNaN(p) && p > 0) {
-            return { price: p.toFixed(2), source: "TwelveData Live" };
+            return { price: p.toFixed(sym.includes("EUR") ? 4 : 2), num: p, source: "TwelveData Live" };
           }
         } catch (_) {}
       }
@@ -1763,51 +1940,71 @@
             const data = await res.json();
             const p = parseFloat(data.price || data.close);
             if (!isNaN(p) && p > 0) {
-              return { price: p.toFixed(2), source: "Worker Live" };
+              return { price: p.toFixed(sym.includes("EUR") ? 4 : 2), num: p, source: "Worker Live" };
             }
           }
         } catch (_) {}
       }
 
-      const tabVal = extractMidPrice(document.getElementById("liveTabPriceInput")?.value || "");
-      if (!isNaN(tabVal) && tabVal > 0) {
-        return { price: tabVal.toFixed(2), source: "Live Input" };
+      if (sym.includes("BTC") || sym.includes("ETH")) {
+        try {
+          const pair = sym.includes("BTC") ? "BTCUSDT" : "ETHUSDT";
+          const res = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${pair}`);
+          if (res.ok) {
+            const data = await res.json();
+            const p = parseFloat(data.price);
+            if (!isNaN(p) && p > 0) {
+              return { price: p.toFixed(2), num: p, source: "Binance Spot Live" };
+            }
+          }
+        } catch (_) {}
       }
 
-      const manual = extractMidPrice(document.getElementById("priceInput")?.value || "");
-      if (!isNaN(manual) && manual > 0) {
-        return { price: manual.toFixed(2), source: "Price Input" };
+      const activeSym = (document.getElementById("symbolInput")?.value || "XAUUSD").trim().toUpperCase();
+      if (activeSym === sym) {
+        const tabRaw = document.getElementById("liveTabPriceInput")?.value || "";
+        const tabNorm = normalizeAssetPrice(tabRaw, sym);
+        if (!isNaN(tabNorm) && tabNorm > 0) {
+          return { price: tabNorm.toFixed(sym.includes("EUR") ? 4 : 2), num: tabNorm, source: "Live Input" };
+        }
+
+        const manualRaw = document.getElementById("priceInput")?.value || "";
+        const manualNorm = normalizeAssetPrice(manualRaw, sym);
+        if (!isNaN(manualNorm) && manualNorm > 0) {
+          return { price: manualNorm.toFixed(sym.includes("EUR") ? 4 : 2), num: manualNorm, source: "Price Input" };
+        }
       }
 
-      return { price: "", source: "Graph Scan (Auto)" };
+      return { price: "", num: NaN, source: "Graph Scan (Auto)" };
+    }
+
+    async function fetchRealGoldPriceNow() {
+      const sym = (document.getElementById("symbolInput")?.value || "XAUUSD").trim().toUpperCase();
+      return await fetchRealPriceForSymbol(sym);
     }
 
     async function refreshLiveGoldPriceBadge(fillInput = false) {
       const sym = (document.getElementById("symbolInput")?.value || "XAUUSD").trim().toUpperCase();
-      const tf = selectedTF || "M15";
       const info = await fetchRealGoldPriceNow();
 
-      const badge = document.getElementById("liveGoldPriceBadge");
       const feedEl = document.getElementById("liveGoldFeedStatus");
       const tabInp = document.getElementById("liveTabPriceInput");
       const mainInp = document.getElementById("priceInput");
 
-      if (badge) {
-        badge.innerText = info.price ? `${sym}: ${info.price}` : sym;
-      }
       if (feedEl) {
         feedEl.innerText = info.price
-          ? `${sym} (${tf}) • ${info.source}: ${info.price}`
-          : `${sym} (${tf}) • Line graph scan ready (Price optional)`;
+          ? `${sym} (${selectedMacroTF} + ${selectedTF}) • ${info.source}: ${info.price}`
+          : `${sym} (${selectedMacroTF} + ${selectedTF}) • Line graph scan ready`;
       }
       if (info.price) {
         if (tabInp && (fillInput || !tabInp.value.trim())) tabInp.value = info.price;
         if (mainInp && (fillInput || !mainInp.value.trim())) mainInp.value = info.price;
+        evaluateOpenSignalsAgainstPrice(sym, info.num);
       }
       return info;
     }
 
-    function renderLiveChartInlineResult(r, sym, tf, macroTf, priceLabel, sourceLabel) {
+    function renderLiveChartInlineResult(r, sym, tf, macroTf, priceLabel, sourceLabel, wasAutoSaved = false) {
       const box = document.getElementById("liveChartInlineResult");
       if (!box) return;
 
@@ -1832,7 +2029,8 @@
           <div class="sig-left">
             <span class="dir-badge ${dirClass}">${r.direction}</span>
             <strong style="font-size:15px;">${sym}</strong>
-            <span class="tf-chip">${macroTf} + ${tf}</span>
+            <span class="tf-chip" onclick="cycleLiveTfPair()" title="Tap to switch M5-H4">${macroTf} + ${tf} ▾</span>
+            ${wasAutoSaved ? `<span class="outcome-pill WIN">AUTO-SAVED</span>` : ``}
           </div>
           <strong style="font-size:15px;color:#fbbf24;">${priceLabel}</strong>
         </div>
@@ -1885,6 +2083,12 @@
       box.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
+    function cycleLiveTfPair() {
+      const order = ["M5", "M15", "M30", "H1", "H4"];
+      const nextIdx = (order.indexOf(selectedTF) + 1) % order.length;
+      setLiveChartTF(order[nextIdx]);
+    }
+
     async function runLiveGoldFullAnalysis() {
       if (!closeRegisterModalIfValid()) return;
       await syncAutoNewsSchedule(false);
@@ -1894,11 +2098,15 @@
       const tf = selectedTF || "M15";
 
       const tabRaw = (document.getElementById("liveTabPriceInput")?.value || "").trim();
-      if (tabRaw) syncLivePriceFromTab(tabRaw);
+      const normTab = normalizeAssetPrice(tabRaw, sym);
+      if (!isNaN(normTab) && normTab > 0) {
+        const formatted = normTab.toFixed(sym.includes("EUR") ? 4 : 2);
+        document.getElementById("liveTabPriceInput").value = formatted;
+        syncLivePriceFromTab(formatted);
+      }
 
       const liveInfo = await refreshLiveGoldPriceBadge(false);
-      // No restriction: scan works whether user typed a price, got a live feed price, or left it blank to scan line graph directly
-      const price = tabRaw || liveInfo.price || (document.getElementById("priceInput")?.value || "").trim() || "";
+      const price = (document.getElementById("liveTabPriceInput")?.value || "").trim() || liveInfo.price || (document.getElementById("priceInput")?.value || "").trim() || "";
       const priceDisplay = price || "LINE GRAPH AUTO";
 
       const newsData = (document.getElementById("newsInput")?.value || "").trim();
@@ -1912,22 +2120,24 @@
       const btn = document.getElementById("analyzeLiveGoldFullBtn");
       const liveStatus = document.getElementById("liveChartStatusLine");
       if (btn) { btn.disabled = true; btn.innerHTML = "<span>⏳</span><span>SCANNING...</span>"; }
-      if (liveStatus) liveStatus.innerText = `Scanning ${sym} line graph (${priceDisplay}) — plotted & unplotted levels below...`;
+      if (liveStatus) liveStatus.innerText = `Scanning ${sym} (${macroTf} + ${tf}) @ ${priceDisplay} — plotted & unplotted levels below...`;
 
       try {
         const prompt = `You are a thorough institutional Gold (XAUUSD) and multi-asset market analyst performing a FULL live-chart scan on ${sym} (Entry TF: ${tf}, Macro HTF: ${macroTf}).
 Current GMT+7 Clock: ${clockNow}
 Trading Session: ${sessInfo.label} (${sessInfo.risk})
-Anchor Price Input / Feed: ${price ? price : "None provided — scan live chart structure & estimate clean reference levels for " + sym}
+Anchor Price Input / Feed: ${price ? price : "None provided — scan live chart structure & estimate realistic current market levels for " + sym}
 
-Deliver a complete, balanced full-spectrum analysis covering ALL pillars AND output a SINGLE exact numeric price (never a range like "2651 - 2653" and never "N/A" or "-") for every price level:
-1) Overall Market Structure & Swings: Trend direction, Swing Highs & Swing Lows, liquidity sweeps / stop hunts / inducements, and BOS (Break of Structure) or CHoCH (Change of Character).
+IMPORTANT SCALE RULE:
+- Match the true market price scale of ${sym} (e.g., XAUUSD ~2600–3500+, BTCUSD ~40000–120000+, EURUSD ~1.0000–1.2000). Never output 48.00 for BTCUSD.
+- Output a SINGLE exact numeric price (never a range like "2651 - 2653" and never "N/A" or "-") for every price field.
+
+Deliver a complete, balanced full-spectrum analysis covering:
+1) Overall Market Structure & Swings: Trend direction, Swing Highs & Swing Lows, liquidity sweeps, and BOS / CHoCH on ${macroTf} + ${tf}.
 2) Smart Money Zones (OB & FVG/IVG): Bullish/Bearish Order Blocks and Fair Value Gaps / Imbalances.
-3) Dual Actionable Levels (SELL Level + BUY Level) & Key Levels: Exact single SELL level (upper Supply / bearish OB-FVG) AND exact single BUY level (lower Demand / bullish OB-FVG), plus Major/Near Resistance & Support and Pivot/round numbers (.00 / .50).
+3) Dual Actionable Levels (SELL Level + BUY Level) & Key Levels: Exact single SELL level (upper Supply / bearish OB-FVG) AND exact single BUY level (lower Demand / bullish OB-FVG), plus Major/Near Resistance & Support and Pivot.
 4) Session & News Timing: How ${sessInfo.label} and any scheduled news affect momentum, fakeouts, and range expansion.
 5) Primary Trade Plan (Single Exact Prices): Clear direction ("BUY", "SELL", or "WAIT") with ONE exact numeric price for entry, map_entry, sl, tp1, tp2, tp3.
-
-SINGLE PRICE RULE: Every price field (current_price, sell_level, buy_level, entry, map_entry, sl, tp1, tp2, tp3, key_res_major, key_res_near, key_pivot, key_sup_near, key_sup_major) MUST be a single clean number, NEVER a range with a dash and NEVER "N/A".
 
 Symbol: ${sym}
 Entry Timeframe: ${tf}
@@ -1942,7 +2152,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
 {
   "direction": "BUY" or "SELL" or "WAIT",
   "win_rate": "e.g. 72%",
-  "current_price": "single numeric price",
+  "current_price": "single numeric price matching ${sym} scale",
   "confidence": "e.g. 82/100",
   "order_type": "BUY LIMIT" or "SELL LIMIT" or "MARKET" or "WAIT / CONFIRM",
   "sell_level": "single exact numeric SELL / Supply / Bearish OB-FVG price",
@@ -1997,15 +2207,16 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
           time: new Date().toLocaleString()
         };
 
-        document.getElementById("aiSummaryBox").innerText = r.summary;
-        document.getElementById("statusLine").innerText = `Done - Live scan @ ${r.current_price} (${r.direction} @ ${r.entry} • Sell ${r.sell_level} / Buy ${r.buy_level}).`;
-        if (liveStatus) liveStatus.innerText = `Done — Plotted & unplotted levels shown below (${r.direction} @ ${r.entry}).`;
+        const wasSaved = autoSaveGeneratedSignal(lastReport);
 
-        // Stay on Live Chart tab and show plotted/unplotted levels right below the graph
-        renderLiveChartInlineResult(r, sym, tf, macroTf, r.current_price, price ? liveInfo.source : "Line Graph Scan");
+        document.getElementById("aiSummaryBox").innerText = r.summary;
+        document.getElementById("statusLine").innerText = `Done - Live scan (${macroTf} + ${tf}) @ ${r.current_price} (${r.direction} @ ${r.entry})${wasSaved ? " • Auto-Saved!" : ""}.`;
+        if (liveStatus) liveStatus.innerText = `Done (${macroTf} + ${tf}) — ${r.direction} @ ${r.entry}${wasSaved ? " • Auto-Saved to Signals" : ""}.`;
+
+        renderLiveChartInlineResult(r, sym, tf, macroTf, r.current_price, price ? liveInfo.source : "Line Graph Scan", wasSaved);
       } catch (err) {
         if (liveStatus) liveStatus.innerText = "Error: " + err.message;
-        alert("Live Gold analysis error: " + err.message);
+        alert("Live analysis error: " + err.message);
       } finally {
         if (btn) { btn.disabled = false; btn.innerHTML = "<span>⚡</span><span>FULL LIVE SCAN</span>"; }
       }
@@ -2416,14 +2627,16 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const aiReadTp1 = hasValidNumber(r.tp1);
       const usedEstimatedFallback = !(aiReadEntry && aiReadSl && aiReadTp1);
 
-      const base = extractMidPrice(r.current_price) || extractMidPrice(fallbackPriceStr) || (sym.includes("BTC") ? 95000 : (sym.includes("XAU") ? 2650.00 : 1.0850));
+      const normAiCur = normalizeAssetPrice(r.current_price, sym);
+      const normFallback = normalizeAssetPrice(fallbackPriceStr, sym);
+      const base = normAiCur || normFallback || (sym.includes("BTC") ? 95000 : (sym.includes("XAU") ? 2650.00 : 1.0850));
       const decimals = base >= 100 ? 2 : (base >= 1 ? 4 : 5);
-      const step = base >= 1000 ? 6.0 : (base >= 100 ? 1.5 : 0.0020);
+      const step = base >= 20000 ? 250.0 : (base >= 1000 ? 6.0 : (base >= 100 ? 1.5 : 0.0020));
       const isBuy = r.direction === "BUY";
       const isSell = r.direction === "SELL";
 
       const toSinglePrice = (val, fallbackVal) => {
-        const n = extractMidPrice(val);
+        const n = normalizeAssetPrice(val, sym);
         if (!isNaN(n)) return n.toFixed(decimals);
         return Number(fallbackVal).toFixed(decimals);
       };
@@ -2432,11 +2645,11 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       r.is_estimated = usedEstimatedFallback;
 
       const defaultEntryNum = isSell ? (base + step * 0.65) : (base - step * 0.65);
-      const singleEntryNum = extractMidPrice(r.entry) || defaultEntryNum;
+      const singleEntryNum = normalizeAssetPrice(r.entry, sym) || defaultEntryNum;
       r.entry = singleEntryNum.toFixed(decimals);
       r.map_entry = r.entry;
 
-      const rawSlNum = extractMidPrice(r.sl) || (isSell ? (singleEntryNum + step) : (singleEntryNum - step));
+      const rawSlNum = normalizeAssetPrice(r.sl, sym) || (isSell ? (singleEntryNum + step) : (singleEntryNum - step));
       const effectiveGuard = sym.includes("XAU") ? guardVal : (base < 10 ? Math.min(guardVal, 0.0025) : guardVal);
       const guardedSlNum = isSell ? (rawSlNum + effectiveGuard) : (rawSlNum - effectiveGuard);
       r.sl = guardedSlNum.toFixed(decimals);
@@ -2448,9 +2661,9 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
 
       const riskDist = Math.max(Math.abs(singleEntryNum - guardedSlNum), step * 0.25);
 
-      const tp1Num = extractMidPrice(r.tp1) || (isSell ? (singleEntryNum - riskDist * 1.2) : (singleEntryNum + riskDist * 1.2));
-      const tp2Num = extractMidPrice(r.tp2) || (isSell ? (singleEntryNum - riskDist * 2.0) : (singleEntryNum + riskDist * 2.0));
-      const tp3Num = extractMidPrice(r.tp3) || (isSell ? (singleEntryNum - riskDist * 3.0) : (singleEntryNum + riskDist * 3.0));
+      const tp1Num = normalizeAssetPrice(r.tp1, sym) || (isSell ? (singleEntryNum - riskDist * 1.2) : (singleEntryNum + riskDist * 1.2));
+      const tp2Num = normalizeAssetPrice(r.tp2, sym) || (isSell ? (singleEntryNum - riskDist * 2.0) : (singleEntryNum + riskDist * 2.0));
+      const tp3Num = normalizeAssetPrice(r.tp3, sym) || (isSell ? (singleEntryNum - riskDist * 3.0) : (singleEntryNum + riskDist * 3.0));
 
       r.tp1 = tp1Num.toFixed(decimals);
       r.tp2 = tp2Num.toFixed(decimals);
@@ -2783,7 +2996,15 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
     window.onload = () => {
       ensureSeedOwnerInRegistry();
       loadSavedPanelColors();
+
+      const autoSaveEl = document.getElementById("autoSaveSignalChk");
+      if (autoSaveEl) {
+        const savedPref = localStorage.getItem(AUTO_SAVE_PREF_KEY);
+        autoSaveEl.checked = savedPref === null ? true : savedPref === "true";
+      }
+
       startAutoNewsChecker();
+      syncLiveTfPillsUI();
       renderDedicatedLiveChart();
       refreshLiveGoldPriceBadge(false);
       liveGoldSyncTimer = setInterval(() => refreshLiveGoldPriceBadge(false), 30000);
@@ -2816,6 +3037,9 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       updateWinStats();
       syncRiskChipsAndCalc();
 
+      // Auto-start TP/SL watcher so alerts work automatically when app is open
+      startWatcherLoop(true);
+
       if (!isAccountValid(acc)) {
         openRegisterModal("register");
       } else {
@@ -2830,18 +3054,20 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         const gain = ctx.createGain();
         osc.type = "sine";
         osc.frequency.setValueAtTime(880, ctx.currentTime);
-        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+        gain.gain.setValueAtTime(0.22, ctx.currentTime);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start();
-        osc.stop(ctx.currentTime + 0.35);
+        osc.stop(ctx.currentTime + 0.4);
       } catch(e){}
     }
 
     function sendAlert(title, body) {
       playAlertSound();
       if ("Notification" in window && Notification.permission === "granted") {
-        new Notification(title, { body });
+        try {
+          new Notification(title, { body });
+        } catch (_) {}
       }
       alert(title + "\n" + body);
     }
@@ -2853,21 +3079,26 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       alert("Notification permission: " + perm);
     }
 
+    function startWatcherLoop(silent = false) {
+      if (watcherTimer) clearInterval(watcherTimer);
+      const btn = document.getElementById("toggleWatcherBtn");
+      const txt = document.getElementById("watcherStatusText");
+      if (btn) btn.innerText = "Stop Watcher";
+      if (txt) txt.innerText = "Watcher: ON — Checking OPEN signals against live price every 20s for TP/SL alerts.";
+      checkLiveTpSl(silent);
+      watcherTimer = setInterval(() => checkLiveTpSl(true), 20000);
+    }
+
     function toggleWatcher() {
       if (!closeRegisterModalIfValid()) return;
       if (watcherTimer) {
         clearInterval(watcherTimer);
         watcherTimer = null;
-        document.getElementById("toggleWatcherBtn").innerText = "Start TP/SL Watcher";
-        document.getElementById("watcherStatusText").innerText = "Watcher: OFF — Enable to check TP1/TP2/SL hit notifications while app is open.";
+        document.getElementById("toggleWatcherBtn").innerText = "Start Watcher";
+        document.getElementById("watcherStatusText").innerText = "Watcher: OFF — Tap Start Watcher to monitor TP1/TP2/TP3/SL hits.";
         return;
       }
-      const tdKey = getEffectiveTdKey();
-      if (!tdKey) return alert("Live price alert key is managed by Owner.");
-      document.getElementById("toggleWatcherBtn").innerText = "Stop TP/SL Watcher";
-      document.getElementById("watcherStatusText").innerText = "Watcher: ON — Checking TP1/TP2/SL every 30s...";
-      checkLiveTpSl(tdKey);
-      watcherTimer = setInterval(() => checkLiveTpSl(tdKey), 30000);
+      startWatcherLoop(false);
     }
 
     function parseNum(v) {
@@ -2876,42 +3107,87 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       return isNaN(n) ? NaN : n;
     }
 
-    async function checkLiveTpSl(tdKey) {
+    function evaluateOpenSignalsAgainstPrice(symTarget, curPrice) {
+      if (isNaN(curPrice) || curPrice <= 0) return 0;
+      const cleanTarget = String(symTarget || "").replace(/[^A-Z0-9]/gi, "").toUpperCase();
+      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
+      let triggeredCount = 0;
+
+      for (let i = 0; i < list.length; i++) {
+        const trade = list[i];
+        if (trade.outcome && trade.outcome !== "OPEN") continue;
+        const symClean = String(trade.sym || "").replace(/[^A-Z0-9]/gi, "").toUpperCase();
+        if (cleanTarget && symClean !== cleanTarget) continue;
+
+        const sl = parseNum(trade.sl);
+        const tp1 = parseNum(trade.tp1);
+        const tp2 = parseNum(trade.tp2);
+        const tp3 = parseNum(trade.tp3);
+        const isBuy = trade.direction === "BUY";
+
+        let hit = null;
+        if (isBuy) {
+          if (!isNaN(tp3) && curPrice >= tp3) hit = { outcome: "WIN", msg: `TP3 (${tp3}) hit at ${curPrice}` };
+          else if (!isNaN(tp2) && curPrice >= tp2) hit = { outcome: "WIN", msg: `TP2 (${tp2}) hit at ${curPrice}` };
+          else if (!isNaN(tp1) && curPrice >= tp1) hit = { outcome: "WIN", msg: `TP1 (${tp1}) hit at ${curPrice}` };
+          else if (!isNaN(sl) && curPrice <= sl) hit = { outcome: "LOSE", msg: `SL (${sl}) hit at ${curPrice}` };
+        } else if (trade.direction === "SELL") {
+          if (!isNaN(tp3) && curPrice <= tp3) hit = { outcome: "WIN", msg: `TP3 (${tp3}) hit at ${curPrice}` };
+          else if (!isNaN(tp2) && curPrice <= tp2) hit = { outcome: "WIN", msg: `TP2 (${tp2}) hit at ${curPrice}` };
+          else if (!isNaN(tp1) && curPrice <= tp1) hit = { outcome: "WIN", msg: `TP1 (${tp1}) hit at ${curPrice}` };
+          else if (!isNaN(sl) && curPrice >= sl) hit = { outcome: "LOSE", msg: `SL (${sl}) hit at ${curPrice}` };
+        }
+
+        if (hit) {
+          setSignalOutcomeById(trade.id, hit.outcome);
+          triggeredCount++;
+          sendAlert(`${hit.outcome} ALERT: ${trade.direction} ${trade.sym}`, hit.msg);
+        }
+      }
+      return triggeredCount;
+    }
+
+    async function checkLiveTpSl(silent = false) {
       const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
       const openTrades = list.filter(s => !s.outcome || s.outcome === "OPEN");
-      if (!openTrades.length) return;
-
-      for (let i = 0; i < openTrades.length; i++) {
-        const trade = openTrades[i];
-        const symClean = (trade.sym || "").replace("/", "").toUpperCase();
-        try {
-          const r = await fetch(`https://api.twelvedata.com/price?symbol=${encodeURIComponent(symClean)}&apikey=${encodeURIComponent(tdKey)}`);
-          const d = await r.json();
-          const cur = parseFloat(d.price);
-          if (isNaN(cur)) continue;
-
-          const sl = parseNum(trade.sl);
-          const tp1 = parseNum(trade.tp1);
-          const tp2 = parseNum(trade.tp2);
-          const isBuy = trade.direction === "BUY";
-
-          let hit = null;
-          if (isBuy) {
-            if (!isNaN(tp2) && cur >= tp2) hit = { outcome: "WIN", msg: `TP2 (${tp2}) hit at ${cur}` };
-            else if (!isNaN(tp1) && cur >= tp1) hit = { outcome: "WIN", msg: `TP1 (${tp1}) hit at ${cur}` };
-            else if (!isNaN(sl) && cur <= sl) hit = { outcome: "LOSE", msg: `SL (${sl}) hit at ${cur}` };
-          } else {
-            if (!isNaN(tp2) && cur <= tp2) hit = { outcome: "WIN", msg: `TP2 (${tp2}) hit at ${cur}` };
-            else if (!isNaN(tp1) && cur <= tp1) hit = { outcome: "WIN", msg: `TP1 (${tp1}) hit at ${cur}` };
-            else if (!isNaN(sl) && cur >= sl) hit = { outcome: "LOSE", msg: `SL (${sl}) hit at ${cur}` };
-          }
-
-          if (hit) {
-            setSignalOutcomeById(trade.id, hit.outcome);
-            sendAlert(`${hit.outcome}: ${trade.direction} ${trade.sym}`, hit.msg);
-          }
-        } catch(e){}
+      if (!openTrades.length) {
+        if (!silent) alert("No OPEN signals to check right now.");
+        return 0;
       }
+
+      const uniqueSyms = Array.from(new Set(openTrades.map(t => (t.sym || "XAUUSD").replace("/", "").toUpperCase())));
+      let totalHits = 0;
+      let checkedAny = false;
+
+      for (const s of uniqueSyms) {
+        const info = await fetchRealPriceForSymbol(s);
+        if (!isNaN(info.num) && info.num > 0) {
+          checkedAny = true;
+          totalHits += evaluateOpenSignalsAgainstPrice(s, info.num);
+        }
+      }
+
+      if (!silent && totalHits === 0) {
+        alert(checkedAny
+          ? `Checked ${openTrades.length} OPEN signal(s) — no SL or TP hit yet.`
+          : "No live price feed available for OPEN signals. Enter current price in Price Input or Live Chart to test.");
+      }
+      return totalHits;
+    }
+
+    async function runManualPriceCheckNow() {
+      if (!closeRegisterModalIfValid()) return;
+      const rawInp = (document.getElementById("liveTabPriceInput")?.value || document.getElementById("priceInput")?.value || "").trim();
+      const sym = (document.getElementById("symbolInput")?.value || "XAUUSD").trim().toUpperCase();
+      const norm = normalizeAssetPrice(rawInp, sym);
+      if (!isNaN(norm) && norm > 0) {
+        const hits = evaluateOpenSignalsAgainstPrice(sym, norm);
+        if (hits === 0) {
+          await checkLiveTpSl(false);
+        }
+        return;
+      }
+      await checkLiveTpSl(false);
     }
 
     function toggleTheme() {
@@ -2926,9 +3202,9 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       currentLang = lang;
       const titles = {
         EN: ["Chart Analyzer", "Full Gold scan: structure, OB, FVG/IVG, Buy/Sell levels, spread guard & auto news."],
-        KM: ["កម្មវិធីវិភាគក្រាហ្វ", "ស្កេនមាសគ្រប់ជ្រុងជ្រោយ៖ Structure, OB, FVG/IVG, តម្លៃ Buy/Sell តែមួយគត់ & ព័ត៌មានអូតូ។"],
-        ZH: ["图表分析器", "全面扫描黄金结构、OB、FVG/IVG、买卖单价位、点差保护与自动新闻。"],
-        ID: ["Analis Grafik", "Scan lengkap emas: struktur, OB, FVG/IVG, level Beli/Jual tunggal, guard SL & berita otomatis."]
+        KM: ["កម្មវិធីវិភាគក្រាហ្វ", "ស្កេនមាសគ្រប់ជ្រុងជ្រោយ៖ Structure, OB, FVG/IVG, តម្លៃ Buy/Sell តែមួយគត់ & Auto-Save Alert។"],
+        ZH: ["图表分析器", "全面扫描黄金结构、OB、FVG/IVG、买卖单价位、自动保存与止盈止损提醒。"],
+        ID: ["Analis Grafik", "Scan lengkap emas: struktur, OB, FVG/IVG, level Beli/Jual tunggal, auto-save & alert SL/TP."]
       };
       document.getElementById("tTitle").innerText = titles[lang][0];
       document.getElementById("tSub").innerText = titles[lang][1];
@@ -2947,6 +3223,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       if (v === "overview") updateWinStats();
       if (v === "signals") renderSaved();
       if (v === "live-chart") {
+        syncLiveTfPillsUI();
         renderDedicatedLiveChart();
         refreshLiveGoldPriceBadge(false);
       }
@@ -2965,6 +3242,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
       const wins = list.filter(x => x.outcome === "WIN").length;
       const losses = list.filter(x => x.outcome === "LOSE").length;
+      const openCount = list.filter(x => !x.outcome || x.outcome === "OPEN").length;
       const totalWL = wins + losses;
       const wr = totalWL > 0 ? Math.round((wins / totalWL) * 100) : 0;
 
@@ -2976,14 +3254,18 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const sellL = list.filter(x => x.direction === "SELL" && x.outcome === "LOSE").length;
       const sellWr = (sellW + sellL) > 0 ? Math.round((sellW / (sellW + sellL)) * 100) : 0;
 
-      document.getElementById("ovWinRate").innerText = wr + "%";
+      document.getElementById("ovWinRate").innerText = totalWL > 0 ? (wr + "%") : "0%";
       document.getElementById("ovWins").innerText = wins;
       document.getElementById("ovLosses").innerText = losses;
-      document.getElementById("topWinRateBadge").innerText = "WR " + wr + "%";
-      document.getElementById("sigWinSummary").innerText = `Win Rate: ${wr}% (${wins}W / ${losses}L) • BUY ${buyWr}% • SELL ${sellWr}%`;
+      document.getElementById("topWinRateBadge").innerText = totalWL > 0 ? `WR ${wr}% (${wins}W/${losses}L)` : "WR 0% (0W/0L)";
+      document.getElementById("sigWinSummary").innerText = `Win Rate: ${wr}% (${wins}W / ${losses}L • ${openCount} OPEN) • BUY ${buyWr}% • SELL ${sellWr}%`;
       const edgeEl = document.getElementById("ovEdgeBreakdown");
       if (edgeEl) {
-        edgeEl.innerText = `BUY Win Rate: ${buyWr}% (${buyW}W / ${buyL}L) • SELL Win Rate: ${sellWr}% (${sellW}W / ${sellL}L)`;
+        edgeEl.innerText = `Closed Trades: ${totalWL} (${wins}W / ${losses}L) • Open Signals: ${openCount} • BUY WR: ${buyWr}% (${buyW}W/${buyL}L) • SELL WR: ${sellWr}% (${sellW}W/${sellL}L)`;
+      }
+      const resWrChip = document.getElementById("resWinRate");
+      if (resWrChip) {
+        resWrChip.innerText = totalWL > 0 ? `WIN RATE ${wr}% (${wins}W/${losses}L)` : "WIN RATE 0% (NO CLOSED)";
       }
     }
 
@@ -3081,7 +3363,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const item = {
         id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
         direction: dir, sym, tf: selectedTF, macroTf: selectedMacroTF,
-        win_rate: "68%", outcome: "OPEN",
+        outcome: "OPEN",
         entry: entry.toString(), sl: sl.toString(),
         tp1: isNaN(tp1) ? "-" : tp1.toString(), tp2: "-", tp3: "-",
         journal_note: (document.getElementById("journalNoteInput")?.value || "").trim(),
@@ -3089,7 +3371,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       };
       const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
       list.unshift(item);
-      localStorage.setItem("saved_chart_signals", JSON.stringify(list.slice(0, 40)));
+      localStorage.setItem("saved_chart_signals", JSON.stringify(list.slice(0, 50)));
       renderSaved();
       updateWinStats();
       alert("Saved to Live Signals!");
@@ -3099,6 +3381,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       document.querySelectorAll("#tfGrid .tf-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       selectedTF = tf;
+      syncLiveTfPillsUI();
       renderDedicatedLiveChart();
       refreshLiveGoldPriceBadge(false);
     }
@@ -3107,6 +3390,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       document.querySelectorAll("#macroTfGrid .tf-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       selectedMacroTF = tf;
+      syncLiveTfPillsUI();
     }
 
     function loadImg(e, slot) {
@@ -3221,7 +3505,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       btn.innerText = "FULL SCAN: STRUCTURE, OB, FVG, SWINGS & LEVELS...";
       if (aiBox) aiBox.classList.add("scanning");
       document.getElementById("aiRightLabel").innerText = "Full Market Analysis...";
-      document.getElementById("statusLine").innerText = `Full scan on ${sym} (${clockNow} • ${sessInfo.label}) — Buy/Sell exact levels, SL guard & full report...`;
+      document.getElementById("statusLine").innerText = `Full scan on ${sym} (${clockNow} • ${sessInfo.label})...`;
       document.getElementById("resultCard").style.display = "none";
       document.getElementById("detailsBox").style.display = "none";
 
@@ -3230,7 +3514,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         `Mapping liquidity sweeps, Order Blocks (OB) & FVG/IVG imbalances`,
         `Finding exact SELL level, BUY level, Key Levels & round numbers`,
         `Evaluating ${macroTf} vs ${selectedTF} confluence & ${sessInfo.label} / news`,
-        "Applying SL spread guard & compiling complete market report"
+        "Applying SL spread guard & auto-saving signal"
       ];
       let idx = 0;
       document.getElementById("progFill").style.width = "20%";
@@ -3334,7 +3618,9 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
           time: new Date().toLocaleString()
         };
 
-        document.getElementById("statusLine").innerText = `Done - Full scan complete (${r.direction} @ ${r.entry} • Sell ${r.sell_level} / Buy ${r.buy_level}).`;
+        const wasSaved = autoSaveGeneratedSignal(lastReport);
+
+        document.getElementById("statusLine").innerText = `Done - ${r.direction} @ ${r.entry} • Sell ${r.sell_level} / Buy ${r.buy_level}${wasSaved ? " • Auto-Saved!" : ""}.`;
         document.getElementById("aiSummaryBox").innerText = r.summary;
 
         const dirEl = document.getElementById("resDir");
@@ -3355,7 +3641,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
           srcBadge.className = "chip live";
         }
 
-        document.getElementById("resWinRate").innerText = "WIN RATE " + (r.win_rate || "68%");
+        updateWinStats();
         document.getElementById("resConf").innerText = "CONFLUENCE " + (r.confidence || "70/100");
         document.getElementById("resType").innerText = r.order_type || "LIMIT";
         document.getElementById("resTfPair").innerText = hasHtf ? `HTF ${macroTf} + LTF ${selectedTF}` : `LTF ${selectedTF} (No HTF Img)`;
@@ -3465,13 +3751,13 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       if (!closeRegisterModalIfValid()) return;
       if (!lastReport) return;
       const currentNote = (document.getElementById("journalNoteInput")?.value || "").trim();
-      const toSave = { ...lastReport, journal_note: currentNote || lastReport.journal_note || "" };
+      const toSave = { ...lastReport, outcome: "OPEN", journal_note: currentNote || lastReport.journal_note || "" };
       const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
       list.unshift(toSave);
-      localStorage.setItem("saved_chart_signals", JSON.stringify(list.slice(0, 40)));
+      localStorage.setItem("saved_chart_signals", JSON.stringify(list.slice(0, 50)));
       renderSaved();
       updateWinStats();
-      alert("Saved to Live Signals tab!");
+      alert("Saved to Signals tab!");
     }
 
     function setSignalOutcomeById(id, outcome) {
@@ -3530,7 +3816,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         return `
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <strong>${s.direction} • ${s.sym} (${s.tf}) • ${s.win_rate || "68%"}</strong>
+              <strong>${s.direction} • ${s.sym} (${s.tf})${s.autoSaved ? " • AUTO" : ""}</strong>
               <span class="outcome-pill ${oc}">${oc}</span>
             </div>
             <div style="font-size:12px;color:#cbd5e1;margin-bottom:6px;">Entry: ${s.entry} | SL: ${s.sl} | TP1: ${s.tp1} | TP2: ${s.tp2} | TP3: ${s.tp3 || "-"}</div>
