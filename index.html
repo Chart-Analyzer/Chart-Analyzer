@@ -484,7 +484,7 @@
     .gen-btn:disabled { opacity: 0.6; }
     .status-line { font-size: 11px; color: var(--muted); margin-top: 8px; }
 
-    /* === LIVE CHART VIEW ENHANCEMENTS === */
+    /* === LIVE CHART VIEW ENHANCEMENTS (EQUAL TO ANALYZER BLOCK) === */
     .live-top-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       margin-bottom: 10px;
@@ -526,22 +526,24 @@
       color: #fbbf24; font-size: 11px; font-weight: 800;
       cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
+    /* Matched to Analyzer full block height so Analyzer is never larger than Live Chart */
     .live-chart-shell {
       position: relative;
       width: 100%;
-      height: 58vh;
-      min-height: 440px;
-      max-height: 85vh;
+      height: 64vh;
+      min-height: 520px;
+      max-height: 82vh;
       resize: vertical;
       overflow: hidden;
-      border-radius: 14px;
+      border-radius: 16px;
       border: 1px solid var(--border-hi);
       background: var(--panel2);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
       transition: height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .live-chart-shell.expanded {
-      height: 80vh;
+      height: 78vh;
+      min-height: 620px;
     }
 
     .ai-box {
@@ -1324,7 +1326,7 @@
     </div>
   </div>
 
-  <!-- VIEW LIVE CHART (LARGE EXPANDABLE GRAPH + LIVE PRICE INPUT + CORNER SCAN BUTTON) -->
+  <!-- VIEW LIVE CHART (EQUAL TO ANALYZER BLOCK + UNRESTRICTED SCAN + INLINE RESULTS BELOW GRAPH) -->
   <div id="view-live-chart" class="view">
     <div class="container">
       <div class="live-top-bar">
@@ -1346,11 +1348,10 @@
 
         <div class="live-price-input-box">
           <input
-            type="number"
+            type="text"
             inputmode="decimal"
-            step="any"
             id="liveTabPriceInput"
-            placeholder="Live Price (e.g. 3732.05)"
+            placeholder="Live Price (ដាក់ក៏បាន ទុកទទេក៏ Scan បាន)"
             oninput="syncLivePriceFromTab(this.value)"
           />
           <button type="button" class="live-clear-x" onclick="clearLiveTabPrice()" title="Clear">×</button>
@@ -1368,8 +1369,11 @@
       </div>
 
       <div class="status-line" id="liveChartStatusLine" style="margin-top:8px;">
-        មើលតម្លៃផ្ទាល់លើក្រាហ្វ រួចវាយតម្លៃចូល Live Price ហើយចុច ⚡ FULL LIVE SCAN នៅខាងលើស្តាំ។
+        អាចវាយតម្លៃចូលក៏បាន ឬចុច ⚡ FULL LIVE SCAN លើក្រាហ្វផ្ទាល់ក៏បាន — លទ្ធផល និងតម្លៃដែលគូស/មិនគូសនឹងបង្ហាញខាងក្រោម។
       </div>
+
+      <!-- ប្រអប់បង្ហាញលទ្ធផល Scan និងតម្លៃដែលគូស/មិនគូស នៅខាងក្រោមក្រាហ្វផ្ទាល់ -->
+      <div id="liveChartInlineResult" class="card" style="display:none;margin-top:12px;"></div>
     </div>
   </div>
 
@@ -1713,7 +1717,7 @@
       if (feedEl) {
         feedEl.innerText = clean
           ? `${sym} (${tf}) • Live Price: ${clean} (Synced)`
-          : `${sym} (${tf}) • Enter price from chart or click Sync`;
+          : `${sym} (${tf}) • Scan line graph directly or enter price`;
       }
     }
 
@@ -1775,7 +1779,7 @@
         return { price: manual.toFixed(2), source: "Price Input" };
       }
 
-      return { price: "", source: "No Price Feed" };
+      return { price: "", source: "Graph Scan (Auto)" };
     }
 
     async function refreshLiveGoldPriceBadge(fillInput = false) {
@@ -1794,13 +1798,91 @@
       if (feedEl) {
         feedEl.innerText = info.price
           ? `${sym} (${tf}) • ${info.source}: ${info.price}`
-          : `${sym} (${tf}) • Enter price from chart above`;
+          : `${sym} (${tf}) • Line graph scan ready (Price optional)`;
       }
       if (info.price) {
         if (tabInp && (fillInput || !tabInp.value.trim())) tabInp.value = info.price;
         if (mainInp && (fillInput || !mainInp.value.trim())) mainInp.value = info.price;
       }
       return info;
+    }
+
+    function renderLiveChartInlineResult(r, sym, tf, macroTf, priceLabel, sourceLabel) {
+      const box = document.getElementById("liveChartInlineResult");
+      if (!box) return;
+
+      const dirClass = ["BUY", "SELL", "WAIT"].includes(r.direction) ? r.direction : "WAIT";
+      const drawnList = [
+        `Sell Level: <strong>${r.sell_level}</strong> (${r.sell_note})`,
+        `Buy Level: <strong>${r.buy_level}</strong> (${r.buy_note})`,
+        `Resistance: <strong>${r.key_res_near}</strong> / <strong>${r.key_res_major}</strong>`,
+        `Support: <strong>${r.key_sup_near}</strong> / <strong>${r.key_sup_major}</strong>`,
+        `Pivot: <strong>${r.key_pivot}</strong> • OB: <strong>${r.order_block}</strong> • FVG: <strong>${r.fvg_zone}</strong>`
+      ];
+
+      const undrawnList = [
+        `Pending / Unplotted Structure: <strong>${r.liquidity_sweep || "រង់ចាំបំបែក Swing High/Low បន្ទាប់"}</strong>`,
+        `Unconfirmed Shift / Trigger: <strong>${r.structure_shift || "រង់ចាំបញ្ជាក់ BOS/CHoCH លើក្រាហ្វ"}</strong>`,
+        `Execution & Guard Note: <strong>${r.valid_rule || r.execution_note || "តាមដានការប៉ះកម្រិតផ្ទាល់"}</strong>`
+      ];
+
+      box.style.display = "block";
+      box.innerHTML = `
+        <div class="sig-top">
+          <div class="sig-left">
+            <span class="dir-badge ${dirClass}">${r.direction}</span>
+            <strong style="font-size:15px;">${sym}</strong>
+            <span class="tf-chip">${macroTf} + ${tf}</span>
+          </div>
+          <strong style="font-size:15px;color:#fbbf24;">${priceLabel}</strong>
+        </div>
+
+        <div style="font-size:11px;color:var(--muted);margin-bottom:10px;">
+          ● ${r.snapTime || formatGmt7Timestamp()} • ${sourceLabel} • Stayed on Live Chart
+        </div>
+
+        <div class="dual-zone-grid">
+          <div class="zone-box sell">
+            <small>SELL LEVEL (គូសចូល)</small>
+            <strong>${r.sell_level}</strong>
+            <span>${r.sell_note}</span>
+          </div>
+          <div class="zone-box buy">
+            <small>BUY LEVEL (គូសចូល)</small>
+            <strong>${r.buy_level}</strong>
+            <span>${r.buy_note}</span>
+          </div>
+        </div>
+
+        <div class="levels-2x2" style="margin-bottom:10px;">
+          <div class="lvl"><small>ENTRY</small><strong style="color:#38bdf8;">${r.entry}</strong><span>${r.order_type || "PLAN"}</span></div>
+          <div class="lvl"><small>STOP LOSS</small><strong style="color:#fb7185;">${r.sl}</strong><span>${r.sl_note || ""}</span></div>
+          <div class="lvl"><small>TP1 / TP2</small><strong style="color:#34d399;">${r.tp1} / ${r.tp2}</strong><span>${r.rr2 || "R:R 1:2.00"}</span></div>
+          <div class="lvl"><small>TP3 / PIVOT</small><strong style="color:#fbbf24;">${r.tp3} / ${r.key_pivot}</strong><span>${r.rr3 || "R:R 1:3.00"}</span></div>
+        </div>
+
+        <div class="sub-card" style="margin-bottom:8px;">
+          <span class="sec-label">តម្លៃដែលបានគូសចូល (PLOTTED / ACTIVE LEVELS)</span>
+          <ul class="why-list" style="margin-bottom:0;">
+            ${drawnList.map(item => `<li>${item}</li>`).join("")}
+          </ul>
+        </div>
+
+        <div class="sub-card" style="margin-bottom:10px;">
+          <span class="sec-label" style="color:#fbbf24;">តម្លៃមិនទាន់គូសចូល / រង់ចាំបញ្ជាក់ (UNPLOTTED / PENDING)</span>
+          <ul class="why-list" style="margin-bottom:0;">
+            ${undrawnList.map(item => `<li>${item}</li>`).join("")}
+          </ul>
+        </div>
+
+        <div class="btn-row" style="grid-template-columns:1fr 1fr 1fr;">
+          <button class="out-btn" onclick="copyReport()">Copy text</button>
+          <button class="out-btn accent" onclick="sendSignalToTerminal()">Terminal</button>
+          <button class="out-btn win" onclick="saveSignal()">Save Signal</button>
+        </div>
+      `;
+
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     async function runLiveGoldFullAnalysis() {
@@ -1815,13 +1897,9 @@
       if (tabRaw) syncLivePriceFromTab(tabRaw);
 
       const liveInfo = await refreshLiveGoldPriceBadge(false);
-      const price = tabRaw || liveInfo.price || (document.getElementById("priceInput")?.value || "").trim();
-
-      if (!price) {
-        const tabInp = document.getElementById("liveTabPriceInput");
-        if (tabInp) tabInp.focus();
-        return alert("សូមវាយបញ្ចូលតម្លៃ Gold បច្ចុប្បន្នដែលឃើញលើក្រាហ្វ (ឧទាហរណ៍ 3732.05) ទៅក្នុងប្រអប់ Live Price ជាមុនសិន!");
-      }
+      // No restriction: scan works whether user typed a price, got a live feed price, or left it blank to scan line graph directly
+      const price = tabRaw || liveInfo.price || (document.getElementById("priceInput")?.value || "").trim() || "";
+      const priceDisplay = price || "LINE GRAPH AUTO";
 
       const newsData = (document.getElementById("newsInput")?.value || "").trim();
       const journalNote = (document.getElementById("journalNoteInput")?.value || "").trim();
@@ -1834,27 +1912,27 @@
       const btn = document.getElementById("analyzeLiveGoldFullBtn");
       const liveStatus = document.getElementById("liveChartStatusLine");
       if (btn) { btn.disabled = true; btn.innerHTML = "<span>⏳</span><span>SCANNING...</span>"; }
-      if (liveStatus) liveStatus.innerText = `Scanning live ${sym} @ ${price} (${liveInfo.source}) — swings, OB, FVG, Buy/Sell levels & news...`;
+      if (liveStatus) liveStatus.innerText = `Scanning ${sym} line graph (${priceDisplay}) — plotted & unplotted levels below...`;
 
       try {
-        const prompt = `You are a thorough institutional Gold (XAUUSD) and multi-asset market analyst performing a FULL live-chart analysis on ${sym} (Entry TF: ${tf}, Macro HTF: ${macroTf}).
+        const prompt = `You are a thorough institutional Gold (XAUUSD) and multi-asset market analyst performing a FULL live-chart scan on ${sym} (Entry TF: ${tf}, Macro HTF: ${macroTf}).
 Current GMT+7 Clock: ${clockNow}
 Trading Session: ${sessInfo.label} (${sessInfo.risk})
-Real-Time / Current Anchor Price (${liveInfo.source}): ${price}
+Anchor Price Input / Feed: ${price ? price : "None provided — scan live chart structure & estimate clean reference levels for " + sym}
 
-Deliver a complete, balanced full-spectrum analysis covering ALL pillars equally AND output a SINGLE exact numeric price (never a range like "2651 - 2653" and never "N/A" or "-") for every price level:
+Deliver a complete, balanced full-spectrum analysis covering ALL pillars AND output a SINGLE exact numeric price (never a range like "2651 - 2653" and never "N/A" or "-") for every price level:
 1) Overall Market Structure & Swings: Trend direction, Swing Highs & Swing Lows, liquidity sweeps / stop hunts / inducements, and BOS (Break of Structure) or CHoCH (Change of Character).
 2) Smart Money Zones (OB & FVG/IVG): Bullish/Bearish Order Blocks and Fair Value Gaps / Imbalances.
 3) Dual Actionable Levels (SELL Level + BUY Level) & Key Levels: Exact single SELL level (upper Supply / bearish OB-FVG) AND exact single BUY level (lower Demand / bullish OB-FVG), plus Major/Near Resistance & Support and Pivot/round numbers (.00 / .50).
 4) Session & News Timing: How ${sessInfo.label} and any scheduled news affect momentum, fakeouts, and range expansion.
 5) Primary Trade Plan (Single Exact Prices): Clear direction ("BUY", "SELL", or "WAIT") with ONE exact numeric price for entry, map_entry, sl, tp1, tp2, tp3.
 
-SINGLE PRICE RULE: Every price field (current_price, sell_level, buy_level, entry, map_entry, sl, tp1, tp2, tp3, key_res_major, key_res_near, key_pivot, key_sup_near, key_sup_major) MUST be a single clean number anchored around ${price}, NEVER a range with a dash and NEVER "N/A".
+SINGLE PRICE RULE: Every price field (current_price, sell_level, buy_level, entry, map_entry, sl, tp1, tp2, tp3, key_res_major, key_res_near, key_pivot, key_sup_near, key_sup_major) MUST be a single clean number, NEVER a range with a dash and NEVER "N/A".
 
 Symbol: ${sym}
 Entry Timeframe: ${tf}
 Macro Timeframe: ${macroTf}
-Current Price Anchor: ${price}
+${price ? "Current Price Anchor: " + price : "Current Price Anchor: Scan from live chart"}
 ${newsData ? "News / Event Context: " + newsData : "News / Event Context: None"}
 ${journalNote ? "Trader Journal Note: " + journalNote : ""}
 ${notes ? "Trader Notes: " + notes : ""}
@@ -1864,7 +1942,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
 {
   "direction": "BUY" or "SELL" or "WAIT",
   "win_rate": "e.g. 72%",
-  "current_price": "${price}",
+  "current_price": "single numeric price",
   "confidence": "e.g. 82/100",
   "order_type": "BUY LIMIT" or "SELL LIMIT" or "MARKET" or "WAIT / CONFIRM",
   "sell_level": "single exact numeric SELL / Supply / Bearish OB-FVG price",
@@ -1920,85 +1998,11 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         };
 
         document.getElementById("aiSummaryBox").innerText = r.summary;
-        document.getElementById("statusLine").innerText = `Done - Full live scan @ ${price} (${r.direction} @ ${r.entry} • Sell ${r.sell_level} / Buy ${r.buy_level}).`;
-        if (liveStatus) liveStatus.innerText = `Done — Live Gold scan complete @ ${price} (${r.direction} @ ${r.entry}).`;
+        document.getElementById("statusLine").innerText = `Done - Live scan @ ${r.current_price} (${r.direction} @ ${r.entry} • Sell ${r.sell_level} / Buy ${r.buy_level}).`;
+        if (liveStatus) liveStatus.innerText = `Done — Plotted & unplotted levels shown below (${r.direction} @ ${r.entry}).`;
 
-        const dirEl = document.getElementById("resDir");
-        dirEl.innerText = r.direction;
-        dirEl.className = "dir-badge " + (["BUY","SELL","WAIT"].includes(r.direction) ? r.direction : "WAIT");
-
-        document.getElementById("resSym").innerText = sym;
-        document.getElementById("resTf").innerText = tf;
-        document.getElementById("resCurPrice").innerText = r.current_price || price || "";
-        document.getElementById("resSnapTime").innerText = "● " + snapTime + ` (${liveInfo.source})`;
-
-        const srcBadge = document.getElementById("resSourceBadge");
-        srcBadge.innerText = r.is_estimated ? "LIVE + ESTIMATED" : "LIVE CHART SCAN";
-        srcBadge.className = r.is_estimated ? "chip est" : "chip live";
-
-        document.getElementById("resWinRate").innerText = "WIN RATE " + (r.win_rate || "68%");
-        document.getElementById("resConf").innerText = "CONFLUENCE " + (r.confidence || "75/100");
-        document.getElementById("resType").innerText = r.order_type || "MARKET";
-        document.getElementById("resTfPair").innerText = `LIVE • ${macroTf} + ${tf}`;
-
-        document.getElementById("newsImpactBadge").innerText = r.news_impact_badge || "IMPACT: AUTO";
-        document.getElementById("resNewsAnalysis").innerText = r.news_analysis;
-
-        document.getElementById("goldKeyTitle").innerText = `${sym} SELL & BUY LEVELS (SINGLE EXACT)`;
-        document.getElementById("goldPivotBadge").innerText = `PIVOT: ${r.key_pivot}`;
-        document.getElementById("resSellLevel").innerText = r.sell_level;
-        document.getElementById("resSellNote").innerText = r.sell_note;
-        document.getElementById("resBuyLevel").innerText = r.buy_level;
-        document.getElementById("resBuyNote").innerText = r.buy_note;
-        document.getElementById("glResMajor").innerText = r.key_res_major;
-        document.getElementById("glResNear").innerText = r.key_res_near;
-        document.getElementById("glSupNear").innerText = r.key_sup_near;
-        document.getElementById("glSupMajor").innerText = r.key_sup_major;
-        document.getElementById("glNoteText").innerText = r.key_levels_note;
-
-        document.getElementById("smcSweep").innerText = r.liquidity_sweep || "Live liquidity check";
-        document.getElementById("smcShift").innerText = r.structure_shift || "Live structure check";
-        document.getElementById("smcOB").innerText = r.order_block || "Live OB check";
-        document.getElementById("smcFVG").innerText = r.fvg_zone || "Live FVG check";
-
-        document.getElementById("resBiasTitle").innerText = `FULL MARKET BIAS - HTF ${macroTf} / LTF ${tf}`;
-        document.getElementById("resBiasText").innerText = r.macro_bias;
-        document.getElementById("resTrigTitle").innerText = `PRIMARY TRADE PLAN - LTF ${tf}`;
-        document.getElementById("resEntryHeadline").innerText = r.entry_headline || `${r.direction} @ ${r.entry}`;
-        document.getElementById("resSL").innerText = r.sl;
-        if (r.sl_note) document.getElementById("resSLNote").innerText = r.sl_note;
-        document.getElementById("resTP1").innerText = r.tp1;
-        document.getElementById("resRR1").innerText = r.rr1 || "R:R 1:1.10";
-        if (r.tp1_note) document.getElementById("resTP1Note").innerText = r.tp1_note;
-        document.getElementById("resTP2").innerText = r.tp2;
-        document.getElementById("resRR2").innerText = r.rr2 || "R:R 1:2.00";
-        if (r.tp2_note) document.getElementById("resTP2Note").innerText = r.tp2_note;
-        document.getElementById("resTP3").innerText = r.tp3;
-        document.getElementById("resRR3").innerText = r.rr3 || "R:R 1:3.00";
-        if (r.tp3_note) document.getElementById("resTP3Note").innerText = r.tp3_note;
-
-        document.getElementById("mapSL").innerText = r.sl;
-        document.getElementById("mapEntry").innerText = r.map_entry || r.entry;
-        document.getElementById("mapTP1").innerText = r.tp1;
-        document.getElementById("mapTP2").innerText = r.tp2;
-        document.getElementById("mapTP3").innerText = r.tp3;
-        if (r.valid_rule) document.getElementById("resValid").innerText = r.valid_rule;
-
-        document.getElementById("resWhyList").innerHTML = (r.why_bullets || []).map(x => `<li>${x}</li>`).join("");
-        document.getElementById("resActionNote").innerText = r.execution_note || "";
-
-        const jBox = document.getElementById("resJournalDisplay");
-        if (r.journal_note) {
-          jBox.style.display = "block";
-          jBox.innerText = "Journal Note: " + r.journal_note;
-        } else {
-          jBox.style.display = "none";
-          jBox.innerText = "";
-        }
-
-        document.getElementById("resDetailsText").innerText = r.details || r.summary;
-        document.getElementById("resultCard").style.display = "block";
-        switchView("analyzer");
+        // Stay on Live Chart tab and show plotted/unplotted levels right below the graph
+        renderLiveChartInlineResult(r, sym, tf, macroTf, r.current_price, price ? liveInfo.source : "Line Graph Scan");
       } catch (err) {
         if (liveStatus) liveStatus.innerText = "Error: " + err.message;
         alert("Live Gold analysis error: " + err.message);
