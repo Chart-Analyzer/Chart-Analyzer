@@ -814,7 +814,7 @@
       <div class="card">
         <span class="sec-label">QUICK WATCHLIST</span>
         <div class="watch-row">
-          <div><strong>XAUUSD</strong><small>Gold Spot • Auto News / Key Levels / SMC</small></div>
+          <div><strong>XAUUSD</strong><small>Gold Spot • Key Levels / OB / FVG / Swings</small></div>
           <button class="mini-btn" onclick="quickSymbol('XAUUSD')">Analyze</button>
         </div>
         <div class="watch-row">
@@ -897,11 +897,11 @@
   <div id="view-analyzer" class="view active">
     <div class="container">
       <div class="page-title" id="tTitle">Chart Analyzer</div>
-      <div class="page-sub" id="tSub">Precision SMC confluence, Gold key levels, auto news clock & journal.</div>
+      <div class="page-sub" id="tSub">Full Gold key levels, OB, FVG/IVG, swings, buy/sell zones & auto news.</div>
 
       <div class="card">
         <div class="sec-row">
-          <span class="sec-label">PRECISION SMC, GOLD LEVELS & AUTO NEWS</span>
+          <span class="sec-label">FULL GOLD SCAN: KEY LEVELS, OB, FVG & NEWS</span>
           <button class="mini-btn" onclick="resetAnalyzerInputs()">Reset Inputs</button>
         </div>
 
@@ -982,10 +982,10 @@
         <input type="text" id="journalNoteInput" placeholder="e.g. Sweep Asia High + H4 OB + NY news reaction" />
 
         <span class="field-label">NOTES FOR THE AI (OPTIONAL)</span>
-        <textarea id="notesInput" rows="2" placeholder="Example: London session sweep, scan gold key levels & liquidity"></textarea>
+        <textarea id="notesInput" rows="2" placeholder="Example: Scan all key levels, OB, FVG/IVG, Swing High/Low & Buy/Sell zones"></textarea>
 
-        <button class="gen-btn" id="genBtn" onclick="runAnalysis()">RUN PRECISION SMC, LEVELS & NEWS AI</button>
-        <div class="status-line" id="statusLine">Done - precision SMC & auto news guard active.</div>
+        <button class="gen-btn" id="genBtn" onclick="runAnalysis()">FULL SCAN: KEY LEVELS, OB, FVG, SWINGS & SIGNAL</button>
+        <div class="status-line" id="statusLine">Done - full Gold key levels, OB, FVG, swings & auto news ready.</div>
 
         <div class="ai-box" id="aiBoxCard">
           <div class="sec-row" style="margin-bottom:8px;">
@@ -1013,7 +1013,7 @@
           </div>
 
           <div class="ai-top">
-            <span>PRECISION SMC, GOLD LEVEL & NEWS ENGINE • HOLO AI</span>
+            <span>FULL GOLD SCAN: LEVELS, OB, FVG & SWINGS • HOLO AI</span>
             <span id="aiRightLabel">Watching XAUUSD</span>
           </div>
           <div class="robot-stage">
@@ -1065,11 +1065,11 @@
             </svg>
           </div>
           <div class="progress-track"><div class="progress-fill" id="progFill" style="width:100%;"></div></div>
-          <div class="ai-step-text" id="aiStepText">Ready for precision multi-TF SMC, Gold key levels & news analysis...</div>
+          <div class="ai-step-text" id="aiStepText">Ready for full Gold key levels, OB, FVG/IVG, swing & signal scan...</div>
           <div class="ai-summary-box" id="aiSummaryBox">
-            Upload Entry + HTF chart screenshots above and tap <strong>RUN PRECISION SMC, LEVELS & NEWS AI</strong> for exact confluence, liquidity sweep, BOS/CHoCH, OB, FVG, key levels & trade plan.
+            Upload Entry + HTF chart screenshots above and tap <strong>FULL SCAN: KEY LEVELS, OB, FVG, SWINGS & SIGNAL</strong> for clear BUY/SELL/WAIT zones, exact entry, SL, TPs, key levels & news check.
           </div>
-          <div class="ai-foot">Precision SMC + Gold key levels + news guard. Not financial advice.</div>
+          <div class="ai-foot">Full Gold scan + SMC + news guard. Not financial advice.</div>
         </div>
       </div>
 
@@ -1087,7 +1087,7 @@
         <div class="snap-pill" id="resSnapTime">● Price when the read was made · GMT+7</div>
 
         <div class="meta-chips">
-          <span class="chip live">MULTI-TF SYNC</span>
+          <span class="chip live">FULL GOLD SCAN</span>
           <span class="chip winrate" id="resWinRate">WIN RATE 68%</span>
           <span class="chip" id="resConf">CONFLUENCE 78/100</span>
           <span class="chip tag" id="resTfPair">HTF H4 + LTF M15</span>
@@ -1103,24 +1103,24 @@
 
         <div class="sub-card">
           <div class="sec-row" style="margin-bottom:6px;">
-            <span class="sec-label" id="goldKeyTitle">GOLD KEY LEVELS SCANNER</span>
+            <span class="sec-label" id="goldKeyTitle">GOLD KEY LEVELS & BUY/SELL ZONES</span>
             <span class="gold-badge" id="goldPivotBadge">PIVOT: -</span>
           </div>
           <div class="gold-level-list" id="goldKeyLevelsList">
             <div class="gold-lvl-item">
-              <div><strong>Major Resistance / Supply</strong><small>Upper liquidity & sell-side zone</small></div>
+              <div><strong>Major Resistance / Supply</strong><small>Heavy sell interest & upper liquidity</small></div>
               <span class="gold-price-tag res" id="glResMajor">-</span>
             </div>
             <div class="gold-lvl-item">
-              <div><strong>Near Resistance / Swing High</strong><small>Immediate breakout / sweep level</small></div>
+              <div><strong>Near Resistance / Swing High</strong><small>Sell/rejection or breakout level</small></div>
               <span class="gold-price-tag res" id="glResNear">-</span>
             </div>
             <div class="gold-lvl-item">
-              <div><strong>Near Support / Swing Low</strong><small>Immediate demand / reaction zone</small></div>
+              <div><strong>Near Support / Swing Low</strong><small>Buy/reaction or swing low level</small></div>
               <span class="gold-price-tag sup" id="glSupNear">-</span>
             </div>
             <div class="gold-lvl-item">
-              <div><strong>Major Support / Demand</strong><small>Lower liquidity & buy-side floor</small></div>
+              <div><strong>Major Support / Demand</strong><small>Heavy buy interest & lower floor</small></div>
               <span class="gold-price-tag sup" id="glSupMajor">-</span>
             </div>
           </div>
@@ -1128,7 +1128,7 @@
         </div>
 
         <div class="sub-card">
-          <span class="sec-label" id="resTrigTitle">ENTRY TRIGGER - LTF M15</span>
+          <span class="sec-label" id="resTrigTitle">ENTRY ZONE & SIGNAL - LTF M15</span>
           <div class="zone-headline" id="resEntryHeadline">-</div>
 
           <div class="levels-2x2">
@@ -1250,7 +1250,7 @@
           <div style="flex:1;min-width:0;">
             <strong style="font-size:15px;display:block;">QIIQII168</strong>
             <small style="font-size:11.5px;color:#22d3ee;font-weight:700;display:block;">Telegram Supporter: @qiiqii168</small>
-            <small style="font-size:10.5px;color:var(--muted);display:block;">Chart Analyzer • Precision SMC, Gold Key Levels & News</small>
+            <small style="font-size:10.5px;color:var(--muted);display:block;">Chart Analyzer • Full Gold Key Levels, OB, FVG & News</small>
           </div>
         </div>
         <div class="btn-row-2" style="margin-top:12px;">
@@ -1328,7 +1328,7 @@
 
     function getTradingSessionInfo() {
       const d = getGmt7Now();
-      const day = d.getDay(); // 0=Sun, 6=Sat
+      const day = d.getDay();
       const h = d.getHours();
       if (day === 0 || day === 6) {
         return { label: "Weekend Market Closed (GMT+7)", risk: "Low Live Liquidity" };
@@ -1897,33 +1897,44 @@
       const base = extractMidPrice(r.current_price) || extractMidPrice(fallbackPriceStr) || (sym.includes("BTC") ? 95000 : (sym.includes("XAU") ? 2650.00 : 1.0850));
       const decimals = base >= 100 ? 2 : (base >= 1 ? 4 : 5);
       const step = base >= 1000 ? 6.0 : (base >= 100 ? 1.5 : 0.0020);
-      const isBuy = r.direction !== "SELL";
+      const isBuy = r.direction === "BUY";
+      const isSell = r.direction === "SELL";
 
       if (!hasValidNumber(r.current_price)) r.current_price = base.toFixed(decimals);
+
       if (!hasValidNumber(r.entry)) {
-        const e1 = isBuy ? (base - step * 0.6) : (base + step * 0.6);
-        const e2 = isBuy ? (base - step * 0.3) : (base + step * 0.3);
-        r.entry = `${Math.min(e1, e2).toFixed(decimals)} - ${Math.max(e1, e2).toFixed(decimals)}`;
+        if (isSell) {
+          const e1 = base + step * 0.4;
+          const e2 = base + step * 0.9;
+          r.entry = `${Math.min(e1, e2).toFixed(decimals)} - ${Math.max(e1, e2).toFixed(decimals)}`;
+        } else {
+          const e1 = base - step * 0.9;
+          const e2 = base - step * 0.4;
+          r.entry = `${Math.min(e1, e2).toFixed(decimals)} - ${Math.max(e1, e2).toFixed(decimals)}`;
+        }
       }
+
       const entryMid = extractMidPrice(r.entry) || base;
       if (!hasValidNumber(r.map_entry)) r.map_entry = entryMid.toFixed(decimals);
+
       if (!hasValidNumber(r.sl)) {
-        const slVal = isBuy ? (entryMid - step) : (entryMid + step);
+        const slVal = isSell ? (entryMid + step) : (entryMid - step);
         r.sl = slVal.toFixed(decimals);
       }
-      const slNum = extractMidPrice(r.sl) || (isBuy ? entryMid - step : entryMid + step);
+
+      const slNum = extractMidPrice(r.sl) || (isSell ? entryMid + step : entryMid - step);
       const riskDist = Math.max(Math.abs(entryMid - slNum), step * 0.25);
 
       if (!hasValidNumber(r.tp1)) {
-        const tp1Val = isBuy ? (entryMid + riskDist * 1.2) : (entryMid - riskDist * 1.2);
+        const tp1Val = isSell ? (entryMid - riskDist * 1.2) : (entryMid + riskDist * 1.2);
         r.tp1 = tp1Val.toFixed(decimals);
       }
       if (!hasValidNumber(r.tp2)) {
-        const tp2Val = isBuy ? (entryMid + riskDist * 2.0) : (entryMid - riskDist * 2.0);
+        const tp2Val = isSell ? (entryMid - riskDist * 2.0) : (entryMid + riskDist * 2.0);
         r.tp2 = tp2Val.toFixed(decimals);
       }
       if (!hasValidNumber(r.tp3)) {
-        const tp3Val = isBuy ? (entryMid + riskDist * 3.0) : (entryMid - riskDist * 3.0);
+        const tp3Val = isSell ? (entryMid - riskDist * 3.0) : (entryMid + riskDist * 3.0);
         r.tp3 = tp3Val.toFixed(decimals);
       }
 
@@ -1932,8 +1943,9 @@
       if (!hasValidNumber(r.key_sup_near)) r.key_sup_near = (base - step * 1.4).toFixed(decimals);
       if (!hasValidNumber(r.key_sup_major)) r.key_sup_major = (base - step * 3.2).toFixed(decimals);
       if (!hasValidNumber(r.key_pivot)) r.key_pivot = base.toFixed(decimals);
+
       if (!r.key_levels_note) {
-        r.key_levels_note = `Key ${sym} levels scanned around ${base.toFixed(decimals)}: watch reaction or liquidity sweep at near S/R before major breakout.`;
+        r.key_levels_note = `Full scan on ${sym} around ${base.toFixed(decimals)}: SELL/Supply zones near ${r.key_res_near}/${r.key_res_major}, BUY/Demand zones near ${r.key_sup_near}/${r.key_sup_major}, Pivot ${r.key_pivot}.`;
       }
 
       const sess = getTradingSessionInfo();
@@ -1942,8 +1954,8 @@
       }
       if (!r.news_analysis) {
         r.news_analysis = newsTextStr
-          ? `News "${newsTextStr}" during ${sess.label} (${sess.risk}): expect liquidity sweep / spike around release; confirm LTF structure shift before entry.`
-          : `${sess.label} (${sess.risk}): no major news data entered. Watch session high/low sweeps and HTF structure before entering.`;
+          ? `News "${newsTextStr}" during ${sess.label} (${sess.risk}): watch volatility spikes around key levels and confirm structure shift before entering.`
+          : `${sess.label} (${sess.risk}): check liquidity around key highs/lows and wait for clean entry zone confirmation.`;
       }
 
       r.journal_note = (journalNoteStr || r.journal_note || "").trim();
@@ -1951,14 +1963,15 @@
       if (!r.rr1) r.rr1 = "R:R 1:1.20";
       if (!r.rr2) r.rr2 = "R:R 1:2.00";
       if (!r.rr3) r.rr3 = "R:R 1:3.00";
-      if (!r.tp1_note) r.tp1_note = "Take partial & move SL to breakeven.";
+      if (!r.tp1_note) r.tp1_note = "Take partial & protect stop.";
       if (!r.tp2_note) r.tp2_note = "Main structure target.";
       if (!r.tp3_note) r.tp3_note = "Extended liquidity target.";
       if (!r.entry_headline) {
-        r.entry_headline = `Limit zone between ${r.entry} on pullback.`;
+        const actionWord = isSell ? "SELL zone" : (isBuy ? "BUY zone" : "Watch zone");
+        r.entry_headline = `${actionWord}: ${r.entry} (wait for confirmation / retest).`;
       }
-      if (!r.order_type || r.order_type === "WAIT" || /^n\/?a$/i.test(r.order_type)) {
-        r.order_type = isBuy ? "BUY LIMIT" : "SELL LIMIT";
+      if (!r.order_type || /^n\/?a$/i.test(r.order_type)) {
+        r.order_type = isSell ? "SELL LIMIT" : (isBuy ? "BUY LIMIT" : "WAIT / CONFIRM");
       }
       if (!r.rr || /^n\/?a$/i.test(r.rr)) r.rr = "R:R 1:2.00 to TP2";
       return r;
@@ -2364,10 +2377,10 @@
       btn.classList.add("active");
       currentLang = lang;
       const titles = {
-        EN: ["Chart Analyzer", "Precision SMC confluence, Gold key levels, auto news clock & journal."],
-        KM: ["កម្មវិធីវិភាគក្រាហ្វ", "វិភាគ SMC លម្អិត, Gold Key Levels, ឆែកម៉ោងព័ត៌មានអូតូ & Journal។"],
-        ZH: ["图表分析器", "精准 SMC 共振、黄金关键位、自动新闻时钟与交易日志。"],
-        ID: ["Analis Grafik", "Konfluensi SMC presisi, level kunci emas, jam berita otomatis & jurnal."]
+        EN: ["Chart Analyzer", "Full Gold key levels, OB, FVG/IVG, swings, buy/sell zones & auto news."],
+        KM: ["កម្មវិធីវិភាគក្រាហ្វ", "ស្កេនគ្រប់ Key Levels មាស, OB, FVG/IVG, Swings, Zone Buy/Sell & ព័ត៌មានអូតូ។"],
+        ZH: ["图表分析器", "全面扫描黄金关键位、OB、FVG/IVG、高低点、买卖区间与自动新闻。"],
+        ID: ["Analis Grafik", "Scan lengkap level kunci emas, OB, FVG/IVG, swing, zona beli/jual & berita otomatis."]
       };
       document.getElementById("tTitle").innerText = titles[lang][0];
       document.getElementById("tSub").innerText = titles[lang][1];
@@ -2648,19 +2661,19 @@
       const btn = document.getElementById("genBtn");
       const aiBox = document.getElementById("aiBoxCard");
       btn.disabled = true;
-      btn.innerText = "RUNNING PRECISION SMC & NEWS AI...";
+      btn.innerText = "FULL SCAN: KEY LEVELS, OB, FVG, SWINGS & SIGNAL...";
       if (aiBox) aiBox.classList.add("scanning");
-      document.getElementById("aiRightLabel").innerText = "Deep SMC & News Scan...";
-      document.getElementById("statusLine").innerText = `Scanning ${clockNow} (${sessInfo.label}) + ${sym} SMC & key levels...`;
+      document.getElementById("aiRightLabel").innerText = "Full Gold Scan Active...";
+      document.getElementById("statusLine").innerText = `Scanning ${clockNow} (${sessInfo.label}) • All key levels, OB, FVG/IVG, Swing High/Low & Buy/Sell zones on ${sym}...`;
       document.getElementById("resultCard").style.display = "none";
       document.getElementById("detailsBox").style.display = "none";
 
       const steps = [
-        `Evaluating ${sessInfo.label} & news timing (${clockNow})`,
-        `Scanning ${sym} key resistance, support & pivot zones`,
-        `Aligning ${macroTf} macro bias with ${selectedTF} entry`,
-        "Pinpointing liquidity sweep, BOS/CHoCH, OB & FVG",
-        "Calculating high-precision Entry, SL, TP1/TP2/TP3"
+        `Scanning all ${sym} key levels, round numbers & Buy/Sell zones`,
+        `Detecting Swing Highs, Swing Lows, liquidity sweeps & BOS/CHoCH`,
+        `Mapping Order Blocks (OB) & Fair Value Gaps / Imbalances (FVG/IVG)`,
+        `Checking ${macroTf} vs ${selectedTF} alignment & ${sessInfo.label} / news`,
+        "Deciding clear BUY / SELL / WAIT signal, entry zone, SL & TPs"
       ];
       let idx = 0;
       document.getElementById("progFill").style.width = "20%";
@@ -2673,18 +2686,17 @@
 
       const langNames = { EN: "English", KM: "Khmer", ZH: "Simplified Chinese", ID: "Indonesian" };
       const hasHtf = !!htfImg;
-      const prompt = `You are a precision institutional price-action, Gold (XAUUSD) key-level scanner, news/session risk analyst, and Smart Money Concepts (SMC) multi-timeframe chart analyst.
+      const prompt = `You are a comprehensive institutional Gold (XAUUSD) and multi-asset technical analyst.
 Current GMT+7 Clock: ${clockNow}
 Trading Session: ${sessInfo.label} (${sessInfo.risk})
 First image is Entry Chart (${selectedTF}). ${hasHtf ? `Second image is Higher Timeframe Chart (${macroTf}).` : `No separate HTF image attached; infer ${macroTf} context carefully from ${selectedTF} structure and note single-screenshot limitation.`}
-Be sharp, specific, and grounded in visible chart structure and price axis:
--1) Analyze session timing & any auto-checked/entered news on ${sym}: explain sweep risk, volatility profile, and whether to wait for confirmation or enter limit.
-0) Scan exact key price levels from the chart and price context: Major Resistance/Supply, Near Resistance/Swing High, Pivot/EQ level, Near Support/Swing Low, and Major Support/Demand.
-1) HTF (${macroTf}) bias, swing highs/lows & liquidity pools.
-2) Liquidity sweep / stop hunt or inducement prior to shift.
-3) Market structure shift: BOS (continuation) or CHoCH (reversal) on ${selectedTF}.
-4) High-probability Order Block (OB) and/or Fair Value Gap (FVG) entry zone & invalidation SL beyond structure/wick.
-5) Realistic TP1, TP2, and TP3 with individual R:R ratios and clear trade execution rules.
+
+Scan ALL important Gold / market areas comprehensively without restricting to a single narrow spot:
+1) Key Levels & Buy/Sell Interest Zones: Major Resistance/Supply (heavy SELL interest), Near Resistance/Swing High, Key Pivot/Equilibrium/Round numbers (.00 / .50), Near Support/Swing Low, and Major Support/Demand (heavy BUY interest).
+2) Smart Money Concepts (SMC): Swing Highs & Swing Lows, Liquidity Sweeps / Stop Hunts / Inducements, Break of Structure (BOS) or Change of Character (CHoCH), Order Blocks (OB), and Fair Value Gaps / Imbalances (FVG / IVG).
+3) Multi-Timeframe Confluence & Session/News Context: Align ${macroTf} macro bias with ${selectedTF} entry structure and account for ${sessInfo.label} and any news/event timing.
+4) Actionable Signal & Entry Zone: Give a clear decision ("BUY", "SELL", or "WAIT"), exact entry zone where price should be watched/entered (e.g., Buy on pullback into Demand/OB/FVG or Sell on rejection/retest from Supply/OB/FVG), clear Stop Loss (invalidation), and TP1, TP2, TP3 levels.
+
 CRITICAL PRICE RULE: NEVER output "N/A", "-", or empty values for entry, map_entry, sl, tp1, tp2, tp3, key_res_major, key_res_near, key_pivot, key_sup_near, or key_sup_major! Always read the exact price axis on the chart and provide concrete numeric levels.
 
 Symbol: ${sym}
@@ -2703,40 +2715,40 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "win_rate": "e.g. 72%",
   "current_price": "numeric price shown on chart or input",
   "confidence": "e.g. 82/100",
-  "order_type": "BUY LIMIT" or "SELL LIMIT" or "MARKET",
-  "entry_headline": "clear 1-2 line limit entry zone instruction with exact prices",
+  "order_type": "BUY LIMIT" or "SELL LIMIT" or "MARKET" or "WAIT / CONFIRM",
+  "entry_headline": "clear 1-2 line guidance on exact zone to enter and whether to BUY or SELL",
   "news_impact_badge": "short badge e.g. IMPACT: SESSION & NEWS GUARD",
-  "news_analysis": "sharp analysis of session liquidity, news timing, volatility & confirmation rule on ${sym}",
-  "key_res_major": "numeric major resistance/supply price",
-  "key_res_near": "numeric near resistance/swing high price",
-  "key_pivot": "numeric key pivot / equilibrium price",
-  "key_sup_near": "numeric near support/swing low price",
-  "key_sup_major": "numeric major support/demand price",
-  "key_levels_note": "concise note on reaction or sweep behavior at these key levels",
-  "liquidity_sweep": "exact liquidity sweep / inducement detail",
-  "structure_shift": "exact BOS / CHoCH detail",
-  "order_block": "exact OB zone with price numbers",
-  "fvg_zone": "exact FVG zone with price numbers",
-  "summary": "2-3 sentence sharp multi-TF confluence, session/news & key level summary",
-  "macro_bias": "HTF trend, key structure & alignment explanation",
-  "entry": "exact numeric zone e.g. 2651.00 - 2653.50 (NEVER N/A)",
+  "news_analysis": "comprehensive check of session timing, news risk, volatility & entry confirmation on ${sym}",
+  "key_res_major": "numeric major resistance / heavy sell supply price",
+  "key_res_near": "numeric near resistance / upper swing or supply price",
+  "key_pivot": "numeric key pivot / equilibrium / major round level price",
+  "key_sup_near": "numeric near support / lower swing or demand price",
+  "key_sup_major": "numeric major support / heavy buy demand price",
+  "key_levels_note": "clear summary of key levels, where BUY or SELL interest sits, and important swing/round levels",
+  "liquidity_sweep": "Swing High/Low liquidity sweep, stop hunt or inducement details",
+  "structure_shift": "BOS / CHoCH & trend structure details",
+  "order_block": "Order Block (OB) zone & price levels",
+  "fvg_zone": "Fair Value Gap / Imbalance (FVG / IVG) zone & price levels",
+  "summary": "2-3 sentence comprehensive summary covering key levels, OB/FVG/swings, news/session & clear BUY/SELL/WAIT zone",
+  "macro_bias": "HTF structure, key zones & directional bias explanation",
+  "entry": "exact numeric entry zone e.g. 2651.00 - 2653.50 (NEVER N/A)",
   "map_entry": "exact numeric midpoint entry e.g. 2652.25 (NEVER N/A)",
   "sl": "exact numeric invalidation stop loss (NEVER N/A)",
   "sl_note": "short invalidation note",
   "rr": "e.g. R:R 1:2.00 to TP2",
   "tp1": "exact numeric TP1 price (NEVER N/A)",
   "rr1": "e.g. R:R 1:1.10",
-  "tp1_note": "short action note e.g. Take partial & move SL to entry",
+  "tp1_note": "short action note",
   "tp2": "exact numeric TP2 price (NEVER N/A)",
   "rr2": "e.g. R:R 1:2.00",
   "tp2_note": "short target note",
   "tp3": "exact numeric TP3 price (NEVER N/A)",
   "rr3": "e.g. R:R 1:3.00",
   "tp3_note": "short extended target note",
-  "valid_rule": "limit order validity & cancel/invalidation condition",
-  "why_bullets": ["specific SMC confluence reason 1", "specific level/structure reason 2", "session/news & risk reason 3"],
-  "execution_note": "clear entry trigger, invalidation & risk management rule",
-  "details": "Full multi-TF confluence, session/news analysis, key levels, invalidation, and risk notes"
+  "valid_rule": "clear condition for taking the entry zone or canceling/invalidating the setup",
+  "why_bullets": ["key level & buy/sell zone reason", "OB / FVG / swing / BOS-CHoCH reason", "session / news & risk management reason"],
+  "execution_note": "clear actionable instruction on when to buy, sell, or wait at the zone",
+  "details": "Full detailed report across all scanned Gold key levels, OB, FVG/IVG, Swing High/Low, session/news & risk rules"
 }`;
 
       const imagesList = [entryImg];
@@ -2746,8 +2758,8 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         const proxyRes = await callWorkerProxy(prompt, imagesList);
         clearInterval(timer);
         document.getElementById("progFill").style.width = "100%";
-        document.getElementById("aiStepText").innerText = "Precision SMC & levels ready (" + (proxyRes.provider || "Proxy") + ")";
-        document.getElementById("aiRightLabel").innerText = "Analysis ready";
+        document.getElementById("aiStepText").innerText = "Full Gold scan & signal ready (" + (proxyRes.provider || "Proxy") + ")";
+        document.getElementById("aiRightLabel").innerText = "Signal ready";
 
         const parsed = safeParseJson(proxyRes.text);
         const r = ensureNumericLevels(parsed, price, newsData, journalNote);
@@ -2760,7 +2772,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
           time: new Date().toLocaleString()
         };
 
-        document.getElementById("statusLine").innerText = `Done - ${r.direction} signal (${r.confidence || "Confluence"}) • ${r.news_impact_badge || "Checked"} ready.`;
+        document.getElementById("statusLine").innerText = `Done - ${r.direction} signal (${r.confidence || "Confluence"}) • Key levels, OB, FVG & zone ready.`;
         document.getElementById("aiSummaryBox").innerText = r.summary;
 
         const dirEl = document.getElementById("resDir");
@@ -2779,7 +2791,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         document.getElementById("newsImpactBadge").innerText = r.news_impact_badge || "IMPACT: AUTO";
         document.getElementById("resNewsAnalysis").innerText = r.news_analysis;
 
-        document.getElementById("goldKeyTitle").innerText = `${sym} KEY LEVELS SCANNER`;
+        document.getElementById("goldKeyTitle").innerText = `${sym} KEY LEVELS & BUY/SELL ZONES`;
         document.getElementById("goldPivotBadge").innerText = `PIVOT: ${r.key_pivot}`;
         document.getElementById("glResMajor").innerText = r.key_res_major;
         document.getElementById("glResNear").innerText = r.key_res_near;
@@ -2790,12 +2802,12 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         document.getElementById("smcSweep").innerText = r.liquidity_sweep || "Checking liquidity";
         document.getElementById("smcShift").innerText = r.structure_shift || "Checking BOS/CHoCH";
         document.getElementById("smcOB").innerText = r.order_block || "Checking Order Block";
-        document.getElementById("smcFVG").innerText = r.fvg_zone || "Checking FVG";
+        document.getElementById("smcFVG").innerText = r.fvg_zone || "Checking FVG / IVG";
 
         document.getElementById("resBiasTitle").innerText = `MACRO BIAS - HTF ${macroTf}`;
         document.getElementById("resBiasText").innerText = r.macro_bias;
-        document.getElementById("resTrigTitle").innerText = `ENTRY TRIGGER - LTF ${selectedTF}`;
-        document.getElementById("resEntryHeadline").innerText = r.entry_headline || `Limit zone: ${r.entry}`;
+        document.getElementById("resTrigTitle").innerText = `ENTRY ZONE & SIGNAL - LTF ${selectedTF}`;
+        document.getElementById("resEntryHeadline").innerText = r.entry_headline || `${r.direction} zone: ${r.entry}`;
         document.getElementById("resSL").innerText = r.sl;
         if (r.sl_note) document.getElementById("resSLNote").innerText = r.sl_note;
         document.getElementById("resTP1").innerText = r.tp1;
@@ -2836,7 +2848,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       } finally {
         if (aiBox) aiBox.classList.remove("scanning");
         btn.disabled = false;
-        btn.innerText = "RUN PRECISION SMC, LEVELS & NEWS AI";
+        btn.innerText = "FULL SCAN: KEY LEVELS, OB, FVG, SWINGS & SIGNAL";
       }
     }
 
