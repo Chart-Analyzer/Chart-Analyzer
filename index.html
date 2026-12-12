@@ -119,6 +119,13 @@
       transition: background 0.25s ease, border-color 0.25s ease;
     }
 
+    .session-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 99px;
+      background: rgba(56, 189, 248, 0.12); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.32);
+      margin-top: 6px;
+    }
+
     .auto-news-box {
       background: var(--panel2);
       border: 1px solid rgba(167, 139, 250, 0.35);
@@ -890,11 +897,11 @@
   <div id="view-analyzer" class="view active">
     <div class="container">
       <div class="page-title" id="tTitle">Chart Analyzer</div>
-      <div class="page-sub" id="tSub">Auto news time checker, Gold key levels, Multi-TF SMC & journal.</div>
+      <div class="page-sub" id="tSub">Precision SMC confluence, Gold key levels, auto news clock & journal.</div>
 
       <div class="card">
         <div class="sec-row">
-          <span class="sec-label">AUTO NEWS TIME, GOLD LEVELS & MULTI-TF</span>
+          <span class="sec-label">PRECISION SMC, GOLD LEVELS & AUTO NEWS</span>
           <button class="mini-btn" onclick="resetAnalyzerInputs()">Reset Inputs</button>
         </div>
 
@@ -954,7 +961,7 @@
 
         <div class="auto-news-box" id="autoNewsBox">
           <div class="auto-news-head">
-            <span class="sec-label" style="margin-bottom:0;">AUTO NEWS & ECONOMIC TIME CHECKER (GMT+7)</span>
+            <span class="sec-label" style="margin-bottom:0;">AUTO NEWS & SESSION GUARD (GMT+7)</span>
             <button type="button" class="mini-btn" onclick="syncAutoNewsSchedule(true)">↻ Check Now</button>
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
@@ -964,6 +971,7 @@
               <span>Auto-use upcoming news</span>
             </label>
           </div>
+          <div id="sessionGuardBadge" class="session-pill">Session: Checking GMT+7...</div>
           <div id="autoNewsList"></div>
         </div>
 
@@ -976,8 +984,8 @@
         <span class="field-label">NOTES FOR THE AI (OPTIONAL)</span>
         <textarea id="notesInput" rows="2" placeholder="Example: London session sweep, scan gold key levels & liquidity"></textarea>
 
-        <button class="gen-btn" id="genBtn" onclick="runAnalysis()">RUN CONFLUENCE, GOLD LEVELS & NEWS AI</button>
-        <div class="status-line" id="statusLine">Done - auto news checker active via GMT+7 & Cloudflare Proxy.</div>
+        <button class="gen-btn" id="genBtn" onclick="runAnalysis()">RUN PRECISION SMC, LEVELS & NEWS AI</button>
+        <div class="status-line" id="statusLine">Done - precision SMC & auto news guard active.</div>
 
         <div class="ai-box" id="aiBoxCard">
           <div class="sec-row" style="margin-bottom:8px;">
@@ -1005,7 +1013,7 @@
           </div>
 
           <div class="ai-top">
-            <span>SMC, GOLD LEVEL & AUTO NEWS ENGINE • HOLO AI</span>
+            <span>PRECISION SMC, GOLD LEVEL & NEWS ENGINE • HOLO AI</span>
             <span id="aiRightLabel">Watching XAUUSD</span>
           </div>
           <div class="robot-stage">
@@ -1044,7 +1052,7 @@
 
               <rect x="144" y="54" width="128" height="22" rx="4" fill="url(#fvgBandGrad)" stroke="rgba(34,211,238,0.35)" stroke-width="0.9"/>
               <text x="150" y="24" fill="#7dd3fc" font-size="9.5" font-weight="800" letter-spacing="0.5">GOLD KEY LVL</text>
-              <text x="234" y="24" fill="#c4b5fd" font-size="9.5" font-weight="800" letter-spacing="0.5">AUTO NEWS</text>
+              <text x="234" y="24" fill="#c4b5fd" font-size="9.5" font-weight="800" letter-spacing="0.5">SMC + NEWS</text>
 
               <rect class="wave-bar-1" x="152" y="76" width="14" height="36" rx="3" fill="#0ea5e9" opacity="0.72"/>
               <rect class="wave-bar-2" x="174" y="62" width="14" height="50" rx="3" fill="#22d3ee" opacity="0.82"/>
@@ -1057,11 +1065,11 @@
             </svg>
           </div>
           <div class="progress-track"><div class="progress-fill" id="progFill" style="width:100%;"></div></div>
-          <div class="ai-step-text" id="aiStepText">Auto-checking GMT+7 news times + HTF bias + Gold key levels...</div>
+          <div class="ai-step-text" id="aiStepText">Ready for precision multi-TF SMC, Gold key levels & news analysis...</div>
           <div class="ai-summary-box" id="aiSummaryBox">
-            Upload Entry + HTF chart screenshots above and tap <strong>RUN CONFLUENCE, GOLD LEVELS & NEWS AI</strong> to scan auto news schedule, key levels, liquidity sweeps, BOS/CHoCH, OB, and FVG.
+            Upload Entry + HTF chart screenshots above and tap <strong>RUN PRECISION SMC, LEVELS & NEWS AI</strong> for exact confluence, liquidity sweep, BOS/CHoCH, OB, FVG, key levels & trade plan.
           </div>
-          <div class="ai-foot">Auto news clock + multi-timeframe SMC + Gold key level structure. Not financial advice.</div>
+          <div class="ai-foot">Precision SMC + Gold key levels + news guard. Not financial advice.</div>
         </div>
       </div>
 
@@ -1087,12 +1095,10 @@
 
         <div class="sub-card">
           <div class="sec-row" style="margin-bottom:6px;">
-            <span class="sec-label" id="newsImpactTitle">AUTO NEWS & DATA IMPACT ANALYSIS</span>
+            <span class="sec-label" id="newsImpactTitle">NEWS & SESSION IMPACT ANALYSIS</span>
             <span class="news-badge" id="newsImpactBadge">IMPACT: AUTO</span>
           </div>
-          <div class="news-callout" id="resNewsAnalysis">
-            Auto-checked economic schedule and news impact will appear here after running analysis.
-          </div>
+          <div class="news-callout" id="resNewsAnalysis"></div>
         </div>
 
         <div class="sub-card">
@@ -1244,7 +1250,7 @@
           <div style="flex:1;min-width:0;">
             <strong style="font-size:15px;display:block;">QIIQII168</strong>
             <small style="font-size:11.5px;color:#22d3ee;font-weight:700;display:block;">Telegram Supporter: @qiiqii168</small>
-            <small style="font-size:10.5px;color:var(--muted);display:block;">Chart Analyzer • Auto News, Gold Key Levels & SMC</small>
+            <small style="font-size:10.5px;color:var(--muted);display:block;">Chart Analyzer • Precision SMC, Gold Key Levels & News</small>
           </div>
         </div>
         <div class="btn-row-2" style="margin-top:12px;">
@@ -1318,6 +1324,25 @@
       const now = new Date();
       const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
       return new Date(utcMs + 7 * 3600000);
+    }
+
+    function getTradingSessionInfo() {
+      const d = getGmt7Now();
+      const day = d.getDay(); // 0=Sun, 6=Sat
+      const h = d.getHours();
+      if (day === 0 || day === 6) {
+        return { label: "Weekend Market Closed (GMT+7)", risk: "Low Live Liquidity" };
+      }
+      if (h >= 19 && h < 23) {
+        return { label: "London / NY Overlap (High Liquidity)", risk: "Peak Volatility" };
+      }
+      if (h >= 14 && h < 19) {
+        return { label: "London Session (GMT+7)", risk: "Active Trend / Sweeps" };
+      }
+      if (h >= 19 || h < 4) {
+        return { label: "New York Session (GMT+7)", risk: "High News / Spike Risk" };
+      }
+      return { label: "Asian Session (GMT+7)", risk: "Range / Liquidity Build" };
     }
 
     function formatClockGmt7() {
@@ -1409,7 +1434,12 @@
     function renderAutoNewsList(events) {
       const clockEl = document.getElementById("autoNewsClock");
       const listEl = document.getElementById("autoNewsList");
+      const sessEl = document.getElementById("sessionGuardBadge");
       if (clockEl) clockEl.innerText = formatClockGmt7();
+      if (sessEl) {
+        const s = getTradingSessionInfo();
+        sessEl.innerText = `${s.label} • ${s.risk}`;
+      }
       if (!listEl) return;
 
       if (!events || !events.length) {
@@ -1906,13 +1936,14 @@
         r.key_levels_note = `Key ${sym} levels scanned around ${base.toFixed(decimals)}: watch reaction or liquidity sweep at near S/R before major breakout.`;
       }
 
+      const sess = getTradingSessionInfo();
       if (!r.news_impact_badge) {
-        r.news_impact_badge = newsTextStr ? "IMPACT: AUTO NEWS" : "IMPACT: STANDARD";
+        r.news_impact_badge = newsTextStr ? "IMPACT: AUTO NEWS" : "IMPACT: SESSION CHECK";
       }
       if (!r.news_analysis) {
         r.news_analysis = newsTextStr
-          ? `Auto-checked news "${newsTextStr}" evaluated against ${sym} structure: watch for spike sweeps around release time and confirm structure shift before sizing up.`
-          : "No active news event in current window. Monitor chart liquidity sweeps and session timing.";
+          ? `News "${newsTextStr}" during ${sess.label} (${sess.risk}): expect liquidity sweep / spike around release; confirm LTF structure shift before entry.`
+          : `${sess.label} (${sess.risk}): no major news data entered. Watch session high/low sweeps and HTF structure before entering.`;
       }
 
       r.journal_note = (journalNoteStr || r.journal_note || "").trim();
@@ -2333,10 +2364,10 @@
       btn.classList.add("active");
       currentLang = lang;
       const titles = {
-        EN: ["Chart Analyzer", "Auto news time checker, Gold key levels, Multi-TF SMC & journal."],
-        KM: ["កម្មវិធីវិភាគក្រាហ្វ", "ឆែកម៉ោងព័ត៌មានអូតូ, Gold Key Levels, Multi-TF SMC & Journal។"],
-        ZH: ["图表分析器", "自动检查新闻时间、黄金关键位、多周期 SMC 共振与交易日志。"],
-        ID: ["Analis Grafik", "Pemeriksa waktu berita otomatis, level kunci emas, SMC multi-TF & jurnal."]
+        EN: ["Chart Analyzer", "Precision SMC confluence, Gold key levels, auto news clock & journal."],
+        KM: ["កម្មវិធីវិភាគក្រាហ្វ", "វិភាគ SMC លម្អិត, Gold Key Levels, ឆែកម៉ោងព័ត៌មានអូតូ & Journal។"],
+        ZH: ["图表分析器", "精准 SMC 共振、黄金关键位、自动新闻时钟与交易日志。"],
+        ID: ["Analis Grafik", "Konfluensi SMC presisi, level kunci emas, jam berita otomatis & jurnal."]
       };
       document.getElementById("tTitle").innerText = titles[lang][0];
       document.getElementById("tSub").innerText = titles[lang][1];
@@ -2612,23 +2643,24 @@
       const journalNote = document.getElementById("journalNoteInput").value.trim();
       const notes = document.getElementById("notesInput").value.trim();
       const clockNow = formatClockGmt7();
+      const sessInfo = getTradingSessionInfo();
 
       const btn = document.getElementById("genBtn");
       const aiBox = document.getElementById("aiBoxCard");
       btn.disabled = true;
-      btn.innerText = "AUTO-CHECKING NEWS, LEVELS & MULTI-TF...";
+      btn.innerText = "RUNNING PRECISION SMC & NEWS AI...";
       if (aiBox) aiBox.classList.add("scanning");
-      document.getElementById("aiRightLabel").innerText = "Scanning Auto News & Levels...";
-      document.getElementById("statusLine").innerText = `Checking ${clockNow} + ${sym} key levels, HTF bias, liquidity sweeps, BOS/CHoCH, OB & FVG...`;
+      document.getElementById("aiRightLabel").innerText = "Deep SMC & News Scan...";
+      document.getElementById("statusLine").innerText = `Scanning ${clockNow} (${sessInfo.label}) + ${sym} SMC & key levels...`;
       document.getElementById("resultCard").style.display = "none";
       document.getElementById("detailsBox").style.display = "none";
 
       const steps = [
-        `Checking auto news schedule (${clockNow}) for ${sym}`,
+        `Evaluating ${sessInfo.label} & news timing (${clockNow})`,
         `Scanning ${sym} key resistance, support & pivot zones`,
         `Aligning ${macroTf} macro bias with ${selectedTF} entry`,
-        "Detecting liquidity sweeps, BOS/CHoCH, OB & FVG",
-        "Building Entry, SL, TP1/TP2/TP3 & risk plan"
+        "Pinpointing liquidity sweep, BOS/CHoCH, OB & FVG",
+        "Calculating high-precision Entry, SL, TP1/TP2/TP3"
       ];
       let idx = 0;
       document.getElementById("progFill").style.width = "20%";
@@ -2641,25 +2673,26 @@
 
       const langNames = { EN: "English", KM: "Khmer", ZH: "Simplified Chinese", ID: "Indonesian" };
       const hasHtf = !!htfImg;
-      const prompt = `You are a high-precision institutional price-action, Gold (XAUUSD) key-level scanner, automatic economic news & event time analyst, and Smart Money Concepts (SMC) multi-timeframe chart analyst.
+      const prompt = `You are a precision institutional price-action, Gold (XAUUSD) key-level scanner, news/session risk analyst, and Smart Money Concepts (SMC) multi-timeframe chart analyst.
 Current GMT+7 Clock: ${clockNow}
+Trading Session: ${sessInfo.label} (${sessInfo.risk})
 First image is Entry Chart (${selectedTF}). ${hasHtf ? `Second image is Higher Timeframe Chart (${macroTf}).` : `No separate HTF image attached; infer ${macroTf} context carefully from ${selectedTF} structure and note single-screenshot limitation.`}
-Perform strict step-by-step confluence:
--1) Analyze the auto-detected or provided news/event time & data relative to ${clockNow}: explain how close the event is, expected volatility/spike behavior on ${sym}, liquidity sweep risk before/after release, and confirmation rules.
-0) Scan Gold (XAUUSD) key levels from the chart and price context: Major Resistance/Supply, Near Resistance/Swing High, Pivot/EQ level, Near Support/Swing Low, and Major Support/Demand.
-1) HTF (${macroTf}) directional bias & key liquidity pools.
+Be sharp, specific, and grounded in visible chart structure and price axis:
+-1) Analyze session timing & any auto-checked/entered news on ${sym}: explain sweep risk, volatility profile, and whether to wait for confirmation or enter limit.
+0) Scan exact key price levels from the chart and price context: Major Resistance/Supply, Near Resistance/Swing High, Pivot/EQ level, Near Support/Swing Low, and Major Support/Demand.
+1) HTF (${macroTf}) bias, swing highs/lows & liquidity pools.
 2) Liquidity sweep / stop hunt or inducement prior to shift.
 3) Market structure shift: BOS (continuation) or CHoCH (reversal) on ${selectedTF}.
-4) High-probability Order Block (OB) and/or Fair Value Gap (FVG) entry zone & invalidation SL.
-5) Realistic TP1, TP2, and TP3 with individual risk-to-reward ratios (e.g. R:R 1:1.10, R:R 1:2.00, R:R 1:3.00) and concise trade management notes.
-CRITICAL PRICE RULE: NEVER output "N/A", "-", or empty values for entry, map_entry, sl, tp1, tp2, tp3, key_res_major, key_res_near, key_pivot, key_sup_near, or key_sup_major! Even if direction is "WAIT", read the exact price axis on the chart and ALWAYS provide concrete numeric levels.
+4) High-probability Order Block (OB) and/or Fair Value Gap (FVG) entry zone & invalidation SL beyond structure/wick.
+5) Realistic TP1, TP2, and TP3 with individual R:R ratios and clear trade execution rules.
+CRITICAL PRICE RULE: NEVER output "N/A", "-", or empty values for entry, map_entry, sl, tp1, tp2, tp3, key_res_major, key_res_near, key_pivot, key_sup_near, or key_sup_major! Always read the exact price axis on the chart and provide concrete numeric levels.
 
 Symbol: ${sym}
 Entry Timeframe: ${selectedTF}
 Macro Timeframe: ${macroTf}
 Multi-TF Screenshot Attached: ${hasHtf ? "YES (Entry + HTF)" : "NO (Entry only)"}
 ${price ? "Current Price: " + price : ""}
-${newsData ? "Auto-Checked / Active News Event: " + newsData : "Auto-Checked / Active News Event: None"}
+${newsData ? "News / Event Context: " + newsData : "News / Event Context: None"}
 ${journalNote ? "Trader Journal Note: " + journalNote : ""}
 ${notes ? "Trader Notes: " + notes : ""}
 Language for all text fields: ${langNames[currentLang]}.
@@ -2669,26 +2702,26 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "direction": "BUY" or "SELL" or "WAIT",
   "win_rate": "e.g. 72%",
   "current_price": "numeric price shown on chart or input",
-  "confidence": "e.g. 78/100",
+  "confidence": "e.g. 82/100",
   "order_type": "BUY LIMIT" or "SELL LIMIT" or "MARKET",
   "entry_headline": "clear 1-2 line limit entry zone instruction with exact prices",
-  "news_impact_badge": "short badge e.g. IMPACT: HIGH EVENT SOON or IMPACT: AUTO CHECKED",
-  "news_analysis": "clear analysis of auto news timing, expected impact on ${sym}, spike warning & confirmation rule",
+  "news_impact_badge": "short badge e.g. IMPACT: SESSION & NEWS GUARD",
+  "news_analysis": "sharp analysis of session liquidity, news timing, volatility & confirmation rule on ${sym}",
   "key_res_major": "numeric major resistance/supply price",
   "key_res_near": "numeric near resistance/swing high price",
   "key_pivot": "numeric key pivot / equilibrium price",
   "key_sup_near": "numeric near support/swing low price",
   "key_sup_major": "numeric major support/demand price",
-  "key_levels_note": "concise note on how price reacts at these key levels",
-  "liquidity_sweep": "concise sweep / liquidity note",
-  "structure_shift": "concise BOS / CHoCH note",
-  "order_block": "concise OB zone with exact price numbers",
-  "fvg_zone": "concise FVG zone with exact price numbers",
-  "summary": "2-3 sentence concise multi-TF confluence, auto news & key level summary",
+  "key_levels_note": "concise note on reaction or sweep behavior at these key levels",
+  "liquidity_sweep": "exact liquidity sweep / inducement detail",
+  "structure_shift": "exact BOS / CHoCH detail",
+  "order_block": "exact OB zone with price numbers",
+  "fvg_zone": "exact FVG zone with price numbers",
+  "summary": "2-3 sentence sharp multi-TF confluence, session/news & key level summary",
   "macro_bias": "HTF trend, key structure & alignment explanation",
-  "entry": "exact numeric zone e.g. 3718.50 - 3720.00 (NEVER N/A)",
-  "map_entry": "exact numeric midpoint entry e.g. 3719.25 (NEVER N/A)",
-  "sl": "exact numeric invalidation stop loss e.g. 3714.00 (NEVER N/A)",
+  "entry": "exact numeric zone e.g. 2651.00 - 2653.50 (NEVER N/A)",
+  "map_entry": "exact numeric midpoint entry e.g. 2652.25 (NEVER N/A)",
+  "sl": "exact numeric invalidation stop loss (NEVER N/A)",
   "sl_note": "short invalidation note",
   "rr": "e.g. R:R 1:2.00 to TP2",
   "tp1": "exact numeric TP1 price (NEVER N/A)",
@@ -2701,9 +2734,9 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "rr3": "e.g. R:R 1:3.00",
   "tp3_note": "short extended target note",
   "valid_rule": "limit order validity & cancel/invalidation condition",
-  "why_bullets": ["confluence reason 1", "confluence reason 2", "auto news & risk reason 3"],
-  "execution_note": "clear limit entry trigger, news time & risk management rule",
-  "details": "Full multi-TF confluence, auto news analysis, Gold key levels, invalidation, and risk notes"
+  "why_bullets": ["specific SMC confluence reason 1", "specific level/structure reason 2", "session/news & risk reason 3"],
+  "execution_note": "clear entry trigger, invalidation & risk management rule",
+  "details": "Full multi-TF confluence, session/news analysis, key levels, invalidation, and risk notes"
 }`;
 
       const imagesList = [entryImg];
@@ -2713,7 +2746,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         const proxyRes = await callWorkerProxy(prompt, imagesList);
         clearInterval(timer);
         document.getElementById("progFill").style.width = "100%";
-        document.getElementById("aiStepText").innerText = "Auto news, key levels & confluence ready (" + (proxyRes.provider || "Proxy") + ")";
+        document.getElementById("aiStepText").innerText = "Precision SMC & levels ready (" + (proxyRes.provider || "Proxy") + ")";
         document.getElementById("aiRightLabel").innerText = "Analysis ready";
 
         const parsed = safeParseJson(proxyRes.text);
@@ -2727,7 +2760,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
           time: new Date().toLocaleString()
         };
 
-        document.getElementById("statusLine").innerText = `Done - ${r.direction} signal (${r.confidence || "Confluence"}) • ${r.news_impact_badge || "Auto News"} ready.`;
+        document.getElementById("statusLine").innerText = `Done - ${r.direction} signal (${r.confidence || "Confluence"}) • ${r.news_impact_badge || "Checked"} ready.`;
         document.getElementById("aiSummaryBox").innerText = r.summary;
 
         const dirEl = document.getElementById("resDir");
@@ -2803,14 +2836,14 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       } finally {
         if (aiBox) aiBox.classList.remove("scanning");
         btn.disabled = false;
-        btn.innerText = "RUN CONFLUENCE, GOLD LEVELS & NEWS AI";
+        btn.innerText = "RUN PRECISION SMC, LEVELS & NEWS AI";
       }
     }
 
     function copyReport() {
       if (!lastReport) return;
       const r = lastReport;
-      const txt = `${r.direction} ${r.sym} (HTF ${r.macroTf} + LTF ${r.tf}) • ${r.snapTime || ""}\n${r.entry_headline || ""}\nEntry: ${r.entry}\nSL: ${r.sl}\nTP1: ${r.tp1} (${r.rr1 || ""})\nTP2: ${r.tp2} (${r.rr2 || ""})\nTP3: ${r.tp3} (${r.rr3 || ""})\n\nAUTO NEWS IMPACT (${r.news_impact_badge || "AUTO"}):\n${r.news_analysis || "-"}\n\nKEY LEVELS (${r.sym}):\n- Major Res: ${r.key_res_major || "-"}\n- Near Res: ${r.key_res_near || "-"}\n- Pivot: ${r.key_pivot || "-"}\n- Near Sup: ${r.key_sup_near || "-"}\n- Major Sup: ${r.key_sup_major || "-"}\n\nSMC CONFLUENCE:\n- Sweep: ${r.liquidity_sweep || "-"}\n- Shift: ${r.structure_shift || "-"}\n- OB: ${r.order_block || "-"}\n- FVG: ${r.fvg_zone || "-"}\n\nMACRO BIAS - HTF ${r.macroTf}:\n${r.macro_bias}\n\nWHY:\n- ${(r.why_bullets||[]).join("\n- ")}\n\n${r.execution_note}${r.journal_note ? "\nJournal: " + r.journal_note : ""}`;
+      const txt = `${r.direction} ${r.sym} (HTF ${r.macroTf} + LTF ${r.tf}) • ${r.snapTime || ""}\n${r.entry_headline || ""}\nEntry: ${r.entry}\nSL: ${r.sl}\nTP1: ${r.tp1} (${r.rr1 || ""})\nTP2: ${r.tp2} (${r.rr2 || ""})\nTP3: ${r.tp3} (${r.rr3 || ""})\n\nNEWS & SESSION (${r.news_impact_badge || "AUTO"}):\n${r.news_analysis || "-"}\n\nKEY LEVELS (${r.sym}):\n- Major Res: ${r.key_res_major || "-"}\n- Near Res: ${r.key_res_near || "-"}\n- Pivot: ${r.key_pivot || "-"}\n- Near Sup: ${r.key_sup_near || "-"}\n- Major Sup: ${r.key_sup_major || "-"}\n\nSMC CONFLUENCE:\n- Sweep: ${r.liquidity_sweep || "-"}\n- Shift: ${r.structure_shift || "-"}\n- OB: ${r.order_block || "-"}\n- FVG: ${r.fvg_zone || "-"}\n\nMACRO BIAS - HTF ${r.macroTf}:\n${r.macro_bias}\n\nWHY:\n- ${(r.why_bullets||[]).join("\n- ")}\n\n${r.execution_note}${r.journal_note ? "\nJournal: " + r.journal_note : ""}`;
       navigator.clipboard.writeText(txt);
       alert("Copied trade plan!");
     }
@@ -2830,7 +2863,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         `✅ TP3: \`${r.tp3}\` (${r.rr3 || ""})`,
         ``,
         `🥇 Key Levels: Res ${r.key_res_near}/${r.key_res_major} • Sup ${r.key_sup_near}/${r.key_sup_major}`,
-        `📰 Auto News (${r.news_impact_badge || "AUTO"}): ${r.news_analysis || "-"}`,
+        `📰 News (${r.news_impact_badge || "AUTO"}): ${r.news_analysis || "-"}`,
         r.journal_note ? `📝 Note: ${r.journal_note}` : ``,
         `By QIIQII168 (@qiiqii168)`
       ].filter(Boolean).join("\n");
