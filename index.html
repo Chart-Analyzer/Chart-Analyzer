@@ -574,7 +574,7 @@
     .SELL { background: rgba(244, 63, 94, 0.18); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.45); }
     .BUY { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45); }
     .WAIT { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
-    .tf-chip { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: var(--panel2); border: 1px solid var(--border); color: var(--muted); }
+    .tf-chip { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: var(--panel2); border: 1px solid var(--border); color: var(--muted); cursor: pointer; }
     .snap-pill {
       display: inline-flex; align-items: center; gap: 6px;
       font-size: 10.5px; font-weight: 700; color: #34d399;
@@ -641,18 +641,18 @@
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
       background: rgba(6, 13, 19, 0.96); backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr); align-items: end;
-      padding: 6px 4px calc(7px + env(safe-area-inset-bottom));
+      display: grid; grid-template-columns: repeat(6, 1fr); align-items: end;
+      padding: 6px 2px calc(7px + env(safe-area-inset-bottom));
     }
     .nav-btn {
       display: flex; flex-direction: column; align-items: center; gap: 3px;
-      background: none; border: none; color: var(--muted); font-size: 10px; font-weight: 600;
+      background: none; border: none; color: var(--muted); font-size: 9.5px; font-weight: 600;
       cursor: pointer; padding: 4px 0; transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
     }
     .nav-btn:active { transform: scale(0.92); }
     .nav-btn .ico {
-      width: 34px; height: 28px; border-radius: 10px;
-      display: flex; align-items: center; justify-content: center; font-size: 15px;
+      width: 32px; height: 28px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 14px;
       transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .nav-btn.nav-center {
@@ -660,7 +660,7 @@
       font-weight: 800;
     }
     .nav-btn.nav-center .ico {
-      width: 48px; height: 40px; border-radius: 15px; font-size: 19px;
+      width: 44px; height: 38px; border-radius: 14px; font-size: 17px;
       background: rgba(34, 211, 238, 0.14); border: 1px solid rgba(34, 211, 238, 0.45);
       color: #7dd3fc; box-shadow: 0 6px 18px rgba(34, 211, 238, 0.22);
     }
@@ -914,7 +914,7 @@
     </div>
   </div>
 
-  <!-- VIEW 3: CHART ANALYZER -->
+  <!-- VIEW 3: CHART ANALYZER (SCREENSHOT) -->
   <div id="view-analyzer" class="view active">
     <div class="container">
       <div class="page-title" id="tTitle">Chart Analyzer</div>
@@ -1264,6 +1264,33 @@
     </div>
   </div>
 
+  <!-- VIEW LIVE CHART (SEPARATE VIEW FROM SCREENSHOT ANALYZER) -->
+  <div id="view-live-chart" class="view">
+    <div class="container">
+      <div class="page-title">Live Gold Chart</div>
+      <div class="page-sub">Real-time chart view + full Gold scan (swings, OB, FVG, Buy/Sell levels & news) on live price.</div>
+
+      <div class="card">
+        <div class="sec-row" style="margin-bottom:8px;">
+          <span class="sec-label" style="margin-bottom:0;">LIVE CHART & REAL-TIME GOLD PRICE</span>
+          <span class="tf-chip" id="liveGoldPriceBadge">XAUUSD: Checking...</span>
+        </div>
+
+        <div class="sec-row" style="margin-bottom:8px;gap:8px;">
+          <small style="font-size:10.5px;color:var(--muted);" id="liveGoldFeedStatus">Feed: Checking live price...</small>
+          <button type="button" class="mini-btn" onclick="refreshLiveGoldPriceBadge(true)">↻ Sync Price</button>
+        </div>
+
+        <div id="tv_live_chart_container" style="width:100%;height:290px;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:var(--panel2);"></div>
+
+        <button type="button" class="gen-btn" id="analyzeLiveGoldFullBtn" onclick="runLiveGoldFullAnalysis()">
+          FULL LIVE GOLD SCAN: LEVELS, OB, FVG, SWINGS & SIGNAL
+        </button>
+        <div class="status-line" id="liveChartStatusLine">Separate Live Graph view ready — syncs live price before full scan.</div>
+      </div>
+    </div>
+  </div>
+
   <!-- VIEW 4: SAVED SIGNALS -->
   <div id="view-signals" class="view">
     <div class="container">
@@ -1341,6 +1368,7 @@
     <button class="nav-btn" id="nav-overview" onclick="switchView('overview')"><div class="ico">⊞</div><span>Overview</span></button>
     <button class="nav-btn" id="nav-terminal" onclick="switchView('terminal')"><div class="ico">▤</div><span>Terminal</span></button>
     <button class="nav-btn nav-center active" id="nav-analyzer" onclick="switchView('analyzer')"><div class="ico">📷</div><span>Analyzer</span></button>
+    <button class="nav-btn" id="nav-live-chart" onclick="switchView('live-chart')"><div class="ico">📈</div><span>Live Chart</span></button>
     <button class="nav-btn" id="nav-signals" onclick="switchView('signals')"><div class="ico">〰</div><span>Signals</span></button>
     <button class="nav-btn" id="nav-more" onclick="switchView('more')"><div class="ico">⚙</div><span>Setting</span></button>
   </div>
@@ -1367,6 +1395,7 @@
 
     let detectedNewsEvents = [];
     let autoNewsInterval = null;
+    let liveGoldSyncTimer = null;
 
     function getGmt7Now() {
       const now = new Date();
@@ -1543,6 +1572,301 @@
     function getEffectiveWorkerUrl() {
       const saved = (localStorage.getItem("chart_worker_url") || "").trim();
       return (saved || WORKER_PROXY_URL || "").trim().replace(/\/+$/, "");
+    }
+
+    function getTvSymbolForLive(symRaw) {
+      const s = String(symRaw || "XAUUSD").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (s.includes("XAU")) return "OANDA:XAUUSD";
+      if (s.includes("BTC")) return "BINANCE:BTCUSDT";
+      if (s.includes("ETH")) return "BINANCE:ETHUSDT";
+      if (s.length === 6) return "FX:" + s;
+      return "OANDA:XAUUSD";
+    }
+
+    function getTvIntervalForLive(tf) {
+      const map = { M5: "5", M15: "15", M30: "30", H1: "60", H4: "240", D1: "1D", W1: "1W" };
+      return map[String(tf || "M15").toUpperCase()] || "15";
+    }
+
+    function renderDedicatedLiveChart() {
+      const box = document.getElementById("tv_live_chart_container");
+      if (!box) return;
+      const sym = (document.getElementById("symbolInput")?.value || "XAUUSD").trim().toUpperCase();
+      const tf = typeof selectedTF !== "undefined" ? selectedTF : "M15";
+
+      box.innerHTML = "";
+      const script = document.createElement("script");
+      script.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+      script.async = true;
+      script.innerHTML = JSON.stringify({
+        autosize: true,
+        symbol: getTvSymbolForLive(sym),
+        interval: getTvIntervalForLive(tf),
+        timezone: "Asia/Bangkok",
+        theme: document.body.classList.contains("light") ? "light" : "dark",
+        style: "1",
+        locale: "en",
+        allow_symbol_change: true,
+        hide_side_toolbar: false,
+        save_image: false,
+        support_host: "https://www.tradingview.com"
+      });
+      box.appendChild(script);
+    }
+
+    async function fetchRealGoldPriceNow() {
+      const sym = (document.getElementById("symbolInput")?.value || "XAUUSD").trim().toUpperCase();
+      const tdKey = getEffectiveTdKey();
+      const proxyUrl = getEffectiveWorkerUrl();
+
+      if (tdKey) {
+        try {
+          const res = await fetch(`https://api.twelvedata.com/price?symbol=${encodeURIComponent(sym)}&apikey=${encodeURIComponent(tdKey)}`);
+          const data = await res.json();
+          const p = parseFloat(data.price);
+          if (!isNaN(p) && p > 0) {
+            return { price: p.toFixed(2), source: "TwelveData Live" };
+          }
+        } catch (_) {}
+      }
+
+      if (proxyUrl) {
+        try {
+          const res = await fetch(`${proxyUrl}/price?symbol=${encodeURIComponent(sym)}`);
+          if (res.ok) {
+            const data = await res.json();
+            const p = parseFloat(data.price || data.close);
+            if (!isNaN(p) && p > 0) {
+              return { price: p.toFixed(2), source: "Worker Live" };
+            }
+          }
+        } catch (_) {}
+      }
+
+      const manual = extractMidPrice(document.getElementById("priceInput")?.value || "");
+      if (!isNaN(manual) && manual > 0) {
+        return { price: manual.toFixed(2), source: "Price Input" };
+      }
+
+      return { price: "", source: "No Price Feed" };
+    }
+
+    async function refreshLiveGoldPriceBadge(fillInput = false) {
+      const sym = (document.getElementById("symbolInput")?.value || "XAUUSD").trim().toUpperCase();
+      const tf = selectedTF || "M15";
+      const info = await fetchRealGoldPriceNow();
+
+      const badge = document.getElementById("liveGoldPriceBadge");
+      const feedEl = document.getElementById("liveGoldFeedStatus");
+      if (badge) {
+        badge.innerText = info.price ? `${sym} (${tf}): ${info.price}` : `${sym} (${tf}): Set Price / API`;
+      }
+      if (feedEl) {
+        feedEl.innerText = info.price ? `Feed: ${info.source}` : "Feed: Enter price in Price field or TwelveData key";
+      }
+      if (info.price && document.getElementById("priceInput")) {
+        const pInp = document.getElementById("priceInput");
+        if (fillInput || !pInp.value.trim()) pInp.value = info.price;
+      }
+      return info;
+    }
+
+    async function runLiveGoldFullAnalysis() {
+      if (!closeRegisterModalIfValid()) return;
+      await syncAutoNewsSchedule(false);
+
+      const sym = (document.getElementById("symbolInput")?.value || "XAUUSD").trim().toUpperCase();
+      const macroTf = selectedMacroTF || "H4";
+      const tf = selectedTF || "M15";
+      const liveInfo = await refreshLiveGoldPriceBadge(true);
+      const price = liveInfo.price || (document.getElementById("priceInput")?.value || "").trim();
+
+      if (!price) {
+        return alert("សូមបញ្ចូលតម្លៃ Gold បច្ចុប្បន្នក្នុង Price ឬដាក់ Twelve Data API key ជាមុន ដើម្បីឱ្យ AI វិភាគលើតម្លៃពិតជាក់ស្តែង។");
+      }
+
+      const newsData = (document.getElementById("newsInput")?.value || "").trim();
+      const journalNote = (document.getElementById("journalNoteInput")?.value || "").trim();
+      const notes = (document.getElementById("notesInput")?.value || "").trim();
+      const clockNow = formatClockGmt7();
+      const sessInfo = getTradingSessionInfo();
+      const langNames = { EN: "English", KM: "Khmer", ZH: "Simplified Chinese", ID: "Indonesian" };
+      const activeLang = langNames[currentLang] || "English";
+
+      const btn = document.getElementById("analyzeLiveGoldFullBtn");
+      const liveStatus = document.getElementById("liveChartStatusLine");
+      if (btn) { btn.disabled = true; btn.innerText = "FULL LIVE GOLD SCAN: STRUCTURE, OB, FVG, SWINGS & LEVELS..."; }
+      if (liveStatus) liveStatus.innerText = `Scanning live ${sym} @ ${price} (${liveInfo.source}) — swings, OB, FVG, Buy/Sell levels & news...`;
+
+      try {
+        const prompt = `You are a thorough institutional Gold (XAUUSD) and multi-asset market analyst performing a FULL live-chart analysis on ${sym} (Entry TF: ${tf}, Macro HTF: ${macroTf}).
+Current GMT+7 Clock: ${clockNow}
+Trading Session: ${sessInfo.label} (${sessInfo.risk})
+Real-Time / Current Anchor Price (${liveInfo.source}): ${price}
+
+Deliver a complete, balanced full-spectrum analysis covering ALL pillars equally AND output a SINGLE exact numeric price (never a range like "2651 - 2653" and never "N/A" or "-") for every price level:
+1) Overall Market Structure & Swings: Trend direction, Swing Highs & Swing Lows, liquidity sweeps / stop hunts / inducements, and BOS (Break of Structure) or CHoCH (Change of Character).
+2) Smart Money Zones (OB & FVG/IVG): Bullish/Bearish Order Blocks and Fair Value Gaps / Imbalances.
+3) Dual Actionable Levels (SELL Level + BUY Level) & Key Levels: Exact single SELL level (upper Supply / bearish OB-FVG) AND exact single BUY level (lower Demand / bullish OB-FVG), plus Major/Near Resistance & Support and Pivot/round numbers (.00 / .50).
+4) Session & News Timing: How ${sessInfo.label} and any scheduled news affect momentum, fakeouts, and range expansion.
+5) Primary Trade Plan (Single Exact Prices): Clear direction ("BUY", "SELL", or "WAIT") with ONE exact numeric price for entry, map_entry, sl, tp1, tp2, tp3.
+
+SINGLE PRICE RULE: Every price field (current_price, sell_level, buy_level, entry, map_entry, sl, tp1, tp2, tp3, key_res_major, key_res_near, key_pivot, key_sup_near, key_sup_major) MUST be a single clean number anchored around ${price}, NEVER a range with a dash and NEVER "N/A".
+
+Symbol: ${sym}
+Entry Timeframe: ${tf}
+Macro Timeframe: ${macroTf}
+Current Price Anchor: ${price}
+${newsData ? "News / Event Context: " + newsData : "News / Event Context: None"}
+${journalNote ? "Trader Journal Note: " + journalNote : ""}
+${notes ? "Trader Notes: " + notes : ""}
+Language for all text fields: ${activeLang}.
+
+Return ONLY valid JSON with double-quoted property names (no markdown, no comments, no trailing commas) matching this exact structure:
+{
+  "direction": "BUY" or "SELL" or "WAIT",
+  "win_rate": "e.g. 72%",
+  "current_price": "${price}",
+  "confidence": "e.g. 82/100",
+  "order_type": "BUY LIMIT" or "SELL LIMIT" or "MARKET" or "WAIT / CONFIRM",
+  "sell_level": "single exact numeric SELL / Supply / Bearish OB-FVG price",
+  "sell_note": "short reason for sell level",
+  "buy_level": "single exact numeric BUY / Demand / Bullish OB-FVG price",
+  "buy_note": "short reason for buy level",
+  "entry_headline": "1-2 line trade plan summary using the single entry price",
+  "news_impact_badge": "short badge e.g. IMPACT: SESSION & NEWS GUARD",
+  "news_analysis": "session timing, volatility, news risk & market behavior analysis on ${sym}",
+  "key_res_major": "single numeric major resistance price",
+  "key_res_near": "single numeric near resistance price",
+  "key_pivot": "single numeric key pivot / round level price",
+  "key_sup_near": "single numeric near support price",
+  "key_sup_major": "single numeric major support price",
+  "key_levels_note": "complete note on key levels, swings, round numbers & liquidity pools",
+  "liquidity_sweep": "Swing High/Low liquidity sweep, stop hunt or inducement details",
+  "structure_shift": "BOS / CHoCH & overall swing structure details",
+  "order_block": "Order Block (OB) zones & single price reference",
+  "fvg_zone": "Fair Value Gap / Imbalance (FVG / IVG) zones & single price reference",
+  "summary": "3-4 sentence full-market overview covering structure, swings, OB/FVG, key levels, session/news & overall bias",
+  "macro_bias": "full HTF vs LTF structure, trend momentum & key area assessment",
+  "entry": "single exact numeric entry price",
+  "map_entry": "same single exact numeric entry price",
+  "sl": "single exact numeric stop loss price",
+  "sl_note": "short invalidation note",
+  "rr": "e.g. R:R 1:2.00 to TP2",
+  "tp1": "single exact numeric TP1 price",
+  "rr1": "e.g. R:R 1:1.10",
+  "tp1_note": "short action note",
+  "tp2": "single exact numeric TP2 price",
+  "rr2": "e.g. R:R 1:2.00",
+  "tp2_note": "short target note",
+  "tp3": "single exact numeric TP3 price",
+  "rr3": "e.g. R:R 1:3.00",
+  "tp3_note": "short extended target note",
+  "valid_rule": "clear invalidation and scenario condition",
+  "why_bullets": ["market structure, swings & BOS/CHoCH point", "OB, FVG/IVG & Buy/Sell key levels point", "session, news & risk/execution point"],
+  "execution_note": "practical guidance on price action confirmation and risk management",
+  "details": "Complete structured breakdown of all market elements: structure & swings, OB & FVG/IVG, Sell/Buy key levels, session/news & single-price trade levels"
+}`;
+
+        const proxyRes = await callWorkerProxy(prompt, []);
+        const parsed = safeParseJson(proxyRes.text);
+        const r = ensureNumericLevels(parsed, price, newsData, journalNote);
+        const snapTime = formatGmt7Timestamp();
+
+        lastReport = {
+          ...r,
+          id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          sym, tf, macroTf, outcome: "OPEN",
+          snapTime,
+          time: new Date().toLocaleString()
+        };
+
+        document.getElementById("aiSummaryBox").innerText = r.summary;
+        document.getElementById("statusLine").innerText = `Done - Full live scan @ ${price} (${r.direction} @ ${r.entry} • Sell ${r.sell_level} / Buy ${r.buy_level}).`;
+        if (liveStatus) liveStatus.innerText = `Done — Live Gold scan complete @ ${price} (${r.direction} @ ${r.entry}).`;
+
+        const dirEl = document.getElementById("resDir");
+        dirEl.innerText = r.direction;
+        dirEl.className = "dir-badge " + (["BUY","SELL","WAIT"].includes(r.direction) ? r.direction : "WAIT");
+
+        document.getElementById("resSym").innerText = sym;
+        document.getElementById("resTf").innerText = tf;
+        document.getElementById("resCurPrice").innerText = r.current_price || price || "";
+        document.getElementById("resSnapTime").innerText = "● " + snapTime + ` (${liveInfo.source})`;
+
+        const srcBadge = document.getElementById("resSourceBadge");
+        srcBadge.innerText = r.is_estimated ? "LIVE + ESTIMATED" : "LIVE CHART SCAN";
+        srcBadge.className = r.is_estimated ? "chip est" : "chip live";
+
+        document.getElementById("resWinRate").innerText = "WIN RATE " + (r.win_rate || "68%");
+        document.getElementById("resConf").innerText = "CONFLUENCE " + (r.confidence || "75/100");
+        document.getElementById("resType").innerText = r.order_type || "MARKET";
+        document.getElementById("resTfPair").innerText = `LIVE • ${macroTf} + ${tf}`;
+
+        document.getElementById("newsImpactBadge").innerText = r.news_impact_badge || "IMPACT: AUTO";
+        document.getElementById("resNewsAnalysis").innerText = r.news_analysis;
+
+        document.getElementById("goldKeyTitle").innerText = `${sym} SELL & BUY LEVELS (SINGLE EXACT)`;
+        document.getElementById("goldPivotBadge").innerText = `PIVOT: ${r.key_pivot}`;
+        document.getElementById("resSellLevel").innerText = r.sell_level;
+        document.getElementById("resSellNote").innerText = r.sell_note;
+        document.getElementById("resBuyLevel").innerText = r.buy_level;
+        document.getElementById("resBuyNote").innerText = r.buy_note;
+        document.getElementById("glResMajor").innerText = r.key_res_major;
+        document.getElementById("glResNear").innerText = r.key_res_near;
+        document.getElementById("glSupNear").innerText = r.key_sup_near;
+        document.getElementById("glSupMajor").innerText = r.key_sup_major;
+        document.getElementById("glNoteText").innerText = r.key_levels_note;
+
+        document.getElementById("smcSweep").innerText = r.liquidity_sweep || "Live liquidity check";
+        document.getElementById("smcShift").innerText = r.structure_shift || "Live structure check";
+        document.getElementById("smcOB").innerText = r.order_block || "Live OB check";
+        document.getElementById("smcFVG").innerText = r.fvg_zone || "Live FVG check";
+
+        document.getElementById("resBiasTitle").innerText = `FULL MARKET BIAS - HTF ${macroTf} / LTF ${tf}`;
+        document.getElementById("resBiasText").innerText = r.macro_bias;
+        document.getElementById("resTrigTitle").innerText = `PRIMARY TRADE PLAN - LTF ${tf}`;
+        document.getElementById("resEntryHeadline").innerText = r.entry_headline || `${r.direction} @ ${r.entry}`;
+        document.getElementById("resSL").innerText = r.sl;
+        if (r.sl_note) document.getElementById("resSLNote").innerText = r.sl_note;
+        document.getElementById("resTP1").innerText = r.tp1;
+        document.getElementById("resRR1").innerText = r.rr1 || "R:R 1:1.10";
+        if (r.tp1_note) document.getElementById("resTP1Note").innerText = r.tp1_note;
+        document.getElementById("resTP2").innerText = r.tp2;
+        document.getElementById("resRR2").innerText = r.rr2 || "R:R 1:2.00";
+        if (r.tp2_note) document.getElementById("resTP2Note").innerText = r.tp2_note;
+        document.getElementById("resTP3").innerText = r.tp3;
+        document.getElementById("resRR3").innerText = r.rr3 || "R:R 1:3.00";
+        if (r.tp3_note) document.getElementById("resTP3Note").innerText = r.tp3_note;
+
+        document.getElementById("mapSL").innerText = r.sl;
+        document.getElementById("mapEntry").innerText = r.map_entry || r.entry;
+        document.getElementById("mapTP1").innerText = r.tp1;
+        document.getElementById("mapTP2").innerText = r.tp2;
+        document.getElementById("mapTP3").innerText = r.tp3;
+        if (r.valid_rule) document.getElementById("resValid").innerText = r.valid_rule;
+
+        document.getElementById("resWhyList").innerHTML = (r.why_bullets || []).map(x => `<li>${x}</li>`).join("");
+        document.getElementById("resActionNote").innerText = r.execution_note || "";
+
+        const jBox = document.getElementById("resJournalDisplay");
+        if (r.journal_note) {
+          jBox.style.display = "block";
+          jBox.innerText = "Journal Note: " + r.journal_note;
+        } else {
+          jBox.style.display = "none";
+          jBox.innerText = "";
+        }
+
+        document.getElementById("resDetailsText").innerText = r.details || r.summary;
+        document.getElementById("resultCard").style.display = "block";
+        switchView("analyzer");
+      } catch (err) {
+        if (liveStatus) liveStatus.innerText = "Error: " + err.message;
+        alert("Live Gold analysis error: " + err.message);
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerText = "FULL LIVE GOLD SCAN: LEVELS, OB, FVG, SWINGS & SIGNAL"; }
+      }
     }
 
     function getAccountsRegistry() {
@@ -2317,6 +2641,18 @@
       ensureSeedOwnerInRegistry();
       loadSavedPanelColors();
       startAutoNewsChecker();
+      renderDedicatedLiveChart();
+      refreshLiveGoldPriceBadge(false);
+      liveGoldSyncTimer = setInterval(() => refreshLiveGoldPriceBadge(false), 30000);
+
+      const symInp = document.getElementById("symbolInput");
+      if (symInp) {
+        symInp.addEventListener("change", () => {
+          renderDedicatedLiveChart();
+          refreshLiveGoldPriceBadge(false);
+        });
+      }
+
       const wUrl = getEffectiveWorkerUrl();
       if (wUrl) document.getElementById("workerProxyUrlInput").value = wUrl;
       const td = getEffectiveTdKey();
@@ -2427,6 +2763,7 @@
     function toggleTheme() {
       document.body.classList.toggle("light");
       document.getElementById("themeBtn").innerText = document.body.classList.contains("light") ? "☀️" : "🌙";
+      renderDedicatedLiveChart();
     }
 
     function setLang(btn, lang) {
@@ -2455,12 +2792,18 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
       if (v === "overview") updateWinStats();
       if (v === "signals") renderSaved();
+      if (v === "live-chart") {
+        renderDedicatedLiveChart();
+        refreshLiveGoldPriceBadge(false);
+      }
     }
 
     function quickSymbol(sym) {
       if (!closeRegisterModalIfValid()) return;
       document.getElementById("symbolInput").value = sym;
       document.getElementById("aiRightLabel").innerText = "Watching " + sym;
+      renderDedicatedLiveChart();
+      refreshLiveGoldPriceBadge(false);
       switchView("analyzer");
     }
 
@@ -2602,6 +2945,8 @@
       document.querySelectorAll("#tfGrid .tf-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       selectedTF = tf;
+      renderDedicatedLiveChart();
+      refreshLiveGoldPriceBadge(false);
     }
 
     function pickMacroTF(btn, tf) {
@@ -2656,6 +3001,7 @@
       localStorage.setItem("chart_td_key", tdKey);
       SHARED_TD_KEY = tdKey;
       syncAutoNewsSchedule(true);
+      refreshLiveGoldPriceBadge(false);
       alert("Saved Worker URL, Auto News & Live Price config!");
       switchView("analyzer");
     }
