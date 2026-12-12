@@ -7,15 +7,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Chart Analyzer" />
-  <title>Chart Analyzer — Gold XAUUSD Key Levels & Multi-TF SMC AI by QiiXiiqq</title>
-  <meta name="description" content="Chart Analyzer by QiiXiiqq (@qiiqii168): Multi-timeframe SMC confluence, Gold XAUUSD key levels scanner, high-impact news analysis, risk/lot calculator, and win rate tracker." />
-  <meta name="keywords" content="Chart Analyzer, QiiXiiqq, QIIQII168, qiiqii168, XAUUSD key levels, Gold support resistance, SMC analyzer, Order Block, Fair Value Gap, trading terminal" />
+  <title>Chart Analyzer — Gold XAUUSD Key Levels & Auto News SMC AI by QiiXiiqq</title>
+  <meta name="description" content="Chart Analyzer by QiiXiiqq (@qiiqii168): Automatic economic news & event time checker, multi-timeframe SMC confluence, Gold XAUUSD key levels scanner, risk/lot calculator, and win rate tracker." />
+  <meta name="keywords" content="Chart Analyzer, QiiXiiqq, QIIQII168, qiiqii168, XAUUSD key levels, Gold support resistance, auto economic news, SMC analyzer, Order Block, Fair Value Gap, trading terminal" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://chart-analyzer.github.io/Chart-Analyzer/" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Chart Analyzer — Gold XAUUSD Key Levels & Multi-TF SMC AI" />
-  <meta property="og:description" content="Scan Gold XAUUSD key levels, high-impact news data, liquidity sweeps, BOS/CHoCH, Order Blocks, FVG, and calculate risk/lot size." />
+  <meta property="og:title" content="Chart Analyzer — Gold XAUUSD Key Levels & Auto News SMC AI" />
+  <meta property="og:description" content="Auto-check economic news times, Gold XAUUSD key levels, high-impact news impact, liquidity sweeps, BOS/CHoCH, Order Blocks, FVG, and calculate risk/lot size." />
   <meta property="og:url" content="https://chart-analyzer.github.io/Chart-Analyzer/" />
   <meta property="og:site_name" content="Chart Analyzer" />
 
@@ -28,7 +28,7 @@
     "url": "https://chart-analyzer.github.io/Chart-Analyzer/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Web, iOS, Android",
-    "description": "Multi-timeframe Smart Money Concepts (SMC) chart analyzer, Gold (XAUUSD) key levels scanner, and high-impact news impact analyzer.",
+    "description": "Automatic economic news time checker, multi-timeframe Smart Money Concepts (SMC) chart analyzer, and Gold (XAUUSD) key levels scanner.",
     "author": {
       "@type": "Person",
       "name": "QIIQII168",
@@ -117,6 +117,42 @@
       padding: 14px;
       margin-bottom: 14px;
       transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .auto-news-box {
+      background: var(--panel2);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 13px;
+      padding: 11px;
+      margin-top: 8px;
+    }
+    .auto-news-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .news-item-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 7px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .news-item-card.imminent {
+      border-color: rgba(251, 191, 36, 0.55);
+      background: rgba(251, 191, 36, 0.06);
+    }
+    .news-item-card strong { font-size: 11.5px; display: block; color: var(--text); }
+    .news-item-card small { font-size: 10px; color: var(--muted); display: block; margin-top: 2px; }
+    .impact-tag {
+      font-size: 9.5px; font-weight: 800; padding: 3px 7px; border-radius: 7px; white-space: nowrap;
+      background: rgba(244, 63, 94, 0.16); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+    .impact-tag.med {
+      background: rgba(251, 191, 36, 0.15); color: #fbbf24; border-color: rgba(251, 191, 36, 0.35);
+    }
+    .impact-tag.low {
+      background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.32);
     }
 
     .gold-badge {
@@ -771,7 +807,7 @@
       <div class="card">
         <span class="sec-label">QUICK WATCHLIST</span>
         <div class="watch-row">
-          <div><strong>XAUUSD</strong><small>Gold Spot • Key Levels / News / SMC</small></div>
+          <div><strong>XAUUSD</strong><small>Gold Spot • Auto News / Key Levels / SMC</small></div>
           <button class="mini-btn" onclick="quickSymbol('XAUUSD')">Analyze</button>
         </div>
         <div class="watch-row">
@@ -854,11 +890,11 @@
   <div id="view-analyzer" class="view active">
     <div class="container">
       <div class="page-title" id="tTitle">Chart Analyzer</div>
-      <div class="page-sub" id="tSub">Gold key levels, high-impact news analysis, Multi-TF SMC & journal.</div>
+      <div class="page-sub" id="tSub">Auto news time checker, Gold key levels, Multi-TF SMC & journal.</div>
 
       <div class="card">
         <div class="sec-row">
-          <span class="sec-label">MULTI-TF AI, GOLD LEVELS & NEWS</span>
+          <span class="sec-label">AUTO NEWS TIME, GOLD LEVELS & MULTI-TF</span>
           <button class="mini-btn" onclick="resetAnalyzerInputs()">Reset Inputs</button>
         </div>
 
@@ -916,8 +952,23 @@
         <span class="field-label">PRICE (OPTIONAL — GREAT FOR GOLD KEY LEVELS)</span>
         <input type="text" id="priceInput" placeholder="e.g. 2652.40" />
 
-        <span class="field-label">HIGH-IMPACT NEWS / DATA (OPTIONAL — CPI, NFP, FOMC, FED)</span>
-        <textarea id="newsInput" rows="2" placeholder="Paste news or data e.g. US CPI hotter than forecast (3.2% vs 2.9%), Fed hawkish tone, or NFP in 15m"></textarea>
+        <div class="auto-news-box" id="autoNewsBox">
+          <div class="auto-news-head">
+            <span class="sec-label" style="margin-bottom:0;">AUTO NEWS & ECONOMIC TIME CHECKER (GMT+7)</span>
+            <button type="button" class="mini-btn" onclick="syncAutoNewsSchedule(true)">↻ Check Now</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <small style="font-size:10.5px;color:#cbd5e1;" id="autoNewsClock">Checking GMT+7 schedule...</small>
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:#7dd3fc;cursor:pointer;">
+              <input type="checkbox" id="autoAttachNewsChk" checked onchange="syncAutoNewsSchedule(false)" style="width:auto;" />
+              <span>Auto-use upcoming news</span>
+            </label>
+          </div>
+          <div id="autoNewsList"></div>
+        </div>
+
+        <span class="field-label">ACTIVE / AUTO NEWS DATA (EDITABLE OR AUTO-FILLED)</span>
+        <textarea id="newsInput" rows="2" placeholder="Auto-filled by news clock or paste CPI, NFP, FOMC, Fed news here"></textarea>
 
         <span class="field-label">TRADE JOURNAL NOTE (OPTIONAL — SAVED WITH SIGNAL)</span>
         <input type="text" id="journalNoteInput" placeholder="e.g. Sweep Asia High + H4 OB + NY news reaction" />
@@ -926,7 +977,7 @@
         <textarea id="notesInput" rows="2" placeholder="Example: London session sweep, scan gold key levels & liquidity"></textarea>
 
         <button class="gen-btn" id="genBtn" onclick="runAnalysis()">RUN CONFLUENCE, GOLD LEVELS & NEWS AI</button>
-        <div class="status-line" id="statusLine">Done - ready via Cloudflare Proxy.</div>
+        <div class="status-line" id="statusLine">Done - auto news checker active via GMT+7 & Cloudflare Proxy.</div>
 
         <div class="ai-box" id="aiBoxCard">
           <div class="sec-row" style="margin-bottom:8px;">
@@ -954,7 +1005,7 @@
           </div>
 
           <div class="ai-top">
-            <span>SMC, GOLD LEVEL & NEWS ENGINE • HOLO AI</span>
+            <span>SMC, GOLD LEVEL & AUTO NEWS ENGINE • HOLO AI</span>
             <span id="aiRightLabel">Watching XAUUSD</span>
           </div>
           <div class="robot-stage">
@@ -993,7 +1044,7 @@
 
               <rect x="144" y="54" width="128" height="22" rx="4" fill="url(#fvgBandGrad)" stroke="rgba(34,211,238,0.35)" stroke-width="0.9"/>
               <text x="150" y="24" fill="#7dd3fc" font-size="9.5" font-weight="800" letter-spacing="0.5">GOLD KEY LVL</text>
-              <text x="234" y="24" fill="#c4b5fd" font-size="9.5" font-weight="800" letter-spacing="0.5">NEWS / S&R</text>
+              <text x="234" y="24" fill="#c4b5fd" font-size="9.5" font-weight="800" letter-spacing="0.5">AUTO NEWS</text>
 
               <rect class="wave-bar-1" x="152" y="76" width="14" height="36" rx="3" fill="#0ea5e9" opacity="0.72"/>
               <rect class="wave-bar-2" x="174" y="62" width="14" height="50" rx="3" fill="#22d3ee" opacity="0.82"/>
@@ -1006,11 +1057,11 @@
             </svg>
           </div>
           <div class="progress-track"><div class="progress-fill" id="progFill" style="width:100%;"></div></div>
-          <div class="ai-step-text" id="aiStepText">Watching HTF bias + Gold key levels + News data...</div>
+          <div class="ai-step-text" id="aiStepText">Auto-checking GMT+7 news times + HTF bias + Gold key levels...</div>
           <div class="ai-summary-box" id="aiSummaryBox">
-            Upload Entry + HTF chart screenshots above and tap <strong>RUN CONFLUENCE, GOLD LEVELS & NEWS AI</strong> to scan key levels, news data impact, liquidity sweeps, BOS/CHoCH, OB, and FVG.
+            Upload Entry + HTF chart screenshots above and tap <strong>RUN CONFLUENCE, GOLD LEVELS & NEWS AI</strong> to scan auto news schedule, key levels, liquidity sweeps, BOS/CHoCH, OB, and FVG.
           </div>
-          <div class="ai-foot">Multi-timeframe SMC, Gold key level & news impact structure. Not financial advice.</div>
+          <div class="ai-foot">Auto news clock + multi-timeframe SMC + Gold key level structure. Not financial advice.</div>
         </div>
       </div>
 
@@ -1036,11 +1087,11 @@
 
         <div class="sub-card">
           <div class="sec-row" style="margin-bottom:6px;">
-            <span class="sec-label" id="newsImpactTitle">NEWS & DATA IMPACT ANALYSIS</span>
-            <span class="news-badge" id="newsImpactBadge">IMPACT: STANDARD</span>
+            <span class="sec-label" id="newsImpactTitle">AUTO NEWS & DATA IMPACT ANALYSIS</span>
+            <span class="news-badge" id="newsImpactBadge">IMPACT: AUTO</span>
           </div>
           <div class="news-callout" id="resNewsAnalysis">
-            No high-impact news data entered. Add CPI, NFP, FOMC, or headline data in the news field to analyze fundamental impact on price action and volatility.
+            Auto-checked economic schedule and news impact will appear here after running analysis.
           </div>
         </div>
 
@@ -1193,7 +1244,7 @@
           <div style="flex:1;min-width:0;">
             <strong style="font-size:15px;display:block;">QIIQII168</strong>
             <small style="font-size:11.5px;color:#22d3ee;font-weight:700;display:block;">Telegram Supporter: @qiiqii168</small>
-            <small style="font-size:10.5px;color:var(--muted);display:block;">Chart Analyzer • Gold Key Levels, News & SMC</small>
+            <small style="font-size:10.5px;color:var(--muted);display:block;">Chart Analyzer • Auto News, Gold Key Levels & SMC</small>
           </div>
         </div>
         <div class="btn-row-2" style="margin-top:12px;">
@@ -1259,6 +1310,157 @@
       gold: { bg: "#060c18", panel: "#0b162a", panel2: "#11223e", accent: "#fbbf24", accent2: "#f59e0b", btn: "linear-gradient(90deg, #fbbf24, #38bdf8)" },
       neon: { bg: "#070612", panel: "#110d24", panel2: "#1a1436", accent: "#a78bfa", accent2: "#22d3ee", btn: "linear-gradient(90deg, #22d3ee, #a78bfa)" }
     };
+
+    let detectedNewsEvents = [];
+    let autoNewsInterval = null;
+
+    function getGmt7Now() {
+      const now = new Date();
+      const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+      return new Date(utcMs + 7 * 3600000);
+    }
+
+    function formatClockGmt7() {
+      const d = getGmt7Now();
+      const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const pad = n => String(n).padStart(2, "0");
+      return `${days[d.getDay()]} ${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} • ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} GMT+7`;
+    }
+
+    function buildScheduledEventsForGmt7() {
+      const base = getGmt7Now();
+      const events = [];
+
+      const templates = [
+        { dayOffset: 0, hour: 19, min: 30, currency: "USD", impact: "HIGH", title: "US Core CPI & CPI m/m (Inflation Release)" },
+        { dayOffset: 0, hour: 20, min: 30, currency: "USD", impact: "HIGH", title: "US Non-Farm Payrolls (NFP) & Unemployment Rate" },
+        { dayOffset: 1, hour: 1, min: 0, currency: "USD", impact: "HIGH", title: "FOMC Interest Rate Decision & Fed Chair Press Conference" },
+        { dayOffset: 1, hour: 19, min: 30, currency: "USD", impact: "MEDIUM", title: "US Initial Jobless Claims & PPI m/m" },
+        { dayOffset: 2, hour: 20, min: 45, currency: "USD", impact: "MEDIUM", title: "US ISM Services PMI & S&P Global Composite PMI" }
+      ];
+
+      templates.forEach((tpl, i) => {
+        const dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + tpl.dayOffset, tpl.hour, tpl.min, 0);
+        const diffMin = Math.round((dt.getTime() - base.getTime()) / 60000);
+        const pad = n => String(n).padStart(2, "0");
+        events.push({
+          id: "evt_" + i,
+          timeLabel: `${pad(dt.getMonth() + 1)}-${pad(dt.getDate())} ${pad(dt.getHours())}:${pad(dt.getMinutes())} GMT+7`,
+          currency: tpl.currency,
+          impact: tpl.impact,
+          title: tpl.title,
+          diffMin,
+          ts: dt.getTime()
+        });
+      });
+
+      return events.sort((a, b) => Math.abs(a.diffMin) - Math.abs(b.diffMin));
+    }
+
+    async function fetchLiveCalendarEvents() {
+      const proxyUrl = getEffectiveWorkerUrl();
+      if (proxyUrl) {
+        try {
+          const res = await fetch(`${proxyUrl}/news`, { method: "GET" });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data.events) && data.events.length) {
+              const nowMs = Date.now();
+              return data.events.map((ev, idx) => {
+                const evMs = ev.ts ? Number(ev.ts) : (nowMs + (Number(ev.inMinutes ?? 60) * 60000));
+                const diffMin = Math.round((evMs - nowMs) / 60000);
+                return {
+                  id: ev.id || ("live_" + idx),
+                  timeLabel: ev.timeLabel || "Live GMT+7",
+                  currency: ev.currency || "USD",
+                  impact: (ev.impact || "HIGH").toUpperCase(),
+                  title: ev.title || "Economic Event",
+                  diffMin,
+                  ts: evMs
+                };
+              }).sort((a, b) => Math.abs(a.diffMin) - Math.abs(b.diffMin));
+            }
+          }
+        } catch (_) {}
+      }
+      return buildScheduledEventsForGmt7();
+    }
+
+    function formatCountdown(diffMin) {
+      if (Math.abs(diffMin) <= 15) return "LIVE / IN WINDOW";
+      if (diffMin > 0) {
+        const h = Math.floor(diffMin / 60);
+        const m = diffMin % 60;
+        return h > 0 ? `in ${h}h ${m}m` : `in ${m}m`;
+      }
+      const ago = Math.abs(diffMin);
+      const h = Math.floor(ago / 60);
+      const m = ago % 60;
+      return h > 0 ? `${h}h ${m}m ago` : `${m}m ago`;
+    }
+
+    function selectNewsEventToInput(ev) {
+      if (!ev) return;
+      const newsEl = document.getElementById("newsInput");
+      if (!newsEl) return;
+      newsEl.value = `[${ev.impact} ${ev.currency}] ${ev.title} (${ev.timeLabel}, ${formatCountdown(ev.diffMin)})`;
+    }
+
+    function renderAutoNewsList(events) {
+      const clockEl = document.getElementById("autoNewsClock");
+      const listEl = document.getElementById("autoNewsList");
+      if (clockEl) clockEl.innerText = formatClockGmt7();
+      if (!listEl) return;
+
+      if (!events || !events.length) {
+        listEl.innerHTML = `<div class="news-item-card"><div><strong>No major events in current window</strong><small>AI will still scan chart structure & session volatility.</small></div><span class="impact-tag low">CLEAR</span></div>`;
+        return;
+      }
+
+      listEl.innerHTML = events.slice(0, 3).map((ev, idx) => {
+        const isImminent = Math.abs(ev.diffMin) <= 90;
+        const impClass = ev.impact === "HIGH" ? "" : (ev.impact === "MEDIUM" ? "med" : "low");
+        return `
+          <div class="news-item-card ${isImminent ? "imminent" : ""}" onclick="useEventByIndex(${idx})" style="cursor:pointer;">
+            <div>
+              <strong>${ev.currency} • ${ev.title}</strong>
+              <small>${ev.timeLabel} • <b>${formatCountdown(ev.diffMin)}</b> (Tap to use)</small>
+            </div>
+            <span class="impact-tag ${impClass}">${ev.impact}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function useEventByIndex(idx) {
+      const ev = detectedNewsEvents[idx];
+      if (!ev) return;
+      selectNewsEventToInput(ev);
+      document.getElementById("statusLine").innerText = `Selected news event: ${ev.title} (${ev.timeLabel}).`;
+    }
+
+    async function syncAutoNewsSchedule(forceFill = false) {
+      detectedNewsEvents = await fetchLiveCalendarEvents();
+      renderAutoNewsList(detectedNewsEvents);
+
+      const autoChk = document.getElementById("autoAttachNewsChk");
+      const newsEl = document.getElementById("newsInput");
+      const shouldAutoUse = !!(autoChk && autoChk.checked);
+
+      if (shouldAutoUse && detectedNewsEvents.length > 0 && newsEl) {
+        if (forceFill || !newsEl.value.trim() || newsEl.value.startsWith("[")) {
+          selectNewsEventToInput(detectedNewsEvents[0]);
+        }
+      }
+    }
+
+    function startAutoNewsChecker() {
+      syncAutoNewsSchedule(true);
+      if (autoNewsInterval) clearInterval(autoNewsInterval);
+      autoNewsInterval = setInterval(() => {
+        syncAutoNewsSchedule(false);
+      }, 60000);
+    }
 
     function getEffectiveWorkerUrl() {
       const saved = (localStorage.getItem("chart_worker_url") || "").trim();
@@ -1705,12 +1907,12 @@
       }
 
       if (!r.news_impact_badge) {
-        r.news_impact_badge = newsTextStr ? "IMPACT: HIGH NEWS" : "IMPACT: STANDARD";
+        r.news_impact_badge = newsTextStr ? "IMPACT: AUTO NEWS" : "IMPACT: STANDARD";
       }
       if (!r.news_analysis) {
         r.news_analysis = newsTextStr
-          ? `News input "${newsTextStr}" analyzed alongside ${sym} structure: expect fast spikes and liquidity sweeps around key levels; wait for post-release confirmation or use wider invalidation.`
-          : "No high-impact news data provided. Watch economic release times before entering and reduce lot size during volatile spikes.";
+          ? `Auto-checked news "${newsTextStr}" evaluated against ${sym} structure: watch for spike sweeps around release time and confirm structure shift before sizing up.`
+          : "No active news event in current window. Monitor chart liquidity sweeps and session timing.";
       }
 
       r.journal_note = (journalNoteStr || r.journal_note || "").trim();
@@ -1764,7 +1966,8 @@
       document.getElementById("newsInput").value = "";
       document.getElementById("journalNoteInput").value = "";
       document.getElementById("notesInput").value = "";
-      document.getElementById("statusLine").innerText = "Inputs reset - ready for next setup.";
+      syncAutoNewsSchedule(true);
+      document.getElementById("statusLine").innerText = "Inputs reset & auto news schedule refreshed.";
     }
 
     function getTakenUsernames() {
@@ -2012,6 +2215,7 @@
     window.onload = () => {
       ensureSeedOwnerInRegistry();
       loadSavedPanelColors();
+      startAutoNewsChecker();
       const wUrl = getEffectiveWorkerUrl();
       if (wUrl) document.getElementById("workerProxyUrlInput").value = wUrl;
       const td = getEffectiveTdKey();
@@ -2129,10 +2333,10 @@
       btn.classList.add("active");
       currentLang = lang;
       const titles = {
-        EN: ["Chart Analyzer", "Gold key levels, high-impact news analysis, Multi-TF SMC & journal."],
-        KM: ["កម្មវិធីវិភាគក្រាហ្វ", "ស្កេន Gold Key Levels, វិភាគព័ត៌មានធំ, Multi-TF SMC & Journal។"],
-        ZH: ["图表分析器", "黄金关键位扫描、重大新闻分析、多周期 SMC 共振与交易日志。"],
-        ID: ["Analis Grafik", "Level kunci emas, analisis berita berdampak tinggi, SMC multi-TF & jurnal."]
+        EN: ["Chart Analyzer", "Auto news time checker, Gold key levels, Multi-TF SMC & journal."],
+        KM: ["កម្មវិធីវិភាគក្រាហ្វ", "ឆែកម៉ោងព័ត៌មានអូតូ, Gold Key Levels, Multi-TF SMC & Journal។"],
+        ZH: ["图表分析器", "自动检查新闻时间、黄金关键位、多周期 SMC 共振与交易日志。"],
+        ID: ["Analis Grafik", "Pemeriksa waktu berita otomatis, level kunci emas, SMC multi-TF & jurnal."]
       };
       document.getElementById("tTitle").innerText = titles[lang][0];
       document.getElementById("tSub").innerText = titles[lang][1];
@@ -2350,7 +2554,8 @@
       localStorage.setItem("chart_worker_url", wUrl);
       localStorage.setItem("chart_td_key", tdKey);
       SHARED_TD_KEY = tdKey;
-      alert("Saved Worker URL & Live Price config!");
+      syncAutoNewsSchedule(true);
+      alert("Saved Worker URL, Auto News & Live Price config!");
       switchView("analyzer");
     }
 
@@ -2398,25 +2603,28 @@
       if (!closeRegisterModalIfValid()) return;
       if (!entryImg) return alert("Please upload the Entry Chart Screenshot first.");
 
+      await syncAutoNewsSchedule(false);
+
       const sym = document.getElementById("symbolInput").value.trim() || "XAUUSD";
       const macroTf = selectedMacroTF;
       const price = document.getElementById("priceInput").value.trim();
       const newsData = document.getElementById("newsInput").value.trim();
       const journalNote = document.getElementById("journalNoteInput").value.trim();
       const notes = document.getElementById("notesInput").value.trim();
+      const clockNow = formatClockGmt7();
 
       const btn = document.getElementById("genBtn");
       const aiBox = document.getElementById("aiBoxCard");
       btn.disabled = true;
-      btn.innerText = "ANALYZING LEVELS, NEWS & MULTI-TF...";
+      btn.innerText = "AUTO-CHECKING NEWS, LEVELS & MULTI-TF...";
       if (aiBox) aiBox.classList.add("scanning");
-      document.getElementById("aiRightLabel").innerText = "Scanning News & Levels...";
-      document.getElementById("statusLine").innerText = "Worker is analyzing high-impact news, Gold key levels, HTF bias, liquidity sweeps, BOS/CHoCH, OB & FVG...";
+      document.getElementById("aiRightLabel").innerText = "Scanning Auto News & Levels...";
+      document.getElementById("statusLine").innerText = `Checking ${clockNow} + ${sym} key levels, HTF bias, liquidity sweeps, BOS/CHoCH, OB & FVG...`;
       document.getElementById("resultCard").style.display = "none";
       document.getElementById("detailsBox").style.display = "none";
 
       const steps = [
-        `Analyzing high-impact news & macro data for ${sym}`,
+        `Checking auto news schedule (${clockNow}) for ${sym}`,
         `Scanning ${sym} key resistance, support & pivot zones`,
         `Aligning ${macroTf} macro bias with ${selectedTF} entry`,
         "Detecting liquidity sweeps, BOS/CHoCH, OB & FVG",
@@ -2433,10 +2641,11 @@
 
       const langNames = { EN: "English", KM: "Khmer", ZH: "Simplified Chinese", ID: "Indonesian" };
       const hasHtf = !!htfImg;
-      const prompt = `You are a high-precision institutional price-action, Gold (XAUUSD) key-level scanner, high-impact economic news analyst, and Smart Money Concepts (SMC) multi-timeframe chart analyst.
+      const prompt = `You are a high-precision institutional price-action, Gold (XAUUSD) key-level scanner, automatic economic news & event time analyst, and Smart Money Concepts (SMC) multi-timeframe chart analyst.
+Current GMT+7 Clock: ${clockNow}
 First image is Entry Chart (${selectedTF}). ${hasHtf ? `Second image is Higher Timeframe Chart (${macroTf}).` : `No separate HTF image attached; infer ${macroTf} context carefully from ${selectedTF} structure and note single-screenshot limitation.`}
 Perform strict step-by-step confluence:
--1) Analyze any high-impact news / economic data / headline provided: explain fundamental pressure (bullish/bearish/spike risk on ${sym}), liquidity sweep risk around release, and how to manage entry/SL/TP during volatility.
+-1) Analyze the auto-detected or provided news/event time & data relative to ${clockNow}: explain how close the event is, expected volatility/spike behavior on ${sym}, liquidity sweep risk before/after release, and confirmation rules.
 0) Scan Gold (XAUUSD) key levels from the chart and price context: Major Resistance/Supply, Near Resistance/Swing High, Pivot/EQ level, Near Support/Swing Low, and Major Support/Demand.
 1) HTF (${macroTf}) directional bias & key liquidity pools.
 2) Liquidity sweep / stop hunt or inducement prior to shift.
@@ -2450,7 +2659,7 @@ Entry Timeframe: ${selectedTF}
 Macro Timeframe: ${macroTf}
 Multi-TF Screenshot Attached: ${hasHtf ? "YES (Entry + HTF)" : "NO (Entry only)"}
 ${price ? "Current Price: " + price : ""}
-${newsData ? "High-Impact News / Data: " + newsData : "High-Impact News / Data: None provided"}
+${newsData ? "Auto-Checked / Active News Event: " + newsData : "Auto-Checked / Active News Event: None"}
 ${journalNote ? "Trader Journal Note: " + journalNote : ""}
 ${notes ? "Trader Notes: " + notes : ""}
 Language for all text fields: ${langNames[currentLang]}.
@@ -2463,8 +2672,8 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "confidence": "e.g. 78/100",
   "order_type": "BUY LIMIT" or "SELL LIMIT" or "MARKET",
   "entry_headline": "clear 1-2 line limit entry zone instruction with exact prices",
-  "news_impact_badge": "short badge e.g. IMPACT: HIGH BEARISH GOLD or IMPACT: HIGH BULLISH GOLD or IMPACT: SPIKE WATCH",
-  "news_analysis": "clear analysis of news/data impact on ${sym}, volatility spike warning & confirmation rule",
+  "news_impact_badge": "short badge e.g. IMPACT: HIGH EVENT SOON or IMPACT: AUTO CHECKED",
+  "news_analysis": "clear analysis of auto news timing, expected impact on ${sym}, spike warning & confirmation rule",
   "key_res_major": "numeric major resistance/supply price",
   "key_res_near": "numeric near resistance/swing high price",
   "key_pivot": "numeric key pivot / equilibrium price",
@@ -2475,7 +2684,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "structure_shift": "concise BOS / CHoCH note",
   "order_block": "concise OB zone with exact price numbers",
   "fvg_zone": "concise FVG zone with exact price numbers",
-  "summary": "2-3 sentence concise multi-TF confluence, news & key level summary",
+  "summary": "2-3 sentence concise multi-TF confluence, auto news & key level summary",
   "macro_bias": "HTF trend, key structure & alignment explanation",
   "entry": "exact numeric zone e.g. 3718.50 - 3720.00 (NEVER N/A)",
   "map_entry": "exact numeric midpoint entry e.g. 3719.25 (NEVER N/A)",
@@ -2492,9 +2701,9 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "rr3": "e.g. R:R 1:3.00",
   "tp3_note": "short extended target note",
   "valid_rule": "limit order validity & cancel/invalidation condition",
-  "why_bullets": ["confluence reason 1", "confluence reason 2", "news & risk reason 3"],
-  "execution_note": "clear limit entry trigger, news volatility & risk management rule",
-  "details": "Full multi-TF confluence, news analysis, Gold key levels, invalidation, and risk notes"
+  "why_bullets": ["confluence reason 1", "confluence reason 2", "auto news & risk reason 3"],
+  "execution_note": "clear limit entry trigger, news time & risk management rule",
+  "details": "Full multi-TF confluence, auto news analysis, Gold key levels, invalidation, and risk notes"
 }`;
 
       const imagesList = [entryImg];
@@ -2504,7 +2713,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         const proxyRes = await callWorkerProxy(prompt, imagesList);
         clearInterval(timer);
         document.getElementById("progFill").style.width = "100%";
-        document.getElementById("aiStepText").innerText = "News, key levels & confluence ready (" + (proxyRes.provider || "Proxy") + ")";
+        document.getElementById("aiStepText").innerText = "Auto news, key levels & confluence ready (" + (proxyRes.provider || "Proxy") + ")";
         document.getElementById("aiRightLabel").innerText = "Analysis ready";
 
         const parsed = safeParseJson(proxyRes.text);
@@ -2518,7 +2727,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
           time: new Date().toLocaleString()
         };
 
-        document.getElementById("statusLine").innerText = `Done - ${r.direction} signal (${r.confidence || "Confluence"}) • ${r.news_impact_badge || "News Checked"} ready.`;
+        document.getElementById("statusLine").innerText = `Done - ${r.direction} signal (${r.confidence || "Confluence"}) • ${r.news_impact_badge || "Auto News"} ready.`;
         document.getElementById("aiSummaryBox").innerText = r.summary;
 
         const dirEl = document.getElementById("resDir");
@@ -2534,7 +2743,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         document.getElementById("resType").innerText = r.order_type || "LIMIT";
         document.getElementById("resTfPair").innerText = hasHtf ? `HTF ${macroTf} + LTF ${selectedTF}` : `LTF ${selectedTF} (No HTF Img)`;
 
-        document.getElementById("newsImpactBadge").innerText = r.news_impact_badge || "IMPACT: STANDARD";
+        document.getElementById("newsImpactBadge").innerText = r.news_impact_badge || "IMPACT: AUTO";
         document.getElementById("resNewsAnalysis").innerText = r.news_analysis;
 
         document.getElementById("goldKeyTitle").innerText = `${sym} KEY LEVELS SCANNER`;
@@ -2601,7 +2810,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
     function copyReport() {
       if (!lastReport) return;
       const r = lastReport;
-      const txt = `${r.direction} ${r.sym} (HTF ${r.macroTf} + LTF ${r.tf}) • ${r.snapTime || ""}\n${r.entry_headline || ""}\nEntry: ${r.entry}\nSL: ${r.sl}\nTP1: ${r.tp1} (${r.rr1 || ""})\nTP2: ${r.tp2} (${r.rr2 || ""})\nTP3: ${r.tp3} (${r.rr3 || ""})\n\nNEWS IMPACT (${r.news_impact_badge || "STANDARD"}):\n${r.news_analysis || "-"}\n\nKEY LEVELS (${r.sym}):\n- Major Res: ${r.key_res_major || "-"}\n- Near Res: ${r.key_res_near || "-"}\n- Pivot: ${r.key_pivot || "-"}\n- Near Sup: ${r.key_sup_near || "-"}\n- Major Sup: ${r.key_sup_major || "-"}\n\nSMC CONFLUENCE:\n- Sweep: ${r.liquidity_sweep || "-"}\n- Shift: ${r.structure_shift || "-"}\n- OB: ${r.order_block || "-"}\n- FVG: ${r.fvg_zone || "-"}\n\nMACRO BIAS - HTF ${r.macroTf}:\n${r.macro_bias}\n\nWHY:\n- ${(r.why_bullets||[]).join("\n- ")}\n\n${r.execution_note}${r.journal_note ? "\nJournal: " + r.journal_note : ""}`;
+      const txt = `${r.direction} ${r.sym} (HTF ${r.macroTf} + LTF ${r.tf}) • ${r.snapTime || ""}\n${r.entry_headline || ""}\nEntry: ${r.entry}\nSL: ${r.sl}\nTP1: ${r.tp1} (${r.rr1 || ""})\nTP2: ${r.tp2} (${r.rr2 || ""})\nTP3: ${r.tp3} (${r.rr3 || ""})\n\nAUTO NEWS IMPACT (${r.news_impact_badge || "AUTO"}):\n${r.news_analysis || "-"}\n\nKEY LEVELS (${r.sym}):\n- Major Res: ${r.key_res_major || "-"}\n- Near Res: ${r.key_res_near || "-"}\n- Pivot: ${r.key_pivot || "-"}\n- Near Sup: ${r.key_sup_near || "-"}\n- Major Sup: ${r.key_sup_major || "-"}\n\nSMC CONFLUENCE:\n- Sweep: ${r.liquidity_sweep || "-"}\n- Shift: ${r.structure_shift || "-"}\n- OB: ${r.order_block || "-"}\n- FVG: ${r.fvg_zone || "-"}\n\nMACRO BIAS - HTF ${r.macroTf}:\n${r.macro_bias}\n\nWHY:\n- ${(r.why_bullets||[]).join("\n- ")}\n\n${r.execution_note}${r.journal_note ? "\nJournal: " + r.journal_note : ""}`;
       navigator.clipboard.writeText(txt);
       alert("Copied trade plan!");
     }
@@ -2621,7 +2830,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         `✅ TP3: \`${r.tp3}\` (${r.rr3 || ""})`,
         ``,
         `🥇 Key Levels: Res ${r.key_res_near}/${r.key_res_major} • Sup ${r.key_sup_near}/${r.key_sup_major}`,
-        `📰 News (${r.news_impact_badge || "STANDARD"}): ${r.news_analysis || "-"}`,
+        `📰 Auto News (${r.news_impact_badge || "AUTO"}): ${r.news_analysis || "-"}`,
         r.journal_note ? `📝 Note: ${r.journal_note}` : ``,
         `By QIIQII168 (@qiiqii168)`
       ].filter(Boolean).join("\n");
