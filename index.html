@@ -210,6 +210,117 @@
       font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 99px;
       background: rgba(167, 139, 250, 0.16); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.42);
     }
+
+    /* NEW: SELL vs BUY Score Bar & Entry Confirmation Trigger */
+    .score-battle-box {
+      background: var(--panel2);
+      border: 1px solid var(--border-hi);
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 10px;
+    }
+    .score-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .score-buy-txt { color: #34d399; }
+    .score-sell-txt { color: #fb7185; }
+    .score-bar-track {
+      height: 9px;
+      border-radius: 99px;
+      background: rgba(244, 63, 94, 0.32);
+      overflow: hidden;
+      display: flex;
+      border: 1px solid var(--border);
+    }
+    .score-bar-buy {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      transition: width 0.35s ease;
+    }
+    .score-bar-sell {
+      height: 100%;
+      background: linear-gradient(90deg, #fb7185, #e11d48);
+      transition: width 0.35s ease;
+    }
+    .score-reason-txt {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .trigger-callout {
+      margin-top: 9px;
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.42);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #a5f3fc;
+    }
+    .trigger-callout strong {
+      color: #22d3ee;
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    /* NEW: Live Chart Quick Price Set & Origin Badge */
+    .quick-price-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .qprice-btn {
+      padding: 6px 2px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hi);
+      background: var(--panel2);
+      color: #7dd3fc;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .qprice-btn:active { transform: scale(0.94); }
+    .qprice-btn.cur {
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+    }
+    .price-origin-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      background: rgba(16, 185, 129, 0.12);
+      color: #34d399;
+    }
+    .price-origin-pill.manual {
+      border-color: rgba(56, 189, 248, 0.42);
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+    }
+    .price-origin-pill.est {
+      border-color: rgba(251, 191, 36, 0.42);
+      background: rgba(251, 191, 36, 0.14);
+      color: #fbbf24;
+    }
+
     .dual-zone-grid {
       display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;
     }
@@ -591,7 +702,7 @@
     .live-control-strip {
       display: flex; align-items: center; gap: 6px;
       background: var(--panel); border: 1px solid var(--border-hi);
-      border-radius: 12px; padding: 6px 8px; margin-bottom: 10px;
+      border-radius: 12px; padding: 6px 8px; margin-bottom: 8px;
     }
     .live-sym-select {
       width: auto; max-width: 98px; padding: 7px 6px; font-size: 11px; font-weight: 800;
@@ -1308,6 +1419,22 @@
           <span class="chip tag" id="resTfPair">HTF H4 + LTF M15</span>
         </div>
 
+        <!-- NEW FEATURE 1: SELL vs BUY SCORE BATTLE BAR -->
+        <div class="score-battle-box" id="resScoreBattleBox">
+          <div class="score-labels">
+            <span class="score-buy-txt" id="resBullScoreLbl">BULLISH 50%</span>
+            <span style="font-size:9.5px;color:var(--muted);">DIRECTION SCORE</span>
+            <span class="score-sell-txt" id="resBearScoreLbl">BEARISH 50%</span>
+          </div>
+          <div class="score-bar-track">
+            <div class="score-bar-buy" id="resBullScoreBar" style="width:50%;"></div>
+            <div class="score-bar-sell" id="resBearScoreBar" style="width:50%;"></div>
+          </div>
+          <div class="score-reason-txt" id="resScoreReasonTxt">
+            Comparing HTF bias, liquidity sweep, and Premium/Discount positioning.
+          </div>
+        </div>
+
         <div class="sub-card">
           <div class="sec-row" style="margin-bottom:6px;">
             <span class="sec-label" id="newsImpactTitle">NEWS & SESSION IMPACT ANALYSIS</span>
@@ -1397,6 +1524,12 @@
               <div class="rr-tag" id="resRR3">R:R 1:3.00</div>
               <span id="resTP3Note">Extended liquidity target</span>
             </div>
+          </div>
+
+          <!-- NEW FEATURE 2: ENTRY CONFIRMATION TRIGGER BOX -->
+          <div class="trigger-callout" id="resConfirmTriggerBox">
+            <strong>⚡ ENTRY CONFIRMATION TRIGGER (លក្ខខណ្ឌចូលច្បាស់)</strong>
+            <span id="resConfirmTriggerText">Wait for liquidity sweep + rejection candle close back inside range or M5/M15 CHoCH before entering.</span>
           </div>
 
           <div class="be-callout" id="resBreakevenTip">
@@ -1516,7 +1649,7 @@
             inputmode="decimal"
             id="liveTabPriceInput"
             placeholder="តម្លៃ (ទទេក៏បាន / វាយក៏បាន)"
-            oninput="syncLivePriceFromTab(this.value)"
+            oninput="syncLivePriceFromTab(this.value, true)"
           />
           <button type="button" class="live-clear-x" onclick="clearLiveTabPrice()" title="Clear">×</button>
         </div>
@@ -1526,6 +1659,19 @@
         <button type="button" class="live-expand-btn" id="btnExpandLiveChart" onclick="toggleLiveChartExpand()">
           ⤢ ពង្រីក
         </button>
+      </div>
+
+      <!-- NEW FEATURE 4: MOBILE QUICK PRICE SET & PRICE ORIGIN INDICATOR -->
+      <div class="quick-price-bar" id="liveQuickPriceBar">
+        <button type="button" class="qprice-btn" id="qpBtnM5" onclick="nudgeLiveAnchorPrice(-5.0)">-5.0</button>
+        <button type="button" class="qprice-btn" id="qpBtnM1" onclick="nudgeLiveAnchorPrice(-1.0)">-1.0</button>
+        <button type="button" class="qprice-btn cur" onclick="snapToLiveFeedPrice()">● Current</button>
+        <button type="button" class="qprice-btn" id="qpBtnP1" onclick="nudgeLiveAnchorPrice(1.0)">+1.0</button>
+        <button type="button" class="qprice-btn" id="qpBtnP5" onclick="nudgeLiveAnchorPrice(5.0)">+5.0</button>
+      </div>
+
+      <div id="livePriceOriginPill" class="price-origin-pill est">
+        📐 GRAPH AUTO MODE • គណនាតម្លៃពីក្រាហ្វស្វ័យប្រវត្តិ (ឬចុច ● Current យកតម្លៃផ្ទាល់)
       </div>
 
       <div id="liveChartFrameWrap" class="live-chart-shell">
@@ -1661,6 +1807,7 @@
     let isLiveChartExpanded = false;
     let lastAutoSavedSignature = "";
     let toastTimer = null;
+    let livePriceOriginMode = "est"; // "live" | "manual" | "est"
     const recentAlertMap = new Map();
 
     function showToast(msg) {
@@ -1759,17 +1906,22 @@
       return `BALANCED SELL & BUY SMC SCAN DIRECTIVE (${isLive ? "FULL LIVE" : "DEEP SCREENSHOT"}):
 - Analyze ${sym} objectively with NO default bias toward BUY or SELL across Macro HTF ${macroTf} and Entry LTF ${tf} (Anchor Price: ${price || "auto-detect"}).
 - Session Filter Preference: ${sessionFilter}.
-- Evaluate BOTH sides equally before choosing direction:
-  * Favor SELL if price is in PREMIUM (> 50% EQ), hits Bearish OB / Supply / Bearish FVG, sweeps Buy-Side Liquidity / Swing Highs, or prints Bearish BOS/CHoCH.
-  * Favor BUY if price is in DISCOUNT (< 50% EQ), hits Bullish OB / Demand / Bullish FVG, sweeps Sell-Side Liquidity / Swing Lows, or prints Bullish BOS/CHoCH.
+- Evaluate BOTH sides equally before choosing direction and assign explicit integer percentages summing to 100 for bullish_score and bearish_score:
+  * Favor SELL (higher bearish_score) if price is in PREMIUM (> 50% EQ), hits Bearish OB / Supply / Bearish FVG, sweeps Buy-Side Liquidity / Swing Highs, or prints Bearish BOS/CHoCH.
+  * Favor BUY (higher bullish_score) if price is in DISCOUNT (< 50% EQ), hits Bullish OB / Demand / Bullish FVG, sweeps Sell-Side Liquidity / Swing Lows, or prints Bullish BOS/CHoCH.
   * Use WAIT only if price is trapped mid-range with conflicting structure and no clear sweep or OB/FVG reaction.
 - Explicitly inspect and articulate:
-  1) Liquidity Sweeps (Buy-side / Sell-side liquidity raid above/below equal highs/lows, session extremes, or swing highs/lows).
-  2) Structural Shift (BOS vs CHoCH, internal vs external structure, and current directional momentum).
-  3) Premium / Discount & 50% Equilibrium (identify dealing range high/low, 50% EQ midpoint, whether price/entry is in Premium [>50%] or Discount [<50%]).
-  4) Order Blocks (OB) & Fair Value Gaps / Inverse FVG (FVG / IVG imbalance & mitigation zones).
-  5) Dual Key Levels & Liquidity Pools (exact single SELL supply/resistance price & exact single BUY demand/support price, plus Major/Near S&R, sweep risk & Pivot).
-  6) Session & News Guard (${newsData || "session & schedule check"}) and execution notes (${notes || "balanced high-confluence scan"}).
+  1) Directional Battle Score (bullish_score % vs bearish_score % summing to 100 + score_reason explaining why BUY or SELL won).
+  2) Entry Confirmation Trigger (confirmation_trigger: exact candle/structure trigger to wait for at entry price, e.g. liquidity sweep + rejection wick close back inside range or M5/M15 CHoCH).
+  3) Liquidity Sweeps (Buy-side / Sell-side liquidity raid above/below equal highs/lows, session extremes, or swing highs/lows).
+  4) Structural Shift (BOS vs CHoCH, internal vs external structure, and current directional momentum).
+  5) Premium / Discount & 50% Equilibrium (identify dealing range high/low, 50% EQ midpoint, whether price/entry is in Premium [>50%] or Discount [<50%]).
+  6) Order Blocks (OB) & Fair Value Gaps / Inverse FVG (FVG / IVG imbalance & mitigation zones).
+  7) Dual Key Levels & Liquidity Pools (exact single SELL supply/resistance price & exact single BUY demand/support price, plus Major/Near S&R, sweep risk & Pivot).
+  8) Session & News Guard (${newsData || "session & schedule check"}) and execution notes (${notes || "balanced high-confluence scan"}).
+- STRICT DIRECTION ORDER RULE:
+  * If direction is BUY: sl < entry < tp1 < tp2 < tp3.
+  * If direction is SELL: sl > entry > tp1 > tp2 > tp3.
 - Compute exact R:R ratios (rr1, rr2, rr3) from the real distance between entry, sl, tp1, tp2, and tp3.`;
     }
 
@@ -2014,6 +2166,41 @@
       return map[String(tf || "M15").toUpperCase()] || "15";
     }
 
+    function updateQuickPriceButtonLabels() {
+      const sym = (document.getElementById("symbolInput")?.value || "XAUUSD").trim().toUpperCase();
+      const m5 = document.getElementById("qpBtnM5");
+      const m1 = document.getElementById("qpBtnM1");
+      const p1 = document.getElementById("qpBtnP1");
+      const p5 = document.getElementById("qpBtnP5");
+      if (!m5 || !m1 || !p1 || !p5) return;
+
+      if (sym.includes("BTC")) {
+        m5.innerText = "-500"; m1.innerText = "-100"; p1.innerText = "+100"; p5.innerText = "+500";
+      } else if (sym.includes("ETH")) {
+        m5.innerText = "-25"; m1.innerText = "-5"; p1.innerText = "+5"; p5.innerText = "+25";
+      } else if (sym.includes("EUR") || sym.includes("GBP")) {
+        m5.innerText = "-25p"; m1.innerText = "-5p"; p1.innerText = "+5p"; p5.innerText = "+25p";
+      } else {
+        m5.innerText = "-5.0"; m1.innerText = "-1.0"; p1.innerText = "+1.0"; p5.innerText = "+5.0";
+      }
+    }
+
+    function updateLivePriceOriginBadge(mode, detailText = "") {
+      livePriceOriginMode = mode;
+      const pill = document.getElementById("livePriceOriginPill");
+      if (!pill) return;
+      if (mode === "live") {
+        pill.className = "price-origin-pill";
+        pill.innerText = `🟢 LIVE FEED PRICE${detailText ? " (" + detailText + ")" : ""} • តម្លៃទីផ្សារផ្ទាល់`;
+      } else if (mode === "manual") {
+        pill.className = "price-origin-pill manual";
+        pill.innerText = `📌 MANUAL ANCHOR${detailText ? " (" + detailText + ")" : ""} • តម្លៃដែលបងកំណត់ផ្ទាល់`;
+      } else {
+        pill.className = "price-origin-pill est";
+        pill.innerText = `📐 GRAPH AUTO MODE • គណនាតម្លៃពីក្រាហ្វស្វ័យប្រវត្តិ (ឬចុច ● Current យកតម្លៃផ្ទាល់)`;
+      }
+    }
+
     function syncLiveTfPillsUI() {
       document.querySelectorAll("#liveEntryTfBar .live-tf-pill").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.tf === selectedTF);
@@ -2033,6 +2220,7 @@
       if (feedEl) {
         feedEl.innerText = `${sym} (${selectedMacroTF} + ${selectedTF}) • Balanced Scan & Live Graph`;
       }
+      updateQuickPriceButtonLabels();
     }
 
     function setLiveChartTF(tf) {
@@ -2053,6 +2241,11 @@
       if (symInp) symInp.value = sym;
       const aiRight = document.getElementById("aiRightLabel");
       if (aiRight) aiRight.innerText = "Watching " + sym;
+      const tabInp = document.getElementById("liveTabPriceInput");
+      if (tabInp) tabInp.value = "";
+      const mainInp = document.getElementById("priceInput");
+      if (mainInp) mainInp.value = "";
+      updateLivePriceOriginBadge("est");
       syncLiveTfPillsUI();
       renderDedicatedLiveChart();
       refreshLiveGoldPriceBadge(true);
@@ -2101,7 +2294,7 @@
       return n;
     }
 
-    function syncLivePriceFromTab(val) {
+    function syncLivePriceFromTab(val, isUserTyping = false) {
       const clean = String(val || "").trim();
       const mainPriceInp = document.getElementById("priceInput");
       if (mainPriceInp) mainPriceInp.value = clean;
@@ -2114,7 +2307,10 @@
           : `${sym} (${selectedMacroTF} + ${selectedTF}) • Balanced Scan & Live Graph`;
       }
       if (clean) {
+        if (isUserTyping) updateLivePriceOriginBadge("manual", clean);
         evaluateOpenSignalsAgainstPrice(sym, parseFloat(clean));
+      } else {
+        updateLivePriceOriginBadge("est");
       }
     }
 
@@ -2122,8 +2318,47 @@
       const inp = document.getElementById("liveTabPriceInput");
       if (inp) {
         inp.value = "";
-        syncLivePriceFromTab("");
+        syncLivePriceFromTab("", false);
         inp.focus();
+      }
+    }
+
+    async function nudgeLiveAnchorPrice(goldDelta) {
+      const sym = (document.getElementById("symbolInput")?.value || "XAUUSD").trim().toUpperCase();
+      const tabInp = document.getElementById("liveTabPriceInput");
+      let baseNum = normalizeAssetPrice(tabInp?.value || "", sym);
+
+      if (isNaN(baseNum) || baseNum <= 0) {
+        const liveInfo = await fetchRealGoldPriceNow();
+        baseNum = liveInfo.num;
+      }
+      if (isNaN(baseNum) || baseNum <= 0) {
+        baseNum = sym.includes("BTC") ? 95000 : (sym.includes("ETH") ? 3300 : (sym.includes("EUR") ? 1.0850 : 2650.00));
+      }
+
+      let stepDelta = goldDelta;
+      if (sym.includes("BTC")) stepDelta = goldDelta * 100;
+      else if (sym.includes("ETH")) stepDelta = goldDelta * 5;
+      else if (sym.includes("EUR") || sym.includes("GBP")) stepDelta = goldDelta * 0.0005;
+
+      const decimals = sym.includes("EUR") || sym.includes("GBP") ? 4 : 2;
+      const nextVal = Math.max(0.0001, baseNum + stepDelta).toFixed(decimals);
+      if (tabInp) tabInp.value = nextVal;
+      syncLivePriceFromTab(nextVal, true);
+      showToast(`Anchor set: ${nextVal}`);
+    }
+
+    async function snapToLiveFeedPrice() {
+      const info = await refreshLiveGoldPriceBadge(true);
+      if (info.price && (info.source.includes("Live") || info.source.includes("Worker") || info.source.includes("Binance"))) {
+        updateLivePriceOriginBadge("live", `${info.price} • ${info.source}`);
+        showToast(`Synced Live Feed: ${info.price}`);
+      } else if (info.price) {
+        updateLivePriceOriginBadge("manual", info.price);
+        showToast(`Using Anchor: ${info.price}`);
+      } else {
+        updateLivePriceOriginBadge("est");
+        showToast("Live feed unavailable — Graph Auto Mode active");
       }
     }
 
@@ -2185,13 +2420,13 @@
         const tabRaw = document.getElementById("liveTabPriceInput")?.value || "";
         const tabNorm = normalizeAssetPrice(tabRaw, sym);
         if (!isNaN(tabNorm) && tabNorm > 0) {
-          return { price: tabNorm.toFixed(sym.includes("EUR") ? 4 : 2), num: tabNorm, source: "Live Input" };
+          return { price: tabNorm.toFixed(sym.includes("EUR") ? 4 : 2), num: tabNorm, source: "Manual Anchor" };
         }
 
         const manualRaw = document.getElementById("priceInput")?.value || "";
         const manualNorm = normalizeAssetPrice(manualRaw, sym);
         if (!isNaN(manualNorm) && manualNorm > 0) {
-          return { price: manualNorm.toFixed(sym.includes("EUR") ? 4 : 2), num: manualNorm, source: "Price Input" };
+          return { price: manualNorm.toFixed(sym.includes("EUR") ? 4 : 2), num: manualNorm, source: "Manual Anchor" };
         }
       }
 
@@ -2219,7 +2454,14 @@
       if (info.price) {
         if (tabInp && (fillInput || !tabInp.value.trim())) tabInp.value = info.price;
         if (mainInp && (fillInput || !mainInp.value.trim())) mainInp.value = info.price;
+        if (info.source.includes("Live")) {
+          updateLivePriceOriginBadge("live", `${info.price} • ${info.source}`);
+        } else {
+          updateLivePriceOriginBadge("manual", info.price);
+        }
         evaluateOpenSignalsAgainstPrice(sym, info.num);
+      } else if (!tabInp || !tabInp.value.trim()) {
+        updateLivePriceOriginBadge("est");
       }
       return info;
     }
@@ -2230,6 +2472,13 @@
 
       const dirClass = ["BUY", "SELL", "WAIT"].includes(r.direction) ? r.direction : "WAIT";
       const gInfo = computeSetupGrade(r);
+      const isLiveFeed = sourceLabel.includes("Live");
+      const priceTypeBadge = isLiveFeed
+        ? `<span class="outcome-pill WIN">🟢 LIVE FEED PRICE</span>`
+        : (sourceLabel.includes("Anchor")
+            ? `<span class="outcome-pill" style="color:#7dd3fc;border-color:rgba(56,189,248,0.4);">📌 MANUAL ANCHOR</span>`
+            : `<span class="outcome-pill" style="color:#fbbf24;border-color:rgba(251,191,36,0.4);">📐 GRAPH ESTIMATED</span>`);
+
       const drawnList = [
         `Sell Level: <strong>${r.sell_level}</strong> (${r.sell_note})`,
         `Buy Level: <strong>${r.buy_level}</strong> (${r.buy_note})`,
@@ -2254,13 +2503,27 @@
             <strong style="font-size:15px;">${sym}</strong>
             <span class="tf-chip" onclick="cycleLiveTfPair()" title="Tap to switch M5-H4">${macroTf} + ${tf} ▾</span>
             <span class="tf-chip">${r.confluence_score || "88/100"}</span>
+            ${priceTypeBadge}
             ${wasAutoSaved ? `<span class="outcome-pill WIN">AUTO-SAVED</span>` : ``}
           </div>
           <strong style="font-size:15px;color:#fbbf24;">${priceLabel}</strong>
         </div>
 
         <div style="font-size:11px;color:var(--muted);margin-bottom:10px;">
-          ● ${r.snapTime || formatGmt7Timestamp()} • ${sourceLabel} • Balanced SELL/BUY Scan • Stayed on Live Chart
+          ● ${r.snapTime || formatGmt7Timestamp()} • ${sourceLabel} • Sanity Checked • Stayed on Live Chart
+        </div>
+
+        <div class="score-battle-box">
+          <div class="score-labels">
+            <span class="score-buy-txt">BULLISH ${r.bullish_score}%</span>
+            <span style="font-size:9.5px;color:var(--muted);">DIRECTION SCORE</span>
+            <span class="score-sell-txt">BEARISH ${r.bearish_score}%</span>
+          </div>
+          <div class="score-bar-track">
+            <div class="score-bar-buy" style="width:${r.bullish_score}%;"></div>
+            <div class="score-bar-sell" style="width:${r.bearish_score}%;"></div>
+          </div>
+          <div class="score-reason-txt">${r.score_reason}</div>
         </div>
 
         <div class="dual-zone-grid">
@@ -2281,6 +2544,11 @@
           <div class="lvl"><small>STOP LOSS</small><strong style="color:#fb7185;">${r.sl}</strong><span>${r.sl_note || ""}</span></div>
           <div class="lvl"><small>TP1 / TP2</small><strong style="color:#34d399;">${r.tp1} / ${r.tp2}</strong><span>${r.rr1 || "R:R 1:1.20"} • ${r.rr2 || "R:R 1:2.00"}</span></div>
           <div class="lvl"><small>TP3 / PIVOT</small><strong style="color:#fbbf24;">${r.tp3} / ${r.key_pivot}</strong><span>${r.rr3 || "R:R 1:3.00"}</span></div>
+        </div>
+
+        <div class="trigger-callout" style="margin-bottom:10px;">
+          <strong>⚡ ENTRY CONFIRMATION TRIGGER (លក្ខខណ្ឌចូលច្បាស់)</strong>
+          <span>${r.confirmation_trigger}</span>
         </div>
 
         <div class="sub-card" style="margin-bottom:8px;">
@@ -2326,7 +2594,7 @@
       if (!isNaN(normTab) && normTab > 0) {
         const formatted = normTab.toFixed(sym.includes("EUR") ? 4 : 2);
         document.getElementById("liveTabPriceInput").value = formatted;
-        syncLivePriceFromTab(formatted);
+        syncLivePriceFromTab(formatted, false);
       }
 
       const liveInfo = await refreshLiveGoldPriceBadge(false);
@@ -2353,16 +2621,17 @@ Trading Session: ${sessInfo.label} (${sessInfo.risk})
 Anchor Price Input / Feed: ${price ? price : "None provided — scan live chart structure & estimate realistic current market levels for " + sym}
 ${buildDeepScanDirective(sym, macroTf, tf, price, newsData, notes, true)}
 
-IMPORTANT SCALE RULE:
+IMPORTANT SCALE & SANITY RULES:
 - Match the true market price scale of ${sym} (e.g., XAUUSD ~2600–3500+, BTCUSD ~40000–120000+, EURUSD ~1.0000–1.2000). Never output 48.00 for BTCUSD.
 - Output a SINGLE exact numeric price (never a range like "2651 - 2653" and never "N/A" or "-") for every price field.
+- If direction is BUY: sl < entry < tp1 < tp2 < tp3. If direction is SELL: sl > entry > tp1 > tp2 > tp3.
 
 Deliver a complete, balanced deep SMC analysis covering:
 1) Overall Market Structure & Swings: Trend direction, Swing Highs & Swing Lows, liquidity sweeps, and BOS / CHoCH on ${macroTf} + ${tf}.
 2) Smart Money Zones (OB, FVG/IVG & Premium/Discount): Bullish/Bearish Order Blocks, Fair Value Gaps / Imbalances / Inverse FVG, dealing range high/low, 50% equilibrium, and Premium/Discount positioning.
 3) Dual Actionable Levels (SELL Level + BUY Level) & Key Levels: Exact single SELL level (upper Supply / bearish OB-FVG) AND exact single BUY level (lower Demand / bullish OB-FVG), plus Major/Near Resistance & Support, sweep risk notes & Pivot.
 4) Session & News Timing: How ${sessInfo.label} and any scheduled news affect momentum, fakeouts, and range expansion.
-5) Primary Trade Plan (Single Exact Prices): Choose the higher-probability direction ("BUY", "SELL", or "WAIT") objectively without default BUY bias, with ONE exact numeric price for entry, map_entry, sl, tp1, tp2, tp3.
+5) Primary Trade Plan (Single Exact Prices) + Directional Battle Score (bullish_score vs bearish_score) + Entry Confirmation Trigger (confirmation_trigger).
 
 Symbol: ${sym}
 Entry Timeframe: ${tf}
@@ -2376,6 +2645,10 @@ Language for all text fields: ${activeLang}.
 Return ONLY valid JSON with double-quoted property names (no markdown, no comments, no trailing commas) matching this exact structure:
 {
   "direction": "BUY" or "SELL" or "WAIT",
+  "bullish_score": 50,
+  "bearish_score": 50,
+  "score_reason": "concise 1-sentence reason why Bullish or Bearish scored higher",
+  "confirmation_trigger": "exact candlestick/structure trigger to wait for at entry (e.g. sweep + rejection wick close back inside range or M5/M15 CHoCH)",
   "win_rate": "e.g. 72%",
   "current_price": "single numeric price matching ${sym} scale",
   "confidence": "e.g. 90/100",
@@ -2880,32 +3153,84 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
 
       const defaultEntryNum = isSell ? (base + step * 0.65) : (isBuy ? (base - step * 0.65) : base);
       const singleEntryNum = normalizeAssetPrice(r.entry, sym) || defaultEntryNum;
+
+      let rawSlNum = normalizeAssetPrice(r.sl, sym) || (isSell ? (singleEntryNum + step) : (singleEntryNum - step));
+      const effectiveGuard = sym.includes("XAU") ? guardVal : (base < 10 ? Math.min(guardVal, 0.0025) : guardVal);
+      let guardedSlNum = isSell ? (rawSlNum + effectiveGuard) : (rawSlNum - effectiveGuard);
+
+      // NEW FEATURE 3: DIRECTION SANITY CHECK (SL & TP1/TP2/TP3 ORDER ENFORCEMENT)
+      if (isBuy && guardedSlNum >= singleEntryNum) {
+        guardedSlNum = singleEntryNum - Math.max(step, Math.abs(guardedSlNum - singleEntryNum) || step);
+      } else if (isSell && guardedSlNum <= singleEntryNum) {
+        guardedSlNum = singleEntryNum + Math.max(step, Math.abs(singleEntryNum - guardedSlNum) || step);
+      }
+
+      const riskDist = Math.max(Math.abs(singleEntryNum - guardedSlNum), step * 0.35);
+
+      let tp1Num = normalizeAssetPrice(r.tp1, sym);
+      let tp2Num = normalizeAssetPrice(r.tp2, sym);
+      let tp3Num = normalizeAssetPrice(r.tp3, sym);
+
+      if (isBuy) {
+        if (isNaN(tp1Num) || tp1Num <= singleEntryNum) tp1Num = singleEntryNum + riskDist * 1.2;
+        if (isNaN(tp2Num) || tp2Num <= tp1Num) tp2Num = Math.max(tp1Num + riskDist * 0.8, singleEntryNum + riskDist * 2.0);
+        if (isNaN(tp3Num) || tp3Num <= tp2Num) tp3Num = Math.max(tp2Num + riskDist * 1.0, singleEntryNum + riskDist * 3.0);
+      } else if (isSell) {
+        if (isNaN(tp1Num) || tp1Num >= singleEntryNum) tp1Num = singleEntryNum - riskDist * 1.2;
+        if (isNaN(tp2Num) || tp2Num >= tp1Num) tp2Num = Math.min(tp1Num - riskDist * 0.8, singleEntryNum - riskDist * 2.0);
+        if (isNaN(tp3Num) || tp3Num >= tp2Num) tp3Num = Math.min(tp2Num - riskDist * 1.0, singleEntryNum - riskDist * 3.0);
+      } else {
+        if (isNaN(tp1Num)) tp1Num = singleEntryNum + riskDist * 1.2;
+        if (isNaN(tp2Num)) tp2Num = singleEntryNum + riskDist * 2.0;
+        if (isNaN(tp3Num)) tp3Num = singleEntryNum + riskDist * 3.0;
+      }
+
       r.entry = singleEntryNum.toFixed(decimals);
       r.map_entry = r.entry;
-
-      const rawSlNum = normalizeAssetPrice(r.sl, sym) || (isSell ? (singleEntryNum + step) : (singleEntryNum - step));
-      const effectiveGuard = sym.includes("XAU") ? guardVal : (base < 10 ? Math.min(guardVal, 0.0025) : guardVal);
-      const guardedSlNum = isSell ? (rawSlNum + effectiveGuard) : (rawSlNum - effectiveGuard);
       r.sl = guardedSlNum.toFixed(decimals);
+      r.tp1 = tp1Num.toFixed(decimals);
+      r.tp2 = tp2Num.toFixed(decimals);
+      r.tp3 = tp3Num.toFixed(decimals);
 
       if (effectiveGuard > 0) {
         const gLabel = decimals >= 4 ? `+${(effectiveGuard * 10000).toFixed(0)} pips guard` : `+$${effectiveGuard.toFixed(2)} wick guard`;
         r.sl_note = r.sl_note ? `${r.sl_note} (${gLabel})` : `Invalidation + ${gLabel}`;
       }
 
-      const riskDist = Math.max(Math.abs(singleEntryNum - guardedSlNum), step * 0.25);
-
-      const tp1Num = normalizeAssetPrice(r.tp1, sym) || (isSell ? (singleEntryNum - riskDist * 1.2) : (singleEntryNum + riskDist * 1.2));
-      const tp2Num = normalizeAssetPrice(r.tp2, sym) || (isSell ? (singleEntryNum - riskDist * 2.0) : (singleEntryNum + riskDist * 2.0));
-      const tp3Num = normalizeAssetPrice(r.tp3, sym) || (isSell ? (singleEntryNum - riskDist * 3.0) : (singleEntryNum + riskDist * 3.0));
-
-      r.tp1 = tp1Num.toFixed(decimals);
-      r.tp2 = tp2Num.toFixed(decimals);
-      r.tp3 = tp3Num.toFixed(decimals);
-
       const rr1Calc = (Math.abs(tp1Num - singleEntryNum) / riskDist).toFixed(2);
       const rr2Calc = (Math.abs(tp2Num - singleEntryNum) / riskDist).toFixed(2);
       const rr3Calc = (Math.abs(tp3Num - singleEntryNum) / riskDist).toFixed(2);
+
+      // NEW FEATURE 1 & 2 DEFAULTS: BULLISH vs BEARISH SCORE & ENTRY CONFIRMATION TRIGGER
+      let bullScore = parseInt(r.bullish_score, 10);
+      let bearScore = parseInt(r.bearish_score, 10);
+      if (isNaN(bullScore) && !isNaN(bearScore)) bullScore = 100 - bearScore;
+      if (isNaN(bearScore) && !isNaN(bullScore)) bearScore = 100 - bullScore;
+      if (isNaN(bullScore) || isNaN(bearScore) || bullScore < 0 || bearScore < 0 || (bullScore + bearScore) === 0) {
+        bullScore = isBuy ? 74 : (isSell ? 26 : 50);
+        bearScore = 100 - bullScore;
+      } else {
+        const sum = bullScore + bearScore;
+        bullScore = Math.round((bullScore / sum) * 100);
+        bearScore = 100 - bullScore;
+      }
+      r.bullish_score = bullScore;
+      r.bearish_score = bearScore;
+      if (!r.score_reason) {
+        r.score_reason = isSell
+          ? `Bearish (${bearScore}%) leads: price in Premium / Supply rejection & bearish structure shift.`
+          : (isBuy
+              ? `Bullish (${bullScore}%) leads: price in Discount / Demand reaction & bullish structure shift.`
+              : `Balanced (${bullScore}% vs ${bearScore}%): mid-range consolidation — wait for liquidity sweep.`);
+      }
+
+      if (!r.confirmation_trigger) {
+        r.confirmation_trigger = isSell
+          ? `Wait for price to sweep above ${r.entry} and close a bearish rejection candle / M5-M15 CHoCH back below before entering SELL.`
+          : (isBuy
+              ? `Wait for price to sweep below ${r.entry} and close a bullish rejection candle / M5-M15 CHoCH back above before entering BUY.`
+              : `Wait for a clean liquidity sweep of range extremes + M5/M15 CHoCH confirmation.`);
+      }
 
       r.key_res_major = toSinglePrice(r.key_res_major, base + step * 3.2);
       r.key_res_near = toSinglePrice(r.key_res_near, base + step * 1.4);
@@ -3003,6 +3328,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       document.getElementById("newsInput").value = "";
       document.getElementById("journalNoteInput").value = "";
       document.getElementById("notesInput").value = "";
+      updateLivePriceOriginBadge("est");
       syncAutoNewsSchedule(true);
       document.getElementById("statusLine").innerText = "Inputs reset & auto news schedule refreshed.";
       showToast("Inputs reset");
@@ -3270,6 +3596,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const symInp = document.getElementById("symbolInput");
       if (symInp) {
         symInp.addEventListener("change", () => {
+          updateQuickPriceButtonLabels();
           renderDedicatedLiveChart();
           refreshLiveGoldPriceBadge(false);
         });
@@ -3281,7 +3608,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
           const tabInp = document.getElementById("liveTabPriceInput");
           if (tabInp && tabInp.value !== mainPriceInp.value) {
             tabInp.value = mainPriceInp.value;
-            syncLivePriceFromTab(mainPriceInp.value);
+            syncLivePriceFromTab(mainPriceInp.value, true);
           }
         });
       }
@@ -3551,6 +3878,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       if (!closeRegisterModalIfValid()) return;
       document.getElementById("symbolInput").value = sym;
       document.getElementById("aiRightLabel").innerText = "Watching " + sym;
+      updateQuickPriceButtonLabels();
       renderDedicatedLiveChart();
       refreshLiveGoldPriceBadge(false);
       switchView("analyzer");
@@ -3833,7 +4161,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         `Mapping liquidity sweeps, Premium/Discount & 50% Equilibrium`,
         `Finding Order Blocks (OB), FVG/IVG, SELL & BUY single levels`,
         `Evaluating ${macroTf} vs ${selectedTF} confluence & ${sessInfo.label} / news`,
-        "Applying SL spread guard, setup grade & auto-saving signal"
+        "Applying SL spread guard, direction sanity check & auto-saving signal"
       ];
       let idx = 0;
       document.getElementById("progFill").style.width = "20%";
@@ -3857,9 +4185,9 @@ Deliver a balanced, full-spectrum deep SMC analysis covering ALL pillars equally
 2) Premium / Discount & Smart Money Zones (OB & FVG/IVG): Dealing range high/low, 50% equilibrium, Premium vs Discount positioning, Bullish/Bearish Order Blocks, and Fair Value Gaps / Imbalances / Inverse FVG.
 3) Dual Actionable Levels (SELL Level + BUY Level) & Key Levels: Provide BOTH the exact single SELL level (upper Supply / bearish OB-FVG) AND the exact single BUY level (lower Demand / bullish OB-FVG), plus Major/Near Resistance & Support, sweep risk notes & Pivot/round numbers (.00 / .50).
 4) Session & News Timing: How ${sessInfo.label} and any scheduled news affect momentum, fakeouts, and range expansion.
-5) Primary Trade Plan (Single Exact Prices): Choose the higher-probability direction ("BUY", "SELL", or "WAIT") objectively with NO default BUY bias, with ONE exact numeric price for entry, map_entry, sl, tp1, tp2, tp3.
+5) Primary Trade Plan (Single Exact Prices) + Directional Battle Score (bullish_score vs bearish_score) + Entry Confirmation Trigger (confirmation_trigger).
 
-SINGLE PRICE RULE: Every price field (current_price, sell_level, buy_level, pd_discount, pd_equilibrium, pd_premium, entry, map_entry, sl, tp1, tp2, tp3, key_res_major, key_res_near, key_pivot, key_sup_near, key_sup_major) MUST be a single clean number matching the chart's decimal format (e.g. "2652.25"), NEVER a range with a dash and NEVER "N/A".
+SINGLE PRICE & SANITY RULE: Every price field (current_price, sell_level, buy_level, pd_discount, pd_equilibrium, pd_premium, entry, map_entry, sl, tp1, tp2, tp3, key_res_major, key_res_near, key_pivot, key_sup_near, key_sup_major) MUST be a single clean number matching the chart's decimal format (e.g. "2652.25"), NEVER a range with a dash and NEVER "N/A". If direction is BUY: sl < entry < tp1 < tp2 < tp3. If direction is SELL: sl > entry > tp1 > tp2 > tp3.
 
 Symbol: ${sym}
 Entry Timeframe: ${selectedTF}
@@ -3874,6 +4202,10 @@ Language for all text fields: ${langNames[currentLang]}.
 Return ONLY valid JSON with double-quoted property names (no markdown, no comments, no trailing commas) matching this exact structure:
 {
   "direction": "BUY" or "SELL" or "WAIT",
+  "bullish_score": 50,
+  "bearish_score": 50,
+  "score_reason": "concise 1-sentence reason why Bullish or Bearish scored higher",
+  "confirmation_trigger": "exact candlestick/structure trigger to wait for at entry (e.g. sweep + rejection wick close back inside range or M5/M15 CHoCH)",
   "win_rate": "e.g. 72%",
   "current_price": "single numeric price e.g. 2652.40",
   "confidence": "e.g. 90/100",
@@ -3889,7 +4221,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "pd_note": "concise note on Premium/Discount 50% equilibrium & entry placement",
   "entry_headline": "1-2 line trade plan summary using the single entry price",
   "news_impact_badge": "short badge e.g. IMPACT: SESSION & NEWS GUARD",
-  "news_analysis": "session timing, volatility, news risk & market behavior analysis on ${sym}",
+  "news_analysis": "session timing, volatility, news risk & market behavior analysis on Gold/asset",
   "key_res_major": "single numeric major resistance price",
   "key_res_near": "single numeric near resistance price",
   "key_pivot": "single numeric key pivot / round level price",
@@ -3922,67 +4254,68 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "details": "Complete structured breakdown of all market elements: structure & swings, Premium/Discount, OB & FVG/IVG, Sell/Buy key levels, session/news & single-price trade levels"
 }`;
 
-      const imagesList = [entryImg];
-      if (htfImg) imagesList.push(htfImg);
+      const imagesToSend = [entryImg];
+      if (htfImg) imagesToSend.push(htfImg);
 
       try {
-        const proxyRes = await callWorkerProxy(prompt, imagesList);
-        clearInterval(timer);
-        document.getElementById("progFill").style.width = "100%";
-        document.getElementById("aiStepText").innerText = "Balanced SMC analysis ready (" + (proxyRes.provider || "Proxy") + ")";
-        document.getElementById("aiRightLabel").innerText = "Report ready";
-
+        const proxyRes = await callWorkerProxy(prompt, imagesToSend);
         const parsed = safeParseJson(proxyRes.text);
         const r = ensureNumericLevels(parsed, price, newsData, journalNote);
         const snapTime = formatGmt7Timestamp();
-        const gInfo = computeSetupGrade(r);
+
         lastReport = {
           ...r,
           id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
           sym, tf: selectedTF, macroTf, outcome: "OPEN",
-          grade: gInfo.grade,
           snapTime,
           time: new Date().toLocaleString()
         };
 
         const wasSaved = autoSaveGeneratedSignal(lastReport);
 
-        document.getElementById("statusLine").innerText = `Balanced Scan Done - ${r.direction} @ ${r.entry} (${gInfo.grade}) • Sell ${r.sell_level} / Buy ${r.buy_level}${wasSaved ? " • Auto-Saved!" : ""}.`;
+        document.getElementById("progFill").style.width = "100%";
+        document.getElementById("aiStepText").innerText = "Balanced SELL/BUY SMC scan complete.";
         document.getElementById("aiSummaryBox").innerText = r.summary;
+        document.getElementById("aiRightLabel").innerText = sym + " Complete";
+        document.getElementById("statusLine").innerText = `Balanced Scan Done • ${r.direction} @ ${r.entry} (Bull ${r.bullish_score}% vs Bear ${r.bearish_score}%)${wasSaved ? " • Auto-Saved!" : ""}.`;
 
-        const dirEl = document.getElementById("resDir");
-        dirEl.innerText = r.direction;
-        dirEl.className = "dir-badge " + (["BUY","SELL","WAIT"].includes(r.direction) ? r.direction : "WAIT");
+        document.getElementById("resDir").innerText = r.direction;
+        document.getElementById("resDir").className = "dir-badge " + (["BUY","SELL","WAIT"].includes(r.direction) ? r.direction : "WAIT");
+        document.getElementById("resType").innerText = r.order_type || "LIMIT";
 
+        const gradeInfo = computeSetupGrade(r);
         const gradeEl = document.getElementById("resGradeBadge");
         if (gradeEl) {
-          gradeEl.innerText = gInfo.grade;
-          gradeEl.className = "grade-badge " + (gInfo.caution ? "caution" : "");
+          gradeEl.innerText = gradeInfo.grade;
+          gradeEl.className = "grade-badge" + (gradeInfo.caution ? " caution" : "");
         }
 
         document.getElementById("resSym").innerText = sym;
         document.getElementById("resTf").innerText = selectedTF;
-        document.getElementById("resCurPrice").innerText = r.current_price || price || "";
+        document.getElementById("resCurPrice").innerText = r.current_price || price || "-";
         document.getElementById("resSnapTime").innerText = "● " + snapTime;
 
         const srcBadge = document.getElementById("resSourceBadge");
-        if (r.is_estimated) {
-          srcBadge.innerText = "ESTIMATED LEVEL";
-          srcBadge.className = "chip est";
-        } else {
-          srcBadge.innerText = "BALANCED SMC SCAN";
-          srcBadge.className = "chip live";
+        if (srcBadge) {
+          srcBadge.innerText = r.is_estimated ? "ESTIMATED LEVELS" : "CHART AXIS READ";
+          srcBadge.className = "chip " + (r.is_estimated ? "est" : "live");
         }
 
-        updateWinStats();
         document.getElementById("resConf").innerText = "CONFLUENCE " + (r.confluence_score || "88/100");
-        document.getElementById("resType").innerText = r.order_type || "LIMIT";
-        document.getElementById("resTfPair").innerText = hasHtf ? `HTF ${macroTf} + LTF ${selectedTF}` : `LTF ${selectedTF} (No HTF Img)`;
+        document.getElementById("resTfPair").innerText = (hasHtf ? "2-CHART " : "1-CHART ") + macroTf + " + " + selectedTF;
+
+        // Render SELL vs BUY Score Bar & Entry Confirmation Trigger
+        document.getElementById("resBullScoreLbl").innerText = `BULLISH ${r.bullish_score}%`;
+        document.getElementById("resBearScoreLbl").innerText = `BEARISH ${r.bearish_score}%`;
+        document.getElementById("resBullScoreBar").style.width = `${r.bullish_score}%`;
+        document.getElementById("resBearScoreBar").style.width = `${r.bearish_score}%`;
+        document.getElementById("resScoreReasonTxt").innerText = r.score_reason;
+        document.getElementById("resConfirmTriggerText").innerText = r.confirmation_trigger;
 
         document.getElementById("newsImpactBadge").innerText = r.news_impact_badge || "IMPACT: AUTO";
-        document.getElementById("resNewsAnalysis").innerText = r.news_analysis;
+        document.getElementById("resNewsAnalysis").innerText = r.news_analysis || "No major news risk reported.";
 
-        document.getElementById("goldKeyTitle").innerText = `${sym} SELL & BUY LEVELS (SINGLE EXACT)`;
+        document.getElementById("goldKeyTitle").innerText = `${sym} SELL & BUY KEY LEVELS (SINGLE PRICES)`;
         document.getElementById("goldPivotBadge").innerText = `PIVOT: ${r.key_pivot}`;
         document.getElementById("resSellLevel").innerText = r.sell_level;
         document.getElementById("resSellNote").innerText = r.sell_note;
@@ -4001,58 +4334,62 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         document.getElementById("glSupMajor").innerText = r.key_sup_major;
         document.getElementById("glNoteText").innerText = r.key_levels_note;
 
-        document.getElementById("smcSweep").innerText = r.liquidity_sweep || "Checking liquidity";
-        document.getElementById("smcShift").innerText = r.structure_shift || "Checking BOS/CHoCH";
-        document.getElementById("smcOB").innerText = r.order_block || "Checking Order Block";
-        document.getElementById("smcFVG").innerText = r.fvg_zone || "Checking FVG / IVG";
+        document.getElementById("resTrigTitle").innerText = "PRIMARY TRADE PLAN - LTF " + selectedTF;
+        document.getElementById("resEntryHeadline").innerText = r.entry_headline;
+        document.getElementById("resSL").innerText = r.sl;
+        document.getElementById("resSLNote").innerText = r.sl_note || "Invalidation + guard";
+        document.getElementById("resTP1").innerText = r.tp1;
+        document.getElementById("resRR1").innerText = r.rr1;
+        document.getElementById("resTP1Note").innerText = r.tp1_note;
+        document.getElementById("resTP2").innerText = r.tp2;
+        document.getElementById("resRR2").innerText = r.rr2;
+        document.getElementById("resTP2Note").innerText = r.tp2_note;
+        document.getElementById("resTP3").innerText = r.tp3;
+        document.getElementById("resRR3").innerText = r.rr3;
+        document.getElementById("resTP3Note").innerText = r.tp3_note;
+        document.getElementById("resValid").innerText = r.valid_rule || "LIMIT order - cancel if TP2 is reached first.";
+
+        const beTipEl = document.getElementById("resBreakevenTip");
+        if (beTipEl) {
+          beTipEl.innerText = `Smart BE Rule: When TP1 (${r.tp1}) hits, move SL from ${r.sl} to Breakeven (${r.entry}) to protect capital.`;
+        }
+
+        document.getElementById("smcSweep").innerText = r.liquidity_sweep || "Swing liquidity scan complete";
+        document.getElementById("smcShift").innerText = r.structure_shift || "BOS / CHoCH structure evaluated";
+        document.getElementById("smcOB").innerText = r.order_block || "Order Block mapped";
+        document.getElementById("smcFVG").innerText = r.fvg_zone || "FVG / Imbalance mapped";
 
         document.getElementById("resBiasTitle").innerText = `FULL MARKET BIAS - HTF ${macroTf} / LTF ${selectedTF}`;
         document.getElementById("resBiasText").innerText = r.macro_bias;
-        document.getElementById("resTrigTitle").innerText = `PRIMARY TRADE PLAN - LTF ${selectedTF}`;
-        document.getElementById("resEntryHeadline").innerText = r.entry_headline || `${r.direction} @ ${r.entry}`;
-        document.getElementById("resSL").innerText = r.sl;
-        if (r.sl_note) document.getElementById("resSLNote").innerText = r.sl_note;
-        document.getElementById("resTP1").innerText = r.tp1;
-        document.getElementById("resRR1").innerText = r.rr1 || "R:R 1:1.20";
-        if (r.tp1_note) document.getElementById("resTP1Note").innerText = r.tp1_note;
-        document.getElementById("resTP2").innerText = r.tp2;
-        document.getElementById("resRR2").innerText = r.rr2 || "R:R 1:2.00";
-        if (r.tp2_note) document.getElementById("resTP2Note").innerText = r.tp2_note;
-        document.getElementById("resTP3").innerText = r.tp3;
-        document.getElementById("resRR3").innerText = r.rr3 || "R:R 1:3.00";
-        if (r.tp3_note) document.getElementById("resTP3Note").innerText = r.tp3_note;
-
-        const beTip = document.getElementById("resBreakevenTip");
-        if (beTip) {
-          beTip.innerText = `Smart BE Rule: When TP1 (${r.tp1}) hits, move SL to Breakeven (${r.entry}) and trail toward TP2 (${r.tp2}) / TP3 (${r.tp3}).`;
-        }
 
         document.getElementById("mapSL").innerText = r.sl;
-        document.getElementById("mapEntry").innerText = r.map_entry || r.entry;
+        document.getElementById("mapEntry").innerText = r.entry;
         document.getElementById("mapTP1").innerText = r.tp1;
         document.getElementById("mapTP2").innerText = r.tp2;
         document.getElementById("mapTP3").innerText = r.tp3;
-        if (r.valid_rule) document.getElementById("resValid").innerText = r.valid_rule;
 
         document.getElementById("resWhyList").innerHTML = (r.why_bullets || []).map(x => `<li>${x}</li>`).join("");
-        document.getElementById("resActionNote").innerText = r.execution_note || "";
+        document.getElementById("resActionNote").innerText = r.execution_note;
 
-        const jBox = document.getElementById("resJournalDisplay");
-        if (r.journal_note) {
-          jBox.style.display = "block";
-          jBox.innerText = "Journal Note: " + r.journal_note;
-        } else {
-          jBox.style.display = "none";
-          jBox.innerText = "";
+        const jDisp = document.getElementById("resJournalDisplay");
+        if (jDisp) {
+          if (r.journal_note) {
+            jDisp.style.display = "block";
+            jDisp.innerText = "Journal Note: " + r.journal_note;
+          } else {
+            jDisp.style.display = "none";
+          }
         }
 
         document.getElementById("resDetailsText").innerText = r.details || r.summary;
         document.getElementById("resultCard").style.display = "block";
+        updateWinStats();
+        document.getElementById("resultCard").scrollIntoView({ behavior: "smooth" });
       } catch (err) {
-        clearInterval(timer);
-        document.getElementById("aiStepText").innerText = "Error: " + err.message;
-        showToast("Analysis error: " + err.message);
+        document.getElementById("statusLine").innerText = "Error: " + err.message;
+        document.getElementById("aiStepText").innerText = "Analysis failed — check Worker URL or image.";
       } finally {
+        clearInterval(timer);
         if (aiBox) aiBox.classList.remove("scanning");
         btn.disabled = false;
         btn.innerText = "BALANCED SCAN: STRUCTURE, SWEEP, BOS/CHoCH, P&D, OB, FVG & LEVELS";
@@ -4061,43 +4398,40 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
 
     function copyReport() {
       if (!lastReport) return;
-      const r = lastReport;
-      const txt = `${r.direction} ${r.sym} (${r.grade || "GRADE"}) (HTF ${r.macroTf} + LTF ${r.tf}) • ${r.snapTime || ""}\n${r.entry_headline || ""}\nPrimary Entry: ${r.entry}\nSL: ${r.sl}\nTP1: ${r.tp1} (${r.rr1 || ""})\nTP2: ${r.tp2} (${r.rr2 || ""})\nTP3: ${r.tp3} (${r.rr3 || ""})\n\nDUAL LEVELS:\n- SELL Level: ${r.sell_level || "-"}\n- BUY Level: ${r.buy_level || "-"}\n\nPREMIUM / DISCOUNT:\n- Zone: ${r.pd_zone_current || "-"} | 50% EQ: ${r.pd_equilibrium || "-"} (Disc ${r.pd_discount || "-"} / Prem ${r.pd_premium || "-"})\n\nKEY LEVELS (${r.sym}):\n- Major Res: ${r.key_res_major || "-"}\n- Near Res: ${r.key_res_near || "-"}\n- Pivot: ${r.key_pivot || "-"}\n- Near Sup: ${r.key_sup_near || "-"}\n- Major Sup: ${r.key_sup_major || "-"}\n\nSMC CONFLUENCE:\n- Sweep: ${r.liquidity_sweep || "-"}\n- Shift: ${r.structure_shift || "-"}\n- OB: ${r.order_block || "-"}\n- FVG: ${r.fvg_zone || "-"}\n\nNEWS & SESSION (${r.news_impact_badge || "AUTO"}):\n${r.news_analysis || "-"}\n\nFULL MARKET BIAS:\n${r.macro_bias}\n\nWHY:\n- ${(r.why_bullets||[]).join("\n- ")}\n\n${r.execution_note}${r.journal_note ? "\nJournal: " + r.journal_note : ""}`;
+      const g = computeSetupGrade(lastReport);
+      const txt = `${lastReport.sym} (${lastReport.macroTf}/${lastReport.tf}) ${lastReport.direction} [${g.grade}]\nScore: Bullish ${lastReport.bullish_score}% vs Bearish ${lastReport.bearish_score}%\nTrigger: ${lastReport.confirmation_trigger}\nSELL Level: ${lastReport.sell_level} | BUY Level: ${lastReport.buy_level}\n50% EQ: ${lastReport.pd_equilibrium} (${lastReport.pd_zone_current})\nNews/Session: ${lastReport.news_analysis}\nRes: ${lastReport.key_res_near} / ${lastReport.key_res_major}\nSup: ${lastReport.key_sup_near} / ${lastReport.key_sup_major}\nEntry: ${lastReport.entry}\nSL: ${lastReport.sl}\nTP1: ${lastReport.tp1}\nTP2: ${lastReport.tp2}\nTP3: ${lastReport.tp3}`;
       navigator.clipboard.writeText(txt);
       showToast("Copied trade plan");
     }
 
     function copyTelegramFormat() {
       if (!lastReport) return;
-      const r = lastReport;
-      const tgText = [
-        `⚡ *${r.sym}* | *${r.direction}* (${r.order_type || "LIMIT"}) • *${r.grade || "GRADE"}*`,
-        `🕒 ${r.snapTime || formatGmt7Timestamp()}`,
-        `📊 TF: HTF ${r.macroTf} + LTF ${r.tf} | Conf: ${r.confluence_score || r.confidence || "-"}`,
-        ``,
-        `🎯 Entry: \`${r.entry}\``,
-        `🛑 SL: \`${r.sl}\``,
-        `✅ TP1: \`${r.tp1}\` (${r.rr1 || ""})`,
-        `✅ TP2: \`${r.tp2}\` (${r.rr2 || ""})`,
-        `✅ TP3: \`${r.tp3}\` (${r.rr3 || ""})`,
-        ``,
-        `🔴 Sell Level: \`${r.sell_level || "-"}\` | 🟢 Buy Level: \`${r.buy_level || "-"}\``,
-        `⚖️ P/D: ${r.pd_zone_current || "-"} (50% EQ \`${r.pd_equilibrium || "-"}\`)`,
-        `🥇 Key Levels: Res ${r.key_res_near}/${r.key_res_major} • Sup ${r.key_sup_near}/${r.key_sup_major}`,
-        `📰 News (${r.news_impact_badge || "AUTO"}): ${r.news_analysis || "-"}`,
-        r.journal_note ? `📝 Note: ${r.journal_note}` : ``,
-        `By QIIQII168 (@qiiqii168)`
-      ].filter(Boolean).join("\n");
-      navigator.clipboard.writeText(tgText);
-      showToast("Copied Telegram format");
+      const g = computeSetupGrade(lastReport);
+      const emoji = lastReport.direction === "BUY" ? "🟢" : (lastReport.direction === "SELL" ? "🔴" : "🟡");
+      const msg = `${emoji} *${lastReport.sym} — ${lastReport.direction}* (${lastReport.macroTf}/${lastReport.tf}) • *${g.grade}*\n`
+        + `⚖️ Score: Bullish *${lastReport.bullish_score}%* vs Bearish *${lastReport.bearish_score}%*\n`
+        + `⚡ Trigger: *${lastReport.confirmation_trigger}*\n`
+        + `🎯 Entry: *${lastReport.entry}*\n`
+        + `🛑 SL: *${lastReport.sl}*\n`
+        + `✅ TP1: *${lastReport.tp1}* (${lastReport.rr1 || ""})\n`
+        + `✅ TP2: *${lastReport.tp2}* (${lastReport.rr2 || ""})\n`
+        + `✅ TP3: *${lastReport.tp3}* (${lastReport.rr3 || ""})\n`
+        + `📊 Sell Lvl: ${lastReport.sell_level} | Buy Lvl: ${lastReport.buy_level} | EQ: ${lastReport.pd_equilibrium}\n`
+        + `📰 ${lastReport.news_impact_badge || "Session Guard"}`;
+      navigator.clipboard.writeText(msg);
+      showToast("Copied Telegram signal");
     }
 
     function saveSignal() {
       if (!closeRegisterModalIfValid()) return;
       if (!lastReport) return;
-      const currentNote = (document.getElementById("journalNoteInput")?.value || "").trim();
-      const toSave = { ...lastReport, outcome: "OPEN", journal_note: currentNote || lastReport.journal_note || "" };
       const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
+      const toSave = {
+        ...lastReport,
+        id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        outcome: "OPEN",
+        journal_note: (document.getElementById("journalNoteInput")?.value || "").trim() || lastReport.journal_note || ""
+      };
       list.unshift(toSave);
       localStorage.setItem("saved_chart_signals", JSON.stringify(list.slice(0, 50)));
       renderSaved();
@@ -4106,16 +4440,17 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
     }
 
     function setSignalOutcomeById(id, outcome) {
-      if (!closeRegisterModalIfValid()) return;
       const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
-      const updated = list.map(item => item.id === id ? { ...item, outcome } : item);
-      localStorage.setItem("saved_chart_signals", JSON.stringify(updated));
-      renderSaved();
-      updateWinStats();
+      const idx = list.findIndex(item => item.id === id);
+      if (idx !== -1) {
+        list[idx].outcome = outcome;
+        localStorage.setItem("saved_chart_signals", JSON.stringify(list));
+        renderSaved();
+        updateWinStats();
+      }
     }
 
     function deleteSignalById(id) {
-      if (!closeRegisterModalIfValid()) return;
       const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
       const updated = list.filter(item => item.id !== id);
       localStorage.setItem("saved_chart_signals", JSON.stringify(updated));
@@ -4124,61 +4459,75 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       showToast("Deleted signal");
     }
 
+    function setSignalFilter(filterName) {
+      currentSignalFilter = filterName;
+      document.querySelectorAll("#signalFilterBar .filter-btn").forEach(b => b.classList.remove("active"));
+      const activeBtn = document.getElementById("filter-" + filterName);
+      if (activeBtn) activeBtn.classList.add("active");
+      renderSaved();
+    }
+
     function clearFilteredSignals() {
-      if (!closeRegisterModalIfValid()) return;
       const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
       if (!list.length) return;
       const remaining = currentSignalFilter === "ALL"
         ? []
-        : list.filter(s => (s.outcome || "OPEN") !== currentSignalFilter);
+        : list.filter(item => (item.outcome || "OPEN") !== currentSignalFilter);
       localStorage.setItem("saved_chart_signals", JSON.stringify(remaining));
       renderSaved();
       updateWinStats();
       showToast(`Cleared ${currentSignalFilter} signals`);
     }
 
-    function setSignalFilter(filterName) {
-      currentSignalFilter = filterName || "ALL";
-      document.querySelectorAll("#signalFilterBar .filter-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.id === "filter-" + currentSignalFilter);
-      });
-      renderSaved();
-    }
-
     function renderSaved() {
-      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
-      const filtered = list.filter(s => {
-        const oc = s.outcome || "OPEN";
-        if (currentSignalFilter === "ALL") return true;
-        return oc === currentSignalFilter;
-      });
+      const allList = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
+      const el = document.getElementById("savedList");
+      const filtered = currentSignalFilter === "ALL"
+        ? allList
+        : allList.filter(s => (s.outcome || "OPEN") === currentSignalFilter);
 
-      const box = document.getElementById("savedList");
       if (!filtered.length) {
-        box.innerHTML = `<div class="card"><p style="font-size:12px;color:var(--muted);">No signals in ${currentSignalFilter} filter.</p></div>`;
+        el.innerHTML = `<div class='card'><p style='font-size:12px;color:var(--muted)'>No ${currentSignalFilter === "ALL" ? "" : currentSignalFilter + " "}signals yet.</p></div>`;
         return;
       }
-      box.innerHTML = filtered.map(s => {
-        const oc = s.outcome || "OPEN";
+
+      el.innerHTML = filtered.map((s) => {
+        const st = s.outcome || "OPEN";
+        const g = computeSetupGrade(s);
+        const dirClass = ["BUY","SELL","WAIT"].includes(s.direction) ? s.direction : "WAIT";
+        const scoreLine = (s.bullish_score !== undefined && s.bearish_score !== undefined)
+          ? `<div style="font-size:10.5px;color:#7dd3fc;margin-top:4px;font-weight:700;">Bullish ${s.bullish_score}% vs Bearish ${s.bearish_score}%</div>`
+          : "";
+        const trigLine = s.confirmation_trigger
+          ? `<div style="font-size:10.5px;color:#a5f3fc;margin-top:4px;">⚡ ${s.confirmation_trigger}</div>`
+          : "";
         return `
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <strong>${s.direction} • ${s.sym} (${s.tf})${s.grade ? " • " + s.grade : ""}${s.autoSaved ? " • AUTO" : ""}</strong>
-              <span class="outcome-pill ${oc}">${oc}</span>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="dir-badge ${dirClass}">${s.direction}</span>
+              <span class="grade-badge ${g.caution ? "caution" : ""}">${g.grade}</span>
+              <strong>${s.sym} (${s.macroTf || "H4"}/${s.tf})</strong>
+              <span class="outcome-pill ${st}">${st}</span>
+              ${s.autoSaved ? `<span class="outcome-pill" style="color:#38bdf8;border-color:rgba(56,189,248,0.35);">AUTO</span>` : ``}
             </div>
-            <div style="font-size:12px;color:#cbd5e1;margin-bottom:6px;">Entry: ${s.entry} | SL: ${s.sl} | TP1: ${s.tp1} | TP2: ${s.tp2 || "-"}</div>
-            ${s.sell_level || s.buy_level ? `<div style="font-size:11px;color:var(--muted);margin-bottom:6px;">Sell: ${s.sell_level || "-"} • Buy: ${s.buy_level || "-"}</div>` : ""}
-            ${s.journal_note ? `<div style="font-size:11px;color:#7dd3fc;margin-bottom:6px;">Note: ${s.journal_note}</div>` : ""}
-            <div style="font-size:10px;color:var(--muted);margin-bottom:8px;">${s.snapTime || s.time || ""}</div>
-            <div class="btn-row" style="grid-template-columns:repeat(4,1fr);">
-              <button class="out-btn win" onclick="setSignalOutcomeById('${s.id}','WIN')">WIN</button>
-              <button class="out-btn lose" onclick="setSignalOutcomeById('${s.id}','LOSE')">LOSE</button>
-              <button class="out-btn accent" onclick="loadSavedSignalById('${s.id}')">Calc Lot</button>
-              <button class="out-btn" onclick="deleteSignalById('${s.id}')">Del</button>
-            </div>
+            <small style="color:var(--muted);font-size:10px;">${s.time}</small>
           </div>
-        `;
-      }).join("");
+          <div style="font-size:12px;color:#cbd5e1;line-height:1.5;">
+            Entry: <b>${s.entry}</b> | SL: <b style="color:#fb7185">${s.sl}</b> | TP1: <b style="color:#34d399">${s.tp1}</b> | TP2: <b style="color:#34d399">${s.tp2 || "-"}</b>
+          </div>
+          ${scoreLine}
+          ${trigLine}
+          ${s.sell_level && s.buy_level ? `<div style="font-size:11px;color:#fbbf24;margin-top:4px;">Sell Lvl: <b>${s.sell_level}</b> • Buy Lvl: <b>${s.buy_level}</b> • EQ: <b>${s.pd_equilibrium || "-"}</b></div>` : ""}
+          ${s.journal_note ? `<div style="font-size:11px;color:#93c5fd;margin-top:4px;">📝 ${s.journal_note}</div>` : ""}
+          <div class="btn-row" style="grid-template-columns:1fr 1fr 1fr 1fr;">
+            <button class="out-btn win" onclick="setSignalOutcomeById('${s.id}','WIN')">✓ WIN</button>
+            <button class="out-btn lose" onclick="setSignalOutcomeById('${s.id}','LOSE')">✕ LOSE</button>
+            <button class="out-btn accent" onclick="loadSavedSignalById('${s.id}')">Terminal</button>
+            <button class="out-btn" onclick="deleteSignalById('${s.id}')">Delete</button>
+          </div>
+        </div>
+      `}).join("");
     }
   </script>
 </body>
