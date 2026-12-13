@@ -110,6 +110,33 @@
     .page-title { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
     .page-sub { font-size: 13px; color: var(--muted); margin: 4px 0 14px; }
 
+    .toast-banner {
+      position: fixed;
+      top: calc(64px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 200;
+      background: rgba(11, 22, 31, 0.96);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      border-radius: 99px;
+      padding: 8px 14px;
+      font-size: 11.5px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.22s ease;
+      max-width: 92vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -170,6 +197,14 @@
       font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 99px;
       background: rgba(251, 191, 36, 0.14); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.4);
     }
+    .grade-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 99px;
+      background: rgba(52, 211, 153, 0.15); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.42);
+    }
+    .grade-badge.caution {
+      background: rgba(251, 191, 36, 0.15); color: #fbbf24; border-color: rgba(251, 191, 36, 0.42);
+    }
     .news-badge {
       display: inline-flex; align-items: center; gap: 5px;
       font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 99px;
@@ -219,6 +254,11 @@
       margin-top: 8px; padding: 9px 10px; border-radius: 10px;
       background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25);
       font-size: 11.5px; line-height: 1.45; color: #bae6fd;
+    }
+    .be-callout {
+      margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+      background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.35);
+      font-size: 11px; line-height: 1.45; color: #a7f3d0; font-weight: 700;
     }
 
     .color-studio-box {
@@ -794,6 +834,8 @@
 </head>
 <body>
 
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
   <div class="topbar">
     <div class="brand">
       <span class="hamburger" onclick="switchView('more')">☰</span>
@@ -1034,7 +1076,7 @@
 
       <div class="card">
         <div class="sec-row">
-          <span class="sec-label">DEEP SMC SCAN • AUTO-SAVE & ALERTS</span>
+          <span class="sec-label">THE BEST SMC SCAN • AUTO-SAVE & ALERTS</span>
           <div style="display:flex;gap:6px;align-items:center;">
             <label style="display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;color:#34d399;cursor:pointer;">
               <input type="checkbox" id="autoSaveSignalChk" checked onchange="saveAutoSavePref()" style="width:auto;" />
@@ -1120,7 +1162,7 @@
           </div>
           <div>
             <span class="field-label">STRICT ALERT CONDITION</span>
-            <select id="alertConditionSelect">
+            <select id="alertConditionSelect" onchange="updateAlertConditionLabel()">
               <option value="ANY_TP_SL" selected>TP1/TP2/TP3 or SL Hit</option>
               <option value="TP2_OR_SL">TP2 Main Target or SL Hit</option>
               <option value="SWEEP_BOS_ONLY">High-Conf (>=85) Alert Only</option>
@@ -1156,8 +1198,8 @@
         <span class="field-label">NOTES FOR THE AI (OPTIONAL)</span>
         <textarea id="notesInput" rows="2" placeholder="Example: Full scan of swings, Premium/Discount, Sweep, BOS/CHoCH, OB, FVG/IVG & Buy/Sell levels"></textarea>
 
-        <button class="gen-btn" id="genBtn" onclick="runAnalysis()">DEEP SCAN: STRUCTURE, SWEEP, BOS/CHoCH, P&D, OB, FVG & LEVELS</button>
-        <div class="status-line" id="statusLine">Ready — Deep SMC Scan, Auto-Save Signal, TP/SL Alert & Clear Win Rate active.</div>
+        <button class="gen-btn" id="genBtn" onclick="runAnalysis()">THE BEST SCAN: STRUCTURE, SWEEP, BOS/CHoCH, P&D, OB, FVG & LEVELS</button>
+        <div class="status-line" id="statusLine">Ready — The Best SMC Scan, Grade A+/A/B, Auto-Save Signal, TP/SL Alert & Clear Win Rate active.</div>
 
         <div class="ai-box" id="aiBoxCard">
           <div class="sec-row" style="margin-bottom:8px;">
@@ -1185,7 +1227,7 @@
           </div>
 
           <div class="ai-top">
-            <span>DEEP SMC SCAN • AUTO-SAVE + SL/TP ALERT</span>
+            <span>THE BEST SMC SCAN • GRADE + AUTO-SAVE + SL/TP ALERT</span>
             <span id="aiRightLabel">Watching XAUUSD</span>
           </div>
           <div class="robot-stage">
@@ -1237,11 +1279,11 @@
             </svg>
           </div>
           <div class="progress-track"><div class="progress-fill" id="progFill" style="width:100%;"></div></div>
-          <div class="ai-step-text" id="aiStepText">Deep SMC Scan Engine ready: Liquidity Sweep, BOS/CHoCH, Premium/Discount, OB, FVG/IVG & Buy/Sell Levels...</div>
+          <div class="ai-step-text" id="aiStepText">The Best SMC Scan Engine ready: Liquidity Sweep, BOS/CHoCH, Premium/Discount, OB, FVG/IVG & Buy/Sell Levels...</div>
           <div class="ai-summary-box" id="aiSummaryBox">
-            Upload Entry + HTF chart screenshots above and tap <strong>DEEP SCAN: STRUCTURE, SWEEP, BOS/CHoCH, P&D, OB, FVG & LEVELS</strong> for a complete market report, separate SELL & BUY levels, and single exact Entry/SL/TP prices.
+            Upload Entry + HTF chart screenshots above and tap <strong>THE BEST SCAN: STRUCTURE, SWEEP, BOS/CHoCH, P&D, OB, FVG & LEVELS</strong> for a complete market report, separate SELL & BUY levels, setup grade, and single exact Entry/SL/TP prices.
           </div>
-          <div class="ai-foot">Deep SMC scan + Auto-Save + TP/SL Alert. Not financial advice.</div>
+          <div class="ai-foot">The Best SMC scan + Setup Grade + Auto-Save + TP/SL Alert. Not financial advice.</div>
         </div>
       </div>
 
@@ -1250,6 +1292,7 @@
           <div class="sig-left">
             <span class="dir-badge SELL" id="resDir">SELL</span>
             <span class="tf-chip" id="resType">LIMIT</span>
+            <span class="grade-badge" id="resGradeBadge">GRADE A</span>
             <strong style="font-size:16px;" id="resSym">XAUUSD</strong>
             <span class="tf-chip" id="resTf">M15</span>
           </div>
@@ -1259,7 +1302,7 @@
         <div class="snap-pill" id="resSnapTime">● Price when the read was made · GMT+7</div>
 
         <div class="meta-chips">
-          <span class="chip live" id="resSourceBadge">DEEP SMC SCAN</span>
+          <span class="chip live" id="resSourceBadge">THE BEST SMC SCAN</span>
           <span class="chip winrate" id="resWinRate">WIN RATE 0%</span>
           <span class="chip" id="resConf">CONFLUENCE 88/100</span>
           <span class="chip tag" id="resTfPair">HTF H4 + LTF M15</span>
@@ -1307,19 +1350,19 @@
 
           <div class="gold-level-list" id="goldKeyLevelsList">
             <div class="gold-lvl-item">
-              <div><strong>Major Resistance / Supply</strong><small>Upper liquidity & heavy sell floor</small></div>
+              <div><strong>Major Resistance / Supply + Sweep Risk</strong><small id="glResMajorSub">Upper liquidity pool & sell wall</small></div>
               <span class="gold-price-tag res" id="glResMajor">-</span>
             </div>
             <div class="gold-lvl-item">
-              <div><strong>Near Resistance / Swing High</strong><small>Immediate upper swing / breakout</small></div>
+              <div><strong>Near Resistance / Swing High</strong><small id="glResNearSub">Immediate upper swing / breakout sweep</small></div>
               <span class="gold-price-tag res" id="glResNear">-</span>
             </div>
             <div class="gold-lvl-item">
-              <div><strong>Near Support / Swing Low</strong><small>Immediate lower swing / reaction</small></div>
+              <div><strong>Near Support / Swing Low</strong><small id="glSupNearSub">Immediate lower swing / liquidity sweep</small></div>
               <span class="gold-price-tag sup" id="glSupNear">-</span>
             </div>
             <div class="gold-lvl-item">
-              <div><strong>Major Support / Demand</strong><small>Lower liquidity & heavy buy floor</small></div>
+              <div><strong>Major Support / Demand + Sweep Risk</strong><small id="glSupMajorSub">Lower liquidity pool & buy floor</small></div>
               <span class="gold-price-tag sup" id="glSupMajor">-</span>
             </div>
           </div>
@@ -1354,6 +1397,10 @@
               <div class="rr-tag" id="resRR3">R:R 1:3.00</div>
               <span id="resTP3Note">Extended liquidity target</span>
             </div>
+          </div>
+
+          <div class="be-callout" id="resBreakevenTip">
+            Smart BE Rule: When TP1 is reached, move SL to Breakeven (Entry) and lock partial profit.
           </div>
 
           <div class="rule-callout" id="resValid">
@@ -1422,7 +1469,7 @@
         <div style="min-width:0;">
           <div class="page-title" style="font-size:20px;">Live Chart</div>
           <div style="font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="liveGoldFeedStatus">
-            XAUUSD (H4 + M15) • Select M5-H4 & Deep Scan
+            XAUUSD (H4 + M15) • Select M5-H4 & The Best Scan
           </div>
         </div>
 
@@ -1486,7 +1533,7 @@
       </div>
 
       <div class="status-line" id="liveChartStatusLine" style="margin-top:8px;">
-        រើស Entry TF (M5–H4) & Macro HTF ខាងលើ រួចចុច ⚡ FULL LIVE SCAN — Deep SMC Scan, Auto-Save & SL/TP Alert កំពុងដំណើរការ។
+        រើស Entry TF (M5–H4) & Macro HTF ខាងលើ រួចចុច ⚡ FULL LIVE SCAN — The Best SMC Scan, Auto-Save & SL/TP Alert កំពុងដំណើរការ។
       </div>
 
       <div id="liveChartInlineResult" class="card" style="display:none;margin-top:12px;"></div>
@@ -1519,7 +1566,7 @@
   <div id="view-more" class="view">
     <div class="container">
       <div class="page-title">Setting</div>
-      <div class="page-sub">Creator info, Telegram supporter, and trader account.</div>
+      <div class="page-sub">Creator info, Telegram supporter, backup & trader account.</div>
 
       <div class="creator-card">
         <span class="neon-pill" style="margin-bottom:10px;display:inline-block;">CREATOR & TELEGRAM SUPPORTER</span>
@@ -1535,6 +1582,16 @@
           <a class="tg-link-btn" href="https://t.me/qiiqii168" target="_blank" rel="noopener">✈ Chat @qiiqii168</a>
           <button class="out-btn" onclick="copySupporterHandle()">Copy @qiiqii168</button>
         </div>
+      </div>
+
+      <div class="card">
+        <span class="sec-label">SIGNALS BACKUP & RESTORE (JSON)</span>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Export or import your saved signals and Win/Loss history anytime.</p>
+        <div class="btn-row-2">
+          <button class="out-btn accent" onclick="exportSignalsJson()">Export JSON</button>
+          <button class="out-btn" onclick="document.getElementById('importSignalsFile').click()">Import JSON</button>
+        </div>
+        <input type="file" id="importSignalsFile" accept=".json,application/json" hidden onchange="importSignalsJson(event)" />
       </div>
 
       <div class="card">
@@ -1585,6 +1642,7 @@
     const ACCOUNTS_REGISTRY_KEY = "chart_accounts_registry_v1";
     const PANEL_THEME_KEY = "chart_panel_theme_v1";
     const AUTO_SAVE_PREF_KEY = "chart_auto_save_signal_v1";
+    const ALERT_COOLDOWN_MS = 120000;
     const SEED_TAKEN_USERNAMES = [
       "qiixiiqq", "qiiqii168", "admin", "administrator", "root", "owner",
       "trader", "pro", "vip", "guest", "test", "demo", "xauusd", "btcusd"
@@ -1602,6 +1660,72 @@
     let liveGoldSyncTimer = null;
     let isLiveChartExpanded = false;
     let lastAutoSavedSignature = "";
+    let toastTimer = null;
+    const recentAlertMap = new Map();
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      if (!el) return;
+      el.innerText = msg;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("show");
+      }, 2400);
+    }
+
+    function updateAlertConditionLabel() {
+      const txt = document.getElementById("watcherStatusText");
+      if (!txt || !watcherTimer) return;
+      txt.innerText = `Watcher: ON (${getAlertConditionValue()}) — Checking OPEN signals every 20s.`;
+    }
+
+    function computeSetupGrade(r) {
+      const rawScore = parseNum(r.confluence_score || r.confidence) || 80;
+      const clamped = Math.max(40, Math.min(99, Math.round(rawScore)));
+      if (r.direction === "WAIT") return { grade: "NO-TRADE", score: clamped, caution: true };
+      if (clamped >= 90) return { grade: "GRADE A+", score: clamped, caution: false };
+      if (clamped >= 82) return { grade: "GRADE A", score: clamped, caution: false };
+      if (clamped >= 72) return { grade: "GRADE B", score: clamped, caution: true };
+      return { grade: "CAUTION", score: clamped, caution: true };
+    }
+
+    function exportSignalsJson() {
+      if (!closeRegisterModalIfValid()) return;
+      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
+      const blob = new Blob([JSON.stringify(list, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `chart-analyzer-signals-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${list.length} signal(s)`);
+    }
+
+    function importSignalsJson(e) {
+      if (!closeRegisterModalIfValid()) return;
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (!Array.isArray(imported)) throw new Error("Invalid format");
+          const current = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
+          const merged = [...imported, ...current].slice(0, 80);
+          localStorage.setItem("saved_chart_signals", JSON.stringify(merged));
+          renderSaved();
+          updateWinStats();
+          showToast(`Imported ${imported.length} signal(s)`);
+        } catch (_) {
+          showToast("Invalid JSON backup file");
+        } finally {
+          e.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    }
 
     function getSessionFilterValue() {
       return document.getElementById("sessionFilterSelect")?.value || "ALL";
@@ -1632,7 +1756,7 @@
 
     function buildDeepScanDirective(sym, macroTf, tf, price, newsData, notes, isLive) {
       const sessionFilter = getSessionFilterValue();
-      return `DEEP SMC & PRECISION SCAN DIRECTIVE (${isLive ? "FULL LIVE" : "DEEP SCREENSHOT"}):
+      return `THE BEST SMC & PRECISION SCAN DIRECTIVE (${isLive ? "FULL LIVE" : "DEEP SCREENSHOT"}):
 - Analyze ${sym} with deep institutional SMC precision across Macro HTF ${macroTf} and Entry LTF ${tf} (Anchor Price: ${price || "auto-detect"}).
 - Session Filter Preference: ${sessionFilter}.
 - Explicitly inspect and articulate:
@@ -1640,7 +1764,7 @@
   2) Structural Shift (BOS vs CHoCH, internal vs external structure, and current directional momentum).
   3) Premium / Discount & 50% Equilibrium (identify dealing range high/low, 50% EQ midpoint, whether price/entry is in Premium [>50%] or Discount [<50%]).
   4) Order Blocks (OB) & Fair Value Gaps / Inverse FVG (FVG / IVG imbalance & mitigation zones).
-  5) Dual Key Levels (exact single SELL supply/resistance price & exact single BUY demand/support price, plus Major/Near S&R and Pivot).
+  5) Dual Key Levels & Liquidity Pools (exact single SELL supply/resistance price & exact single BUY demand/support price, plus Major/Near S&R, sweep risk & Pivot).
   6) Session & News Guard (${newsData || "session & schedule check"}) and execution notes (${notes || "high-confluence scan"}).
 - Compute exact R:R ratios (rr1, rr2, rr3) from the real distance between entry, sl, tp1, tp2, and tp3.`;
     }
@@ -2101,6 +2225,7 @@
       if (!box) return;
 
       const dirClass = ["BUY", "SELL", "WAIT"].includes(r.direction) ? r.direction : "WAIT";
+      const gInfo = computeSetupGrade(r);
       const drawnList = [
         `Sell Level: <strong>${r.sell_level}</strong> (${r.sell_note})`,
         `Buy Level: <strong>${r.buy_level}</strong> (${r.buy_note})`,
@@ -2121,6 +2246,7 @@
         <div class="sig-top">
           <div class="sig-left">
             <span class="dir-badge ${dirClass}">${r.direction}</span>
+            <span class="grade-badge ${gInfo.caution ? "caution" : ""}">${gInfo.grade}</span>
             <strong style="font-size:15px;">${sym}</strong>
             <span class="tf-chip" onclick="cycleLiveTfPair()" title="Tap to switch M5-H4">${macroTf} + ${tf} ▾</span>
             <span class="tf-chip">${r.confluence_score || "88/100"}</span>
@@ -2130,7 +2256,7 @@
         </div>
 
         <div style="font-size:11px;color:var(--muted);margin-bottom:10px;">
-          ● ${r.snapTime || formatGmt7Timestamp()} • ${sourceLabel} • Deep SMC Scan • Stayed on Live Chart
+          ● ${r.snapTime || formatGmt7Timestamp()} • ${sourceLabel} • The Best SMC Scan • Stayed on Live Chart
         </div>
 
         <div class="dual-zone-grid">
@@ -2214,10 +2340,10 @@
       const btn = document.getElementById("analyzeLiveGoldFullBtn");
       const liveStatus = document.getElementById("liveChartStatusLine");
       if (btn) { btn.disabled = true; btn.innerHTML = "<span>⏳</span><span>DEEP SCANNING...</span>"; }
-      if (liveStatus) liveStatus.innerText = `Deep SMC scanning ${sym} (${macroTf} + ${tf}) @ ${priceDisplay}...`;
+      if (liveStatus) liveStatus.innerText = `The Best SMC scanning ${sym} (${macroTf} + ${tf}) @ ${priceDisplay}...`;
 
       try {
-        const prompt = `You are a thorough institutional Gold (XAUUSD) and multi-asset SMC market analyst performing a DEEP live-chart scan on ${sym} (Entry TF: ${tf}, Macro HTF: ${macroTf}).
+        const prompt = `You are a thorough institutional Gold (XAUUSD) and multi-asset SMC market analyst performing THE BEST live-chart scan on ${sym} (Entry TF: ${tf}, Macro HTF: ${macroTf}).
 Current GMT+7 Clock: ${clockNow}
 Trading Session: ${sessInfo.label} (${sessInfo.risk})
 Anchor Price Input / Feed: ${price ? price : "None provided — scan live chart structure & estimate realistic current market levels for " + sym}
@@ -2230,7 +2356,7 @@ IMPORTANT SCALE RULE:
 Deliver a complete, balanced deep SMC analysis covering:
 1) Overall Market Structure & Swings: Trend direction, Swing Highs & Swing Lows, liquidity sweeps, and BOS / CHoCH on ${macroTf} + ${tf}.
 2) Smart Money Zones (OB, FVG/IVG & Premium/Discount): Bullish/Bearish Order Blocks, Fair Value Gaps / Imbalances / Inverse FVG, dealing range high/low, 50% equilibrium, and Premium/Discount positioning.
-3) Dual Actionable Levels (SELL Level + BUY Level) & Key Levels: Exact single SELL level (upper Supply / bearish OB-FVG) AND exact single BUY level (lower Demand / bullish OB-FVG), plus Major/Near Resistance & Support and Pivot.
+3) Dual Actionable Levels (SELL Level + BUY Level) & Key Levels: Exact single SELL level (upper Supply / bearish OB-FVG) AND exact single BUY level (lower Demand / bullish OB-FVG), plus Major/Near Resistance & Support, sweep risk notes & Pivot.
 4) Session & News Timing: How ${sessInfo.label} and any scheduled news affect momentum, fakeouts, and range expansion.
 5) Primary Trade Plan (Single Exact Prices): Clear direction ("BUY", "SELL", or "WAIT") with ONE exact numeric price for entry, map_entry, sl, tp1, tp2, tp3.
 
@@ -2310,13 +2436,13 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         const wasSaved = autoSaveGeneratedSignal(lastReport);
 
         document.getElementById("aiSummaryBox").innerText = r.summary;
-        document.getElementById("statusLine").innerText = `Deep Scan Done (${macroTf} + ${tf}) @ ${r.current_price} (${r.direction} @ ${r.entry}, ${r.confluence_score || "88/100"})${wasSaved ? " • Auto-Saved!" : ""}.`;
-        if (liveStatus) liveStatus.innerText = `Deep Scan Done (${macroTf} + ${tf}) — ${r.direction} @ ${r.entry}${wasSaved ? " • Auto-Saved to Signals" : ""}.`;
+        document.getElementById("statusLine").innerText = `The Best Scan Done (${macroTf} + ${tf}) @ ${r.current_price} (${r.direction} @ ${r.entry}, ${r.confluence_score || "88/100"})${wasSaved ? " • Auto-Saved!" : ""}.`;
+        if (liveStatus) liveStatus.innerText = `The Best Scan Done (${macroTf} + ${tf}) — ${r.direction} @ ${r.entry}${wasSaved ? " • Auto-Saved to Signals" : ""}.`;
 
         renderLiveChartInlineResult(r, sym, tf, macroTf, r.current_price, price ? liveInfo.source : "Line Graph Deep Scan", wasSaved);
       } catch (err) {
         if (liveStatus) liveStatus.innerText = "Error: " + err.message;
-        alert("Live analysis error: " + err.message);
+        showToast("Live scan error: " + err.message);
       } finally {
         if (btn) { btn.disabled = false; btn.innerHTML = "<span>⚡</span><span>FULL LIVE SCAN</span>"; }
       }
@@ -2463,6 +2589,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       applyOwnerVisibility(activeAcc);
       closeRegisterModalIfValid();
       switchView("analyzer");
+      showToast("Logged in as " + activeAcc.username);
     }
 
     function completeForgotPassword() {
@@ -2499,7 +2626,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       refreshAccountUI(updatedAcc);
       updatePasswordMeter(updatedAcc.password);
       applyOwnerVisibility(updatedAcc);
-      alert("ដូរ Password ថ្មីជោគជ័យសម្រាប់ Username: " + updatedAcc.username);
+      showToast("Password reset for " + updatedAcc.username);
       closeRegisterModalIfValid();
       switchView("analyzer");
     }
@@ -2546,6 +2673,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
 
     function resetPanelColors() {
       applyPanelPreset("slate");
+      showToast("Panel color reset to Dark Slate");
     }
 
     function loadSavedPanelColors() {
@@ -2801,7 +2929,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       if (!r.buy_note) r.buy_note = `Buy/Demand bounce level on ${sym}`;
 
       if (!r.key_levels_note) {
-        r.key_levels_note = `Deep SMC scan on ${sym} (${aiReadCurrent ? "chart axis read" : "anchor price"} ${r.current_price}): Sell level ${r.sell_level} (Res ${r.key_res_near}/${r.key_res_major}), 50% EQ ${r.pd_equilibrium}, Buy level ${r.buy_level} (Sup ${r.key_sup_near}/${r.key_sup_major}).`;
+        r.key_levels_note = `The Best SMC scan on ${sym} (${aiReadCurrent ? "chart axis read" : "anchor price"} ${r.current_price}): Sell level ${r.sell_level} (Res ${r.key_res_near}/${r.key_res_major}), 50% EQ ${r.pd_equilibrium}, Buy level ${r.buy_level} (Sup ${r.key_sup_near}/${r.key_sup_major}).`;
       }
 
       const sess = getTradingSessionInfo();
@@ -2871,6 +2999,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       document.getElementById("notesInput").value = "";
       syncAutoNewsSchedule(true);
       document.getElementById("statusLine").innerText = "Inputs reset & auto news schedule refreshed.";
+      showToast("Inputs reset");
     }
 
     function getTakenUsernames() {
@@ -2960,7 +3089,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
 
     function copySupporterHandle() {
       navigator.clipboard.writeText("@qiiqii168");
-      alert("Copied @qiiqii168");
+      showToast("Copied @qiiqii168");
     }
 
     function getEffectiveTdKey() {
@@ -3077,11 +3206,11 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
     function completeRegister() {
       ensureSeedOwnerInRegistry();
       const uname = document.getElementById("regUsername").value.trim();
-      if (!uname || uname.length < 2) return alert("សូមបញ្ចូល Username យ៉ាងតិច ២ តួអក្សរ។");
-      if (updateDuplicateUsernameUI(uname)) return alert("username is already");
+      if (!uname || uname.length < 2) return showToast("Enter a username (2+ chars)");
+      if (updateDuplicateUsernameUI(uname)) return showToast("username is already");
       const pwd = document.getElementById("regPassword").value;
       if (!checkPasswordPolicy(pwd).valid) {
-        return alert("Password ត្រូវមានយ៉ាងតិច ៦ តួអក្សរ មានទាំងអក្សរ (A-Z / a-z) និងលេខ (0-9)។");
+        return showToast("Password: 6+ chars, letter & number");
       }
 
       const acc = {
@@ -3098,6 +3227,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       applyOwnerVisibility(savedAcc);
       closeRegisterModalIfValid();
       switchView("analyzer");
+      showToast("Registered & unlocked!");
     }
 
     function clearAccount() {
@@ -3198,6 +3328,11 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
     }
 
     function sendAlert(title, body, meta = {}) {
+      const cooldownKey = `${meta.id || title}|${body}`;
+      const lastFired = recentAlertMap.get(cooldownKey) || 0;
+      if (Date.now() - lastFired < ALERT_COOLDOWN_MS) return;
+      recentAlertMap.set(cooldownKey, Date.now());
+
       playAlertSound();
       if ("Notification" in window && Notification.permission === "granted") {
         try {
@@ -3218,14 +3353,14 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         tp3: meta.tp3 || "",
         message: `*${title}*\n${body}`
       });
-      alert(title + "\n" + body);
+      showToast(`${title}: ${body}`);
     }
 
     async function requestNotifPermission() {
       if (!closeRegisterModalIfValid()) return;
-      if (!("Notification" in window)) return alert("Browser does not support notifications.");
+      if (!("Notification" in window)) return showToast("Notifications not supported");
       const perm = await Notification.requestPermission();
-      alert("Notification permission: " + perm);
+      showToast("Notification permission: " + perm);
     }
 
     function startWatcherLoop(silent = false) {
@@ -3245,9 +3380,11 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         watcherTimer = null;
         document.getElementById("toggleWatcherBtn").innerText = "Start Watcher";
         document.getElementById("watcherStatusText").innerText = "Watcher: OFF — Tap Start Watcher to monitor TP1/TP2/TP3/SL hits.";
+        showToast("Watcher stopped");
         return;
       }
       startWatcherLoop(false);
+      showToast("Watcher started");
     }
 
     function parseNum(v) {
@@ -3305,6 +3442,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
           setSignalOutcomeById(trade.id, hit.outcome);
           triggeredCount++;
           sendAlert(`${hit.outcome} ALERT: ${trade.direction} ${trade.sym}`, hit.msg, {
+            id: trade.id,
             outcome: hit.outcome,
             direction: trade.direction,
             sym: trade.sym,
@@ -3325,7 +3463,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
       const openTrades = list.filter(s => !s.outcome || s.outcome === "OPEN");
       if (!openTrades.length) {
-        if (!silent) alert("No OPEN signals to check right now.");
+        if (!silent) showToast("No OPEN signals to check");
         return 0;
       }
 
@@ -3342,9 +3480,9 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       }
 
       if (!silent && totalHits === 0) {
-        alert(checkedAny
-          ? `Checked ${openTrades.length} OPEN signal(s) — no SL or TP hit yet.`
-          : "No live price feed available for OPEN signals. Enter current price in Price Input or Live Chart to test.");
+        showToast(checkedAny
+          ? `Checked ${openTrades.length} OPEN signal(s) — no hit yet`
+          : "Enter price in Price Input or Live Chart to check");
       }
       return totalHits;
     }
@@ -3467,6 +3605,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
 
       calcTerminal();
       switchView("terminal");
+      showToast("Loaded into Terminal");
     }
 
     function loadSavedSignalById(id) {
@@ -3476,7 +3615,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
     }
 
     function sendSignalToTerminal() {
-      if (!lastReport) return alert("No active signal to load.");
+      if (!lastReport) return showToast("No active signal to load");
       loadSignalDataToTerminal(lastReport);
     }
 
@@ -3523,7 +3662,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const rr = document.getElementById("outRR").innerText;
       const txt = `${sym} Order Plan\nEntry: ${entry}\nSL: ${sl}\nTP1: ${tp1}\nLot: ${lot} (Risk: ${risk} • ${rr})`;
       navigator.clipboard.writeText(txt);
-      alert("Copied order plan!");
+      showToast("Copied order plan");
     }
 
     function saveTerminalToSignals() {
@@ -3532,7 +3671,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const entry = parseFloat(document.getElementById("termEntry").value);
       const sl = parseFloat(document.getElementById("termSL").value);
       const tp1 = parseFloat(document.getElementById("termTP1").value);
-      if (isNaN(entry) || isNaN(sl)) return alert("Please enter Entry and Stop Loss first.");
+      if (isNaN(entry) || isNaN(sl)) return showToast("Enter Entry & SL first");
       const dir = entry > sl ? "BUY" : "SELL";
       const item = {
         id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
@@ -3548,7 +3687,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       localStorage.setItem("saved_chart_signals", JSON.stringify(list.slice(0, 50)));
       renderSaved();
       updateWinStats();
-      alert("Saved to Live Signals!");
+      showToast("Saved to Signals");
     }
 
     function pickTF(btn, tf) {
@@ -3606,7 +3745,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
 
     function saveKeys() {
       if (!closeRegisterModalIfValid()) return;
-      if (!isOwnerUser(getSavedAccount())) return alert("Only Owner (QiiXiiqq) can update settings.");
+      if (!isOwnerUser(getSavedAccount())) return showToast("Owner only");
       const wUrl = document.getElementById("workerProxyUrlInput").value.trim().replace(/\/+$/, "");
       const tdKey = document.getElementById("tdApiKey").value.trim();
       localStorage.setItem("chart_worker_url", wUrl);
@@ -3614,7 +3753,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       SHARED_TD_KEY = tdKey;
       syncAutoNewsSchedule(true);
       refreshLiveGoldPriceBadge(false);
-      alert("Saved Worker URL, Auto News & Live Price config!");
+      showToast("Saved Worker & Live config");
       switchView("analyzer");
     }
 
@@ -3660,7 +3799,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
 
     async function runAnalysis() {
       if (!closeRegisterModalIfValid()) return;
-      if (!entryImg) return alert("Please upload the Entry Chart Screenshot first.");
+      if (!entryImg) return showToast("Upload Entry Chart screenshot first");
 
       await syncAutoNewsSchedule(false);
 
@@ -3676,10 +3815,10 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const btn = document.getElementById("genBtn");
       const aiBox = document.getElementById("aiBoxCard");
       btn.disabled = true;
-      btn.innerText = "DEEP SCAN: STRUCTURE, SWEEP, BOS/CHoCH, P&D, OB, FVG & LEVELS...";
+      btn.innerText = "THE BEST SCAN: STRUCTURE, SWEEP, BOS/CHoCH, P&D, OB, FVG & LEVELS...";
       if (aiBox) aiBox.classList.add("scanning");
-      document.getElementById("aiRightLabel").innerText = "Deep SMC Scan...";
-      document.getElementById("statusLine").innerText = `Deep SMC scan on ${sym} (${clockNow} • ${sessInfo.label})...`;
+      document.getElementById("aiRightLabel").innerText = "The Best SMC Scan...";
+      document.getElementById("statusLine").innerText = `The Best SMC scan on ${sym} (${clockNow} • ${sessInfo.label})...`;
       document.getElementById("resultCard").style.display = "none";
       document.getElementById("detailsBox").style.display = "none";
 
@@ -3688,7 +3827,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         `Mapping liquidity sweeps, Premium/Discount & 50% Equilibrium`,
         `Finding Order Blocks (OB), FVG/IVG, SELL & BUY single levels`,
         `Evaluating ${macroTf} vs ${selectedTF} confluence & ${sessInfo.label} / news`,
-        "Applying SL spread guard & auto-saving signal"
+        "Applying SL spread guard, setup grade & auto-saving signal"
       ];
       let idx = 0;
       document.getElementById("progFill").style.width = "20%";
@@ -3710,7 +3849,7 @@ ${buildDeepScanDirective(sym, macroTf, selectedTF, price, newsData, notes, false
 Deliver a balanced, full-spectrum deep SMC analysis covering ALL pillars equally AND output a SINGLE exact numeric price (never a range like "2651 - 2653" and never "N/A" or "-") for every price level:
 1) Overall Market Structure & Swings: Trend direction, Swing Highs & Swing Lows, liquidity sweeps / stop hunts / inducements, and BOS (Break of Structure) or CHoCH (Change of Character).
 2) Premium / Discount & Smart Money Zones (OB & FVG/IVG): Dealing range high/low, 50% equilibrium, Premium vs Discount positioning, Bullish/Bearish Order Blocks, and Fair Value Gaps / Imbalances / Inverse FVG.
-3) Dual Actionable Levels (SELL Level + BUY Level) & Key Levels: Provide BOTH the exact single SELL level (upper Supply / bearish OB-FVG) AND the exact single BUY level (lower Demand / bullish OB-FVG), plus Major/Near Resistance & Support and Pivot/round numbers (.00 / .50).
+3) Dual Actionable Levels (SELL Level + BUY Level) & Key Levels: Provide BOTH the exact single SELL level (upper Supply / bearish OB-FVG) AND the exact single BUY level (lower Demand / bullish OB-FVG), plus Major/Near Resistance & Support, sweep risk notes & Pivot/round numbers (.00 / .50).
 4) Session & News Timing: How ${sessInfo.label} and any scheduled news affect momentum, fakeouts, and range expansion.
 5) Primary Trade Plan (Single Exact Prices): Choose the higher-probability direction ("BUY", "SELL", or "WAIT") with ONE exact numeric price for entry, map_entry, sl, tp1, tp2, tp3.
 
@@ -3784,28 +3923,36 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         const proxyRes = await callWorkerProxy(prompt, imagesList);
         clearInterval(timer);
         document.getElementById("progFill").style.width = "100%";
-        document.getElementById("aiStepText").innerText = "Deep SMC analysis ready (" + (proxyRes.provider || "Proxy") + ")";
-        document.getElementById("aiRightLabel").innerText = "Deep report ready";
+        document.getElementById("aiStepText").innerText = "The Best SMC analysis ready (" + (proxyRes.provider || "Proxy") + ")";
+        document.getElementById("aiRightLabel").innerText = "Report ready";
 
         const parsed = safeParseJson(proxyRes.text);
         const r = ensureNumericLevels(parsed, price, newsData, journalNote);
         const snapTime = formatGmt7Timestamp();
+        const gInfo = computeSetupGrade(r);
         lastReport = {
           ...r,
           id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
           sym, tf: selectedTF, macroTf, outcome: "OPEN",
+          grade: gInfo.grade,
           snapTime,
           time: new Date().toLocaleString()
         };
 
         const wasSaved = autoSaveGeneratedSignal(lastReport);
 
-        document.getElementById("statusLine").innerText = `Deep Scan Done - ${r.direction} @ ${r.entry} • Sell ${r.sell_level} / Buy ${r.buy_level} (${r.confluence_score || "88/100"})${wasSaved ? " • Auto-Saved!" : ""}.`;
+        document.getElementById("statusLine").innerText = `The Best Scan Done - ${r.direction} @ ${r.entry} (${gInfo.grade}) • Sell ${r.sell_level} / Buy ${r.buy_level}${wasSaved ? " • Auto-Saved!" : ""}.`;
         document.getElementById("aiSummaryBox").innerText = r.summary;
 
         const dirEl = document.getElementById("resDir");
         dirEl.innerText = r.direction;
         dirEl.className = "dir-badge " + (["BUY","SELL","WAIT"].includes(r.direction) ? r.direction : "WAIT");
+
+        const gradeEl = document.getElementById("resGradeBadge");
+        if (gradeEl) {
+          gradeEl.innerText = gInfo.grade;
+          gradeEl.className = "grade-badge " + (gInfo.caution ? "caution" : "");
+        }
 
         document.getElementById("resSym").innerText = sym;
         document.getElementById("resTf").innerText = selectedTF;
@@ -3817,7 +3964,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
           srcBadge.innerText = "ESTIMATED LEVEL";
           srcBadge.className = "chip est";
         } else {
-          srcBadge.innerText = "DEEP SMC SCAN";
+          srcBadge.innerText = "THE BEST SMC SCAN";
           srcBadge.className = "chip live";
         }
 
@@ -3869,6 +4016,11 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         document.getElementById("resRR3").innerText = r.rr3 || "R:R 1:3.00";
         if (r.tp3_note) document.getElementById("resTP3Note").innerText = r.tp3_note;
 
+        const beTip = document.getElementById("resBreakevenTip");
+        if (beTip) {
+          beTip.innerText = `Smart BE Rule: When TP1 (${r.tp1}) hits, move SL to Breakeven (${r.entry}) and trail toward TP2 (${r.tp2}) / TP3 (${r.tp3}).`;
+        }
+
         document.getElementById("mapSL").innerText = r.sl;
         document.getElementById("mapEntry").innerText = r.map_entry || r.entry;
         document.getElementById("mapTP1").innerText = r.tp1;
@@ -3893,27 +4045,27 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       } catch (err) {
         clearInterval(timer);
         document.getElementById("aiStepText").innerText = "Error: " + err.message;
-        alert("Analysis error: " + err.message);
+        showToast("Analysis error: " + err.message);
       } finally {
         if (aiBox) aiBox.classList.remove("scanning");
         btn.disabled = false;
-        btn.innerText = "DEEP SCAN: STRUCTURE, SWEEP, BOS/CHoCH, P&D, OB, FVG & LEVELS";
+        btn.innerText = "THE BEST SCAN: STRUCTURE, SWEEP, BOS/CHoCH, P&D, OB, FVG & LEVELS";
       }
     }
 
     function copyReport() {
       if (!lastReport) return;
       const r = lastReport;
-      const txt = `${r.direction} ${r.sym} (HTF ${r.macroTf} + LTF ${r.tf}) • ${r.snapTime || ""}\n${r.entry_headline || ""}\nPrimary Entry: ${r.entry}\nSL: ${r.sl}\nTP1: ${r.tp1} (${r.rr1 || ""})\nTP2: ${r.tp2} (${r.rr2 || ""})\nTP3: ${r.tp3} (${r.rr3 || ""})\n\nDUAL LEVELS:\n- SELL Level: ${r.sell_level || "-"}\n- BUY Level: ${r.buy_level || "-"}\n\nPREMIUM / DISCOUNT:\n- Zone: ${r.pd_zone_current || "-"} | 50% EQ: ${r.pd_equilibrium || "-"} (Disc ${r.pd_discount || "-"} / Prem ${r.pd_premium || "-"})\n\nKEY LEVELS (${r.sym}):\n- Major Res: ${r.key_res_major || "-"}\n- Near Res: ${r.key_res_near || "-"}\n- Pivot: ${r.key_pivot || "-"}\n- Near Sup: ${r.key_sup_near || "-"}\n- Major Sup: ${r.key_sup_major || "-"}\n\nSMC CONFLUENCE:\n- Sweep: ${r.liquidity_sweep || "-"}\n- Shift: ${r.structure_shift || "-"}\n- OB: ${r.order_block || "-"}\n- FVG: ${r.fvg_zone || "-"}\n\nNEWS & SESSION (${r.news_impact_badge || "AUTO"}):\n${r.news_analysis || "-"}\n\nFULL MARKET BIAS:\n${r.macro_bias}\n\nWHY:\n- ${(r.why_bullets||[]).join("\n- ")}\n\n${r.execution_note}${r.journal_note ? "\nJournal: " + r.journal_note : ""}`;
+      const txt = `${r.direction} ${r.sym} (${r.grade || "GRADE"}) (HTF ${r.macroTf} + LTF ${r.tf}) • ${r.snapTime || ""}\n${r.entry_headline || ""}\nPrimary Entry: ${r.entry}\nSL: ${r.sl}\nTP1: ${r.tp1} (${r.rr1 || ""})\nTP2: ${r.tp2} (${r.rr2 || ""})\nTP3: ${r.tp3} (${r.rr3 || ""})\n\nDUAL LEVELS:\n- SELL Level: ${r.sell_level || "-"}\n- BUY Level: ${r.buy_level || "-"}\n\nPREMIUM / DISCOUNT:\n- Zone: ${r.pd_zone_current || "-"} | 50% EQ: ${r.pd_equilibrium || "-"} (Disc ${r.pd_discount || "-"} / Prem ${r.pd_premium || "-"})\n\nKEY LEVELS (${r.sym}):\n- Major Res: ${r.key_res_major || "-"}\n- Near Res: ${r.key_res_near || "-"}\n- Pivot: ${r.key_pivot || "-"}\n- Near Sup: ${r.key_sup_near || "-"}\n- Major Sup: ${r.key_sup_major || "-"}\n\nSMC CONFLUENCE:\n- Sweep: ${r.liquidity_sweep || "-"}\n- Shift: ${r.structure_shift || "-"}\n- OB: ${r.order_block || "-"}\n- FVG: ${r.fvg_zone || "-"}\n\nNEWS & SESSION (${r.news_impact_badge || "AUTO"}):\n${r.news_analysis || "-"}\n\nFULL MARKET BIAS:\n${r.macro_bias}\n\nWHY:\n- ${(r.why_bullets||[]).join("\n- ")}\n\n${r.execution_note}${r.journal_note ? "\nJournal: " + r.journal_note : ""}`;
       navigator.clipboard.writeText(txt);
-      alert("Copied trade plan!");
+      showToast("Copied trade plan");
     }
 
     function copyTelegramFormat() {
       if (!lastReport) return;
       const r = lastReport;
       const tgText = [
-        `⚡ *${r.sym}* | *${r.direction}* (${r.order_type || "LIMIT"})`,
+        `⚡ *${r.sym}* | *${r.direction}* (${r.order_type || "LIMIT"}) • *${r.grade || "GRADE"}*`,
         `🕒 ${r.snapTime || formatGmt7Timestamp()}`,
         `📊 TF: HTF ${r.macroTf} + LTF ${r.tf} | Conf: ${r.confluence_score || r.confidence || "-"}`,
         ``,
@@ -3931,7 +4083,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         `By QIIQII168 (@qiiqii168)`
       ].filter(Boolean).join("\n");
       navigator.clipboard.writeText(tgText);
-      alert("Copied Telegram format!");
+      showToast("Copied Telegram format");
     }
 
     function saveSignal() {
@@ -3944,7 +4096,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       localStorage.setItem("saved_chart_signals", JSON.stringify(list.slice(0, 50)));
       renderSaved();
       updateWinStats();
-      alert("Saved to Signals tab!");
+      showToast("Saved to Signals");
     }
 
     function setSignalOutcomeById(id, outcome) {
@@ -3963,6 +4115,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       localStorage.setItem("saved_chart_signals", JSON.stringify(updated));
       renderSaved();
       updateWinStats();
+      showToast("Deleted signal");
     }
 
     function clearFilteredSignals() {
@@ -3975,6 +4128,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       localStorage.setItem("saved_chart_signals", JSON.stringify(remaining));
       renderSaved();
       updateWinStats();
+      showToast(`Cleared ${currentSignalFilter} signals`);
     }
 
     function setSignalFilter(filterName) {
@@ -4003,20 +4157,20 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         return `
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <strong>${s.direction} • ${s.sym} (${s.tf})${s.autoSaved ? " • AUTO" : ""}</strong>
+              <strong>${s.direction} • ${s.sym} (${s.tf})${s.grade ? " • " + s.grade : ""}${s.autoSaved ? " • AUTO" : ""}</strong>
               <span class="outcome-pill ${oc}">${oc}</span>
             </div>
             <div style="font-size:12px;color:#cbd5e1;margin-bottom:6px;">Entry: ${s.entry} | SL: ${s.sl} | TP1: ${s.tp1} | TP2: ${s.tp2} | TP3: ${s.tp3 || "-"}</div>
-            ${s.sell_level || s.buy_level ? `<div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">Sell Level: ${s.sell_level || "-"} • Buy Level: ${s.buy_level || "-"} • P/D: ${s.pd_zone_current || "-"}</div>` : ``}
-            ${s.journal_note ? `<div style="font-size:11px;color:#7dd3fc;margin-bottom:8px;">Note: ${s.journal_note}</div>` : ``}
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <span style="font-size:10.5px;color:var(--muted);">${s.time}</span>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="out-btn accent" style="padding:5px 10px;font-size:10.5px;" onclick="loadSavedSignalById('${s.id}')">Load</button>
-                <button class="out-btn win" style="padding:5px 10px;font-size:10.5px;" onclick="setSignalOutcomeById('${s.id}','WIN')">WIN</button>
-                <button class="out-btn lose" style="padding:5px 10px;font-size:10.5px;" onclick="setSignalOutcomeById('${s.id}','LOSE')">LOSE</button>
-                <button class="out-btn lose" style="padding:5px 8px;font-size:10.5px;" onclick="deleteSignalById('${s.id}')">Del</button>
-              </div>
+            ${s.sell_level || s.buy_level ? `<div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">Sell Level: ${s.sell_level || "-"} • Buy Level: ${s.buy_level || "-"} • 50% EQ: ${s.pd_equilibrium || "-"}</div>` : ""}
+            ${s.journal_note ? `<div style="font-size:11px;color:#7dd3fc;margin-bottom:6px;">Note: ${s.journal_note}</div>` : ""}
+            <div style="font-size:10px;color:var(--muted);">${s.snapTime || s.time}</div>
+            <div class="btn-row" style="margin-top:8px;">
+              <button class="out-btn win" onclick="setSignalOutcomeById('${s.id}', 'WIN')">Mark WIN</button>
+              <button class="out-btn lose" onclick="setSignalOutcomeById('${s.id}', 'LOSE')">Mark LOSE</button>
+              <button class="out-btn accent" onclick="loadSavedSignalById('${s.id}')">Terminal</button>
+            </div>
+            <div style="margin-top:6px;text-align:right;">
+              <button class="mini-btn" onclick="deleteSignalById('${s.id}')">Delete</button>
             </div>
           </div>
         `;
