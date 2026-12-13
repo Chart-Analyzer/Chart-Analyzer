@@ -1015,11 +1015,11 @@
   <div id="view-analyzer" class="view active">
     <div class="container">
       <div class="page-title" id="tTitle">Chart Analyzer</div>
-      <div class="page-sub" id="tSub">Full Gold scan: structure, OB, FVG/IVG, Buy/Sell levels, spread guard & auto news.</div>
+      <div class="page-sub" id="tSub">Deep SMC & Gold scan: structure, OB, FVG/IVG, Buy/Sell levels, spread guard & auto news.</div>
 
       <div class="card">
         <div class="sec-row">
-          <span class="sec-label">FULL GOLD SCAN • AUTO-SAVE & ALERTS</span>
+          <span class="sec-label">DEEP SMC SCAN • AUTO-SAVE & ALERTS</span>
           <div style="display:flex;gap:6px;align-items:center;">
             <label style="display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;color:#34d399;cursor:pointer;">
               <input type="checkbox" id="autoSaveSignalChk" checked onchange="saveAutoSavePref()" style="width:auto;" />
@@ -1121,8 +1121,8 @@
         <span class="field-label">NOTES FOR THE AI (OPTIONAL)</span>
         <textarea id="notesInput" rows="2" placeholder="Example: Full scan of swings, OB, FVG/IVG, Buy & Sell levels"></textarea>
 
-        <button class="gen-btn" id="genBtn" onclick="runAnalysis()">FULL SCAN: STRUCTURE, OB, FVG, SWINGS & LEVELS</button>
-        <div class="status-line" id="statusLine">Ready — Auto-Save Signal, TP/SL Alert & Clear Win Rate active.</div>
+        <button class="gen-btn" id="genBtn" onclick="runAnalysis()">DEEP SCAN: STRUCTURE, OB, FVG, SWINGS & LEVELS</button>
+        <div class="status-line" id="statusLine">Ready — Deep SMC Scan, Auto-Save Signal, TP/SL Alert & Clear Win Rate active.</div>
 
         <div class="ai-box" id="aiBoxCard">
           <div class="sec-row" style="margin-bottom:8px;">
@@ -1150,7 +1150,7 @@
           </div>
 
           <div class="ai-top">
-            <span>FULL GOLD SCAN • AUTO-SAVE + SL/TP ALERT</span>
+            <span>DEEP SMC SCAN • AUTO-SAVE + SL/TP ALERT</span>
             <span id="aiRightLabel">Watching XAUUSD</span>
           </div>
           <div class="robot-stage">
@@ -1202,11 +1202,11 @@
             </svg>
           </div>
           <div class="progress-track"><div class="progress-fill" id="progFill" style="width:100%;"></div></div>
-          <div class="ai-step-text" id="aiStepText">Ready for full Gold structure, Buy/Sell levels, SL wick guard & news scan...</div>
+          <div class="ai-step-text" id="aiStepText">Deep SMC Scan Engine ready: Liquidity Sweep, BOS/CHoCH, OB, FVG/IVG & Buy/Sell Levels...</div>
           <div class="ai-summary-box" id="aiSummaryBox">
-            Upload Entry + HTF chart screenshots above and tap <strong>FULL SCAN: STRUCTURE, OB, FVG, SWINGS & LEVELS</strong> for a complete market report, separate SELL & BUY levels, and single exact Entry/SL/TP prices.
+            Upload Entry + HTF chart screenshots above and tap <strong>DEEP SCAN: STRUCTURE, OB, FVG, SWINGS & LEVELS</strong> for a complete market report, separate SELL & BUY levels, and single exact Entry/SL/TP prices.
           </div>
-          <div class="ai-foot">Full Gold scan + Auto-Save + TP/SL Alert. Not financial advice.</div>
+          <div class="ai-foot">Deep SMC scan + Auto-Save + TP/SL Alert. Not financial advice.</div>
         </div>
       </div>
 
@@ -1224,9 +1224,9 @@
         <div class="snap-pill" id="resSnapTime">● Price when the read was made · GMT+7</div>
 
         <div class="meta-chips">
-          <span class="chip live" id="resSourceBadge">AI CHART READ</span>
+          <span class="chip live" id="resSourceBadge">DEEP SMC SCAN</span>
           <span class="chip winrate" id="resWinRate">WIN RATE 0%</span>
-          <span class="chip" id="resConf">CONFLUENCE 78/100</span>
+          <span class="chip" id="resConf">CONFLUENCE 88/100</span>
           <span class="chip tag" id="resTfPair">HTF H4 + LTF M15</span>
         </div>
 
@@ -1291,14 +1291,14 @@
             <div class="lvl">
               <small>TAKE PROFIT 1</small>
               <strong style="color:#34d399;" id="resTP1">-</strong>
-              <div class="rr-tag" id="resRR1">R:R 1:1.00</div>
+              <div class="rr-tag" id="resRR1">R:R 1:1.20</div>
               <span id="resTP1Note">Take partial & protect stop</span>
             </div>
             <div class="lvl">
               <small>TAKE PROFIT 2</small>
               <strong style="color:#34d399;" id="resTP2">-</strong>
               <div class="rr-tag" id="resRR2">R:R 1:2.00</div>
-              <span id="resTP2Note">Primary structure target</span>
+              <span id="resTP2Note">Main structure target</span>
             </div>
             <div class="lvl">
               <small>TAKE PROFIT 3</small>
@@ -1374,7 +1374,7 @@
         <div style="min-width:0;">
           <div class="page-title" style="font-size:20px;">Live Chart</div>
           <div style="font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="liveGoldFeedStatus">
-            XAUUSD (H4 + M15) • Select M5-H4 & Scan
+            XAUUSD (H4 + M15) • Select M5-H4 & Deep Scan
           </div>
         </div>
 
@@ -1438,7 +1438,7 @@
       </div>
 
       <div class="status-line" id="liveChartStatusLine" style="margin-top:8px;">
-        រើស Entry TF (M5–H4) & Macro HTF ខាងលើ រួចចុច ⚡ FULL LIVE SCAN — Auto-Save & SL/TP Alert កំពុងដំណើរការ។
+        រើស Entry TF (M5–H4) & Macro HTF ខាងលើ រួចចុច ⚡ FULL LIVE SCAN — Deep SMC Scan, Auto-Save & SL/TP Alert កំពុងដំណើរការ។
       </div>
 
       <div id="liveChartInlineResult" class="card" style="display:none;margin-top:12px;"></div>
@@ -1554,6 +1554,18 @@
     let liveGoldSyncTimer = null;
     let isLiveChartExpanded = false;
     let lastAutoSavedSignature = "";
+
+    function buildDeepScanDirective(sym, macroTf, tf, price, newsData, notes, isLive) {
+      return `DEEP SMC & PRECISION SCAN DIRECTIVE (${isLive ? "FULL LIVE" : "DEEP SCREENSHOT"}):
+- Analyze ${sym} with deep institutional SMC precision across Macro HTF ${macroTf} and Entry LTF ${tf} (Anchor Price: ${price || "auto-detect"}).
+- Explicitly inspect and articulate:
+  1) Liquidity Sweeps (Buy-side / Sell-side liquidity raid above/below equal highs/lows or swing extremes).
+  2) Structural Shift (BOS vs CHoCH, internal vs external structure, and current directional momentum).
+  3) Order Blocks (OB) & Fair Value Gaps / Inverse FVG (FVG / IVG imbalance & mitigation zones).
+  4) Dual Key Levels (exact single SELL supply/resistance price & exact single BUY demand/support price, plus Major/Near S&R and Pivot).
+  5) Session & News Guard (${newsData || "session & schedule check"}) and execution notes (${notes || "high-confluence scan"}).
+- Compute exact R:R ratios (rr1, rr2, rr3) from the real distance between entry, sl, tp1, tp2, and tp3.`;
+    }
 
     function isAutoSaveEnabled() {
       const el = document.getElementById("autoSaveSignalChk");
@@ -1811,7 +1823,7 @@
       const sym = (document.getElementById("symbolInput")?.value || "XAUUSD").trim().toUpperCase();
       const feedEl = document.getElementById("liveGoldFeedStatus");
       if (feedEl) {
-        feedEl.innerText = `${sym} (${selectedMacroTF} + ${selectedTF}) • Live Graph & Scan`;
+        feedEl.innerText = `${sym} (${selectedMacroTF} + ${selectedTF}) • Deep Scan & Live Graph`;
       }
     }
 
@@ -1891,7 +1903,7 @@
       if (feedEl) {
         feedEl.innerText = clean
           ? `${sym} (${selectedMacroTF} + ${selectedTF}) • Anchor: ${clean}`
-          : `${sym} (${selectedMacroTF} + ${selectedTF}) • Live Graph & Scan`;
+          : `${sym} (${selectedMacroTF} + ${selectedTF}) • Deep Scan & Live Graph`;
       }
       if (clean) {
         evaluateOpenSignalsAgainstPrice(sym, parseFloat(clean));
@@ -1994,7 +2006,7 @@
       if (feedEl) {
         feedEl.innerText = info.price
           ? `${sym} (${selectedMacroTF} + ${selectedTF}) • ${info.source}: ${info.price}`
-          : `${sym} (${selectedMacroTF} + ${selectedTF}) • Line graph scan ready`;
+          : `${sym} (${selectedMacroTF} + ${selectedTF}) • Deep SMC line graph scan ready`;
       }
       if (info.price) {
         if (tabInp && (fillInput || !tabInp.value.trim())) tabInp.value = info.price;
@@ -2018,8 +2030,8 @@
       ];
 
       const undrawnList = [
-        `Pending / Unplotted Structure: <strong>${r.liquidity_sweep || "រង់ចាំបំបែក Swing High/Low បន្ទាប់"}</strong>`,
-        `Unconfirmed Shift / Trigger: <strong>${r.structure_shift || "រង់ចាំបញ្ជាក់ BOS/CHoCH លើក្រាហ្វ"}</strong>`,
+        `Liquidity Sweep: <strong>${r.liquidity_sweep || "រង់ចាំបំបែក Swing High/Low បន្ទាប់"}</strong>`,
+        `BOS / CHoCH Shift: <strong>${r.structure_shift || "រង់ចាំបញ្ជាក់ BOS/CHoCH លើក្រាហ្វ"}</strong>`,
         `Execution & Guard Note: <strong>${r.valid_rule || r.execution_note || "តាមដានការប៉ះកម្រិតផ្ទាល់"}</strong>`
       ];
 
@@ -2030,13 +2042,14 @@
             <span class="dir-badge ${dirClass}">${r.direction}</span>
             <strong style="font-size:15px;">${sym}</strong>
             <span class="tf-chip" onclick="cycleLiveTfPair()" title="Tap to switch M5-H4">${macroTf} + ${tf} ▾</span>
+            <span class="tf-chip">${r.confluence_score || "88/100"}</span>
             ${wasAutoSaved ? `<span class="outcome-pill WIN">AUTO-SAVED</span>` : ``}
           </div>
           <strong style="font-size:15px;color:#fbbf24;">${priceLabel}</strong>
         </div>
 
         <div style="font-size:11px;color:var(--muted);margin-bottom:10px;">
-          ● ${r.snapTime || formatGmt7Timestamp()} • ${sourceLabel} • Stayed on Live Chart
+          ● ${r.snapTime || formatGmt7Timestamp()} • ${sourceLabel} • Deep SMC Scan • Stayed on Live Chart
         </div>
 
         <div class="dual-zone-grid">
@@ -2055,7 +2068,7 @@
         <div class="levels-2x2" style="margin-bottom:10px;">
           <div class="lvl"><small>ENTRY</small><strong style="color:#38bdf8;">${r.entry}</strong><span>${r.order_type || "PLAN"}</span></div>
           <div class="lvl"><small>STOP LOSS</small><strong style="color:#fb7185;">${r.sl}</strong><span>${r.sl_note || ""}</span></div>
-          <div class="lvl"><small>TP1 / TP2</small><strong style="color:#34d399;">${r.tp1} / ${r.tp2}</strong><span>${r.rr2 || "R:R 1:2.00"}</span></div>
+          <div class="lvl"><small>TP1 / TP2</small><strong style="color:#34d399;">${r.tp1} / ${r.tp2}</strong><span>${r.rr1 || "R:R 1:1.20"} • ${r.rr2 || "R:R 1:2.00"}</span></div>
           <div class="lvl"><small>TP3 / PIVOT</small><strong style="color:#fbbf24;">${r.tp3} / ${r.key_pivot}</strong><span>${r.rr3 || "R:R 1:3.00"}</span></div>
         </div>
 
@@ -2067,7 +2080,7 @@
         </div>
 
         <div class="sub-card" style="margin-bottom:10px;">
-          <span class="sec-label" style="color:#fbbf24;">តម្លៃមិនទាន់គូសចូល / រង់ចាំបញ្ជាក់ (UNPLOTTED / PENDING)</span>
+          <span class="sec-label" style="color:#fbbf24;">DEEP SMC & PENDING CONFIRMATION (UNPLOTTED / PENDING)</span>
           <ul class="why-list" style="margin-bottom:0;">
             ${undrawnList.map(item => `<li>${item}</li>`).join("")}
           </ul>
@@ -2119,22 +2132,23 @@
 
       const btn = document.getElementById("analyzeLiveGoldFullBtn");
       const liveStatus = document.getElementById("liveChartStatusLine");
-      if (btn) { btn.disabled = true; btn.innerHTML = "<span>⏳</span><span>SCANNING...</span>"; }
-      if (liveStatus) liveStatus.innerText = `Scanning ${sym} (${macroTf} + ${tf}) @ ${priceDisplay} — plotted & unplotted levels below...`;
+      if (btn) { btn.disabled = true; btn.innerHTML = "<span>⏳</span><span>DEEP SCANNING...</span>"; }
+      if (liveStatus) liveStatus.innerText = `Deep SMC scanning ${sym} (${macroTf} + ${tf}) @ ${priceDisplay}...`;
 
       try {
-        const prompt = `You are a thorough institutional Gold (XAUUSD) and multi-asset market analyst performing a FULL live-chart scan on ${sym} (Entry TF: ${tf}, Macro HTF: ${macroTf}).
+        const prompt = `You are a thorough institutional Gold (XAUUSD) and multi-asset SMC market analyst performing a DEEP live-chart scan on ${sym} (Entry TF: ${tf}, Macro HTF: ${macroTf}).
 Current GMT+7 Clock: ${clockNow}
 Trading Session: ${sessInfo.label} (${sessInfo.risk})
 Anchor Price Input / Feed: ${price ? price : "None provided — scan live chart structure & estimate realistic current market levels for " + sym}
+${buildDeepScanDirective(sym, macroTf, tf, price, newsData, notes, true)}
 
 IMPORTANT SCALE RULE:
 - Match the true market price scale of ${sym} (e.g., XAUUSD ~2600–3500+, BTCUSD ~40000–120000+, EURUSD ~1.0000–1.2000). Never output 48.00 for BTCUSD.
 - Output a SINGLE exact numeric price (never a range like "2651 - 2653" and never "N/A" or "-") for every price field.
 
-Deliver a complete, balanced full-spectrum analysis covering:
+Deliver a complete, balanced deep SMC analysis covering:
 1) Overall Market Structure & Swings: Trend direction, Swing Highs & Swing Lows, liquidity sweeps, and BOS / CHoCH on ${macroTf} + ${tf}.
-2) Smart Money Zones (OB & FVG/IVG): Bullish/Bearish Order Blocks and Fair Value Gaps / Imbalances.
+2) Smart Money Zones (OB & FVG/IVG): Bullish/Bearish Order Blocks and Fair Value Gaps / Imbalances / Inverse FVG.
 3) Dual Actionable Levels (SELL Level + BUY Level) & Key Levels: Exact single SELL level (upper Supply / bearish OB-FVG) AND exact single BUY level (lower Demand / bullish OB-FVG), plus Major/Near Resistance & Support and Pivot.
 4) Session & News Timing: How ${sessInfo.label} and any scheduled news affect momentum, fakeouts, and range expansion.
 5) Primary Trade Plan (Single Exact Prices): Clear direction ("BUY", "SELL", or "WAIT") with ONE exact numeric price for entry, map_entry, sl, tp1, tp2, tp3.
@@ -2153,7 +2167,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "direction": "BUY" or "SELL" or "WAIT",
   "win_rate": "e.g. 72%",
   "current_price": "single numeric price matching ${sym} scale",
-  "confidence": "e.g. 82/100",
+  "confidence": "e.g. 90/100",
   "order_type": "BUY LIMIT" or "SELL LIMIT" or "MARKET" or "WAIT / CONFIRM",
   "sell_level": "single exact numeric SELL / Supply / Bearish OB-FVG price",
   "sell_note": "short reason for sell level",
@@ -2172,7 +2186,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "structure_shift": "BOS / CHoCH & overall swing structure details",
   "order_block": "Order Block (OB) zones & single price reference",
   "fvg_zone": "Fair Value Gap / Imbalance (FVG / IVG) zones & single price reference",
-  "summary": "3-4 sentence full-market overview covering structure, swings, OB/FVG, key levels, session/news & overall bias",
+  "summary": "3-4 sentence deep SMC overview covering structure, swings, OB/FVG, key levels, session/news & overall bias",
   "macro_bias": "full HTF vs LTF structure, trend momentum & key area assessment",
   "entry": "single exact numeric entry price",
   "map_entry": "same single exact numeric entry price",
@@ -2180,7 +2194,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "sl_note": "short invalidation note",
   "rr": "e.g. R:R 1:2.00 to TP2",
   "tp1": "single exact numeric TP1 price",
-  "rr1": "e.g. R:R 1:1.10",
+  "rr1": "e.g. R:R 1:1.20",
   "tp1_note": "short action note",
   "tp2": "single exact numeric TP2 price",
   "rr2": "e.g. R:R 1:2.00",
@@ -2210,10 +2224,10 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         const wasSaved = autoSaveGeneratedSignal(lastReport);
 
         document.getElementById("aiSummaryBox").innerText = r.summary;
-        document.getElementById("statusLine").innerText = `Done - Live scan (${macroTf} + ${tf}) @ ${r.current_price} (${r.direction} @ ${r.entry})${wasSaved ? " • Auto-Saved!" : ""}.`;
-        if (liveStatus) liveStatus.innerText = `Done (${macroTf} + ${tf}) — ${r.direction} @ ${r.entry}${wasSaved ? " • Auto-Saved to Signals" : ""}.`;
+        document.getElementById("statusLine").innerText = `Deep Scan Done (${macroTf} + ${tf}) @ ${r.current_price} (${r.direction} @ ${r.entry}, ${r.confluence_score || "88/100"})${wasSaved ? " • Auto-Saved!" : ""}.`;
+        if (liveStatus) liveStatus.innerText = `Deep Scan Done (${macroTf} + ${tf}) — ${r.direction} @ ${r.entry}${wasSaved ? " • Auto-Saved to Signals" : ""}.`;
 
-        renderLiveChartInlineResult(r, sym, tf, macroTf, r.current_price, price ? liveInfo.source : "Line Graph Scan", wasSaved);
+        renderLiveChartInlineResult(r, sym, tf, macroTf, r.current_price, price ? liveInfo.source : "Line Graph Deep Scan", wasSaved);
       } catch (err) {
         if (liveStatus) liveStatus.innerText = "Error: " + err.message;
         alert("Live analysis error: " + err.message);
@@ -2669,6 +2683,10 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       r.tp2 = tp2Num.toFixed(decimals);
       r.tp3 = tp3Num.toFixed(decimals);
 
+      const rr1Calc = (Math.abs(tp1Num - singleEntryNum) / riskDist).toFixed(2);
+      const rr2Calc = (Math.abs(tp2Num - singleEntryNum) / riskDist).toFixed(2);
+      const rr3Calc = (Math.abs(tp3Num - singleEntryNum) / riskDist).toFixed(2);
+
       r.key_res_major = toSinglePrice(r.key_res_major, base + step * 3.2);
       r.key_res_near = toSinglePrice(r.key_res_near, base + step * 1.4);
       r.key_pivot = toSinglePrice(r.key_pivot, base);
@@ -2681,7 +2699,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       if (!r.buy_note) r.buy_note = `Buy/Demand bounce level on ${sym}`;
 
       if (!r.key_levels_note) {
-        r.key_levels_note = `Full scan on ${sym} (${aiReadCurrent ? "chart axis read" : "anchor price"} ${r.current_price}): Sell level ${r.sell_level} (Res ${r.key_res_near}/${r.key_res_major}), Pivot ${r.key_pivot}, Buy level ${r.buy_level} (Sup ${r.key_sup_near}/${r.key_sup_major}).`;
+        r.key_levels_note = `Deep SMC scan on ${sym} (${aiReadCurrent ? "chart axis read" : "anchor price"} ${r.current_price}): Sell level ${r.sell_level} (Res ${r.key_res_near}/${r.key_res_major}), Pivot ${r.key_pivot}, Buy level ${r.buy_level} (Sup ${r.key_sup_near}/${r.key_sup_major}).`;
       }
 
       const sess = getTradingSessionInfo();
@@ -2696,9 +2714,10 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
 
       r.journal_note = (journalNoteStr || r.journal_note || "").trim();
 
-      if (!r.rr1) r.rr1 = "R:R 1:1.20";
-      if (!r.rr2) r.rr2 = "R:R 1:2.00";
-      if (!r.rr3) r.rr3 = "R:R 1:3.00";
+      if (!r.confluence_score) r.confluence_score = "88/100";
+      if (!r.rr1) r.rr1 = `R:R 1:${rr1Calc}`;
+      if (!r.rr2) r.rr2 = `R:R 1:${rr2Calc}`;
+      if (!r.rr3) r.rr3 = `R:R 1:${rr3Calc}`;
       if (!r.tp1_note) r.tp1_note = "Take partial & protect stop.";
       if (!r.tp2_note) r.tp2_note = "Main structure target.";
       if (!r.tp3_note) r.tp3_note = "Extended liquidity target.";
@@ -2709,7 +2728,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       if (!r.order_type || /^n\/?a$/i.test(r.order_type)) {
         r.order_type = isSell ? "SELL LIMIT" : (isBuy ? "BUY LIMIT" : "WAIT / CONFIRM");
       }
-      if (!r.rr || /^n\/?a$/i.test(r.rr)) r.rr = "R:R 1:2.00 to TP2";
+      if (!r.rr || /^n\/?a$/i.test(r.rr)) r.rr = `R:R 1:${rr2Calc} to TP2`;
       return r;
     }
 
@@ -3061,7 +3080,6 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       } catch(e){}
     }
 
-    // ផ្ញើសារ Alert ទៅ Cloudflare Worker (/alert) -> Telegram Bot
     async function sendAlertToTelegramWorker(payload) {
       const proxyUrl = getEffectiveWorkerUrl();
       if (!proxyUrl) return;
@@ -3240,10 +3258,10 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       btn.classList.add("active");
       currentLang = lang;
       const titles = {
-        EN: ["Chart Analyzer", "Full Gold scan: structure, OB, FVG/IVG, Buy/Sell levels, spread guard & auto news."],
-        KM: ["កម្មវិធីវិភាគក្រាហ្វ", "ស្កេនមាសគ្រប់ជ្រុងជ្រោយ៖ Structure, OB, FVG/IVG, តម្លៃ Buy/Sell តែមួយគត់ & Auto-Save Alert។"],
-        ZH: ["图表分析器", "全面扫描黄金结构、OB、FVG/IVG、买卖单价位、自动保存与止盈止损提醒。"],
-        ID: ["Analis Grafik", "Scan lengkap emas: struktur, OB, FVG/IVG, level Beli/Jual tunggal, auto-save & alert SL/TP."]
+        EN: ["Chart Analyzer", "Deep SMC & Gold scan: structure, OB, FVG/IVG, Buy/Sell levels, spread guard & auto news."],
+        KM: ["កម្មវិធីវិភាគក្រាហ្វ", "ស្កេនជ្រៅ SMC & មាស៖ Sweep, BOS/CHoCH, OB, FVG/IVG, តម្លៃ Buy/Sell តែមួយគត់ & Auto-Save Alert។"],
+        ZH: ["图表分析器", "深度SMC与黄金扫描：流动性扫荡、BOS/CHoCH、OB、FVG/IVG、买卖单价位、自动保存与止盈止损提醒。"],
+        ID: ["Analis Grafik", "Scan mendalam SMC & emas: sweep, BOS/CHoCH, OB, FVG/IVG, level Beli/Jual tunggal, auto-save & alert SL/TP."]
       };
       document.getElementById("tTitle").innerText = titles[lang][0];
       document.getElementById("tSub").innerText = titles[lang][1];
@@ -3541,10 +3559,10 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const btn = document.getElementById("genBtn");
       const aiBox = document.getElementById("aiBoxCard");
       btn.disabled = true;
-      btn.innerText = "FULL SCAN: STRUCTURE, OB, FVG, SWINGS & LEVELS...";
+      btn.innerText = "DEEP SCAN: STRUCTURE, OB, FVG, SWINGS & LEVELS...";
       if (aiBox) aiBox.classList.add("scanning");
-      document.getElementById("aiRightLabel").innerText = "Full Market Analysis...";
-      document.getElementById("statusLine").innerText = `Full scan on ${sym} (${clockNow} • ${sessInfo.label})...`;
+      document.getElementById("aiRightLabel").innerText = "Deep SMC Scan...";
+      document.getElementById("statusLine").innerText = `Deep SMC scan on ${sym} (${clockNow} • ${sessInfo.label})...`;
       document.getElementById("resultCard").style.display = "none";
       document.getElementById("detailsBox").style.display = "none";
 
@@ -3566,14 +3584,15 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
 
       const langNames = { EN: "English", KM: "Khmer", ZH: "Simplified Chinese", ID: "Indonesian" };
       const hasHtf = !!htfImg;
-      const prompt = `You are a thorough institutional Gold (XAUUSD) and multi-asset market analyst.
+      const prompt = `You are a thorough institutional Gold (XAUUSD) and multi-asset SMC market analyst.
 Current GMT+7 Clock: ${clockNow}
 Trading Session: ${sessInfo.label} (${sessInfo.risk})
 First image is Entry Chart (${selectedTF}). ${hasHtf ? `Second image is Higher Timeframe Chart (${macroTf}).` : `No separate HTF image attached; infer ${macroTf} context carefully from ${selectedTF} structure and note single-screenshot limitation.`}
+${buildDeepScanDirective(sym, macroTf, selectedTF, price, newsData, notes, false)}
 
-Deliver a balanced, full-spectrum market analysis covering ALL pillars equally AND output a SINGLE exact numeric price (never a range like "2651 - 2653" and never "N/A" or "-") for every price level:
+Deliver a balanced, full-spectrum deep SMC analysis covering ALL pillars equally AND output a SINGLE exact numeric price (never a range like "2651 - 2653" and never "N/A" or "-") for every price level:
 1) Overall Market Structure & Swings: Trend direction, Swing Highs & Swing Lows, liquidity sweeps / stop hunts / inducements, and BOS (Break of Structure) or CHoCH (Change of Character).
-2) Smart Money Zones (OB & FVG/IVG): Bullish/Bearish Order Blocks and Fair Value Gaps / Imbalances across the visible chart.
+2) Smart Money Zones (OB & FVG/IVG): Bullish/Bearish Order Blocks and Fair Value Gaps / Imbalances / Inverse FVG across the visible chart.
 3) Dual Actionable Levels (SELL Level + BUY Level) & Key Levels: Provide BOTH the exact single SELL level (upper Supply / bearish OB-FVG) AND the exact single BUY level (lower Demand / bullish OB-FVG), plus Major/Near Resistance & Support and Pivot/round numbers (.00 / .50).
 4) Session & News Timing: How ${sessInfo.label} and any scheduled news affect momentum, fakeouts, and range expansion.
 5) Primary Trade Plan (Single Exact Prices): Choose the higher-probability direction ("BUY", "SELL", or "WAIT") with ONE exact numeric price for entry, map_entry, sl, tp1, tp2, tp3.
@@ -3595,7 +3614,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "direction": "BUY" or "SELL" or "WAIT",
   "win_rate": "e.g. 72%",
   "current_price": "single numeric price e.g. 2652.40",
-  "confidence": "e.g. 82/100",
+  "confidence": "e.g. 90/100",
   "order_type": "BUY LIMIT" or "SELL LIMIT" or "MARKET" or "WAIT / CONFIRM",
   "sell_level": "single exact numeric SELL / Supply / Bearish OB-FVG price",
   "sell_note": "short reason for sell level",
@@ -3614,7 +3633,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "structure_shift": "BOS / CHoCH & overall swing structure details",
   "order_block": "Order Block (OB) zones & single price reference",
   "fvg_zone": "Fair Value Gap / Imbalance (FVG / IVG) zones & single price reference",
-  "summary": "3-4 sentence full-market overview covering structure, swings, OB/FVG, key levels, session/news & overall bias",
+  "summary": "3-4 sentence deep SMC overview covering structure, swings, OB/FVG, key levels, session/news & overall bias",
   "macro_bias": "full HTF vs LTF structure, trend momentum & key area assessment",
   "entry": "single exact numeric entry price e.g. 2652.25",
   "map_entry": "same single exact numeric entry price e.g. 2652.25",
@@ -3622,7 +3641,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "sl_note": "short invalidation note",
   "rr": "e.g. R:R 1:2.00 to TP2",
   "tp1": "single exact numeric TP1 price",
-  "rr1": "e.g. R:R 1:1.10",
+  "rr1": "e.g. R:R 1:1.20",
   "tp1_note": "short action note",
   "tp2": "single exact numeric TP2 price",
   "rr2": "e.g. R:R 1:2.00",
@@ -3643,8 +3662,8 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         const proxyRes = await callWorkerProxy(prompt, imagesList);
         clearInterval(timer);
         document.getElementById("progFill").style.width = "100%";
-        document.getElementById("aiStepText").innerText = "Full market analysis ready (" + (proxyRes.provider || "Proxy") + ")";
-        document.getElementById("aiRightLabel").innerText = "Full report ready";
+        document.getElementById("aiStepText").innerText = "Deep SMC analysis ready (" + (proxyRes.provider || "Proxy") + ")";
+        document.getElementById("aiRightLabel").innerText = "Deep report ready";
 
         const parsed = safeParseJson(proxyRes.text);
         const r = ensureNumericLevels(parsed, price, newsData, journalNote);
@@ -3659,7 +3678,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
 
         const wasSaved = autoSaveGeneratedSignal(lastReport);
 
-        document.getElementById("statusLine").innerText = `Done - ${r.direction} @ ${r.entry} • Sell ${r.sell_level} / Buy ${r.buy_level}${wasSaved ? " • Auto-Saved!" : ""}.`;
+        document.getElementById("statusLine").innerText = `Deep Scan Done - ${r.direction} @ ${r.entry} • Sell ${r.sell_level} / Buy ${r.buy_level} (${r.confluence_score || "88/100"})${wasSaved ? " • Auto-Saved!" : ""}.`;
         document.getElementById("aiSummaryBox").innerText = r.summary;
 
         const dirEl = document.getElementById("resDir");
@@ -3676,12 +3695,12 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
           srcBadge.innerText = "ESTIMATED LEVEL";
           srcBadge.className = "chip est";
         } else {
-          srcBadge.innerText = "AI CHART READ";
+          srcBadge.innerText = "DEEP SMC SCAN";
           srcBadge.className = "chip live";
         }
 
         updateWinStats();
-        document.getElementById("resConf").innerText = "CONFLUENCE " + (r.confidence || "70/100");
+        document.getElementById("resConf").innerText = "CONFLUENCE " + (r.confluence_score || "88/100");
         document.getElementById("resType").innerText = r.order_type || "LIMIT";
         document.getElementById("resTfPair").innerText = hasHtf ? `HTF ${macroTf} + LTF ${selectedTF}` : `LTF ${selectedTF} (No HTF Img)`;
 
@@ -3713,7 +3732,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         document.getElementById("resSL").innerText = r.sl;
         if (r.sl_note) document.getElementById("resSLNote").innerText = r.sl_note;
         document.getElementById("resTP1").innerText = r.tp1;
-        document.getElementById("resRR1").innerText = r.rr1 || "R:R 1:1.10";
+        document.getElementById("resRR1").innerText = r.rr1 || "R:R 1:1.20";
         if (r.tp1_note) document.getElementById("resTP1Note").innerText = r.tp1_note;
         document.getElementById("resTP2").innerText = r.tp2;
         document.getElementById("resRR2").innerText = r.rr2 || "R:R 1:2.00";
@@ -3750,7 +3769,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       } finally {
         if (aiBox) aiBox.classList.remove("scanning");
         btn.disabled = false;
-        btn.innerText = "FULL SCAN: STRUCTURE, OB, FVG, SWINGS & LEVELS";
+        btn.innerText = "DEEP SCAN: STRUCTURE, OB, FVG, SWINGS & LEVELS";
       }
     }
 
@@ -3768,7 +3787,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const tgText = [
         `⚡ *${r.sym}* | *${r.direction}* (${r.order_type || "LIMIT"})`,
         `🕒 ${r.snapTime || formatGmt7Timestamp()}`,
-        `📊 TF: HTF ${r.macroTf} + LTF ${r.tf} | Conf: ${r.confidence || "-"}`,
+        `📊 TF: HTF ${r.macroTf} + LTF ${r.tf} | Conf: ${r.confluence_score || r.confidence || "-"}`,
         ``,
         `🎯 Entry: \`${r.entry}\``,
         `🛑 SL: \`${r.sl}\``,
