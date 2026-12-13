@@ -989,7 +989,7 @@
       <div class="card">
         <span class="sec-label">QUICK WATCHLIST</span>
         <div class="watch-row">
-          <div><strong>XAUUSD</strong><small>Gold Spot • Full Structure / OB / FVG / P&D / Buy-Sell Levels</small></div>
+          <div><strong>XAUUSD</strong><small>Gold Spot • Full Structure / OB / FVG / P&D / Balanced Buy-Sell</small></div>
           <button class="mini-btn" onclick="quickSymbol('XAUUSD')">Analyze</button>
         </div>
         <div class="watch-row">
@@ -1072,11 +1072,11 @@
   <div id="view-analyzer" class="view active">
     <div class="container">
       <div class="page-title" id="tTitle">Chart Analyzer</div>
-      <div class="page-sub" id="tSub">Deep SMC & Gold scan: structure, OB, FVG/IVG, Premium/Discount, Buy/Sell levels, spread guard & auto news.</div>
+      <div class="page-sub" id="tSub">Balanced SELL/BUY SMC scan: structure, OB, FVG/IVG, Premium/Discount, Buy/Sell levels, spread guard & auto news.</div>
 
       <div class="card">
         <div class="sec-row">
-          <span class="sec-label">THE BEST SMC SCAN • AUTO-SAVE & ALERTS</span>
+          <span class="sec-label">BALANCED SELL/BUY SMC SCAN • AUTO-SAVE & ALERTS</span>
           <div style="display:flex;gap:6px;align-items:center;">
             <label style="display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;color:#34d399;cursor:pointer;">
               <input type="checkbox" id="autoSaveSignalChk" checked onchange="saveAutoSavePref()" style="width:auto;" />
@@ -1193,13 +1193,13 @@
         <textarea id="newsInput" rows="2" placeholder="Auto-filled by news clock or paste CPI, NFP, FOMC, Fed news here"></textarea>
 
         <span class="field-label">TRADE JOURNAL NOTE (OPTIONAL — SAVED WITH SIGNAL)</span>
-        <input type="text" id="journalNoteInput" placeholder="e.g. Sweep Asia High + Discount OB + NY news reaction" />
+        <input type="text" id="journalNoteInput" placeholder="e.g. Sweep Asia High + Premium OB or Discount Demand + NY reaction" />
 
         <span class="field-label">NOTES FOR THE AI (OPTIONAL)</span>
-        <textarea id="notesInput" rows="2" placeholder="Example: Full scan of swings, Premium/Discount, Sweep, BOS/CHoCH, OB, FVG/IVG & Buy/Sell levels"></textarea>
+        <textarea id="notesInput" rows="2" placeholder="Example: Evaluate both SELL and BUY setups objectively from swings, sweep, BOS/CHoCH, P&D, OB, FVG & levels"></textarea>
 
-        <button class="gen-btn" id="genBtn" onclick="runAnalysis()">THE BEST SCAN: STRUCTURE, SWEEP, BOS/CHoCH, P&D, OB, FVG & LEVELS</button>
-        <div class="status-line" id="statusLine">Ready — The Best SMC Scan, Grade A+/A/B, Auto-Save Signal, TP/SL Alert & Clear Win Rate active.</div>
+        <button class="gen-btn" id="genBtn" onclick="runAnalysis()">BALANCED SCAN: STRUCTURE, SWEEP, BOS/CHoCH, P&D, OB, FVG & LEVELS</button>
+        <div class="status-line" id="statusLine">Ready — Balanced SELL/BUY SMC Scan, Setup Grade, Auto-Save Signal, TP/SL Alert & Clear Win Rate active.</div>
 
         <div class="ai-box" id="aiBoxCard">
           <div class="sec-row" style="margin-bottom:8px;">
@@ -1227,7 +1227,7 @@
           </div>
 
           <div class="ai-top">
-            <span>THE BEST SMC SCAN • GRADE + AUTO-SAVE + SL/TP ALERT</span>
+            <span>BALANCED SELL/BUY SMC SCAN • GRADE + AUTO-SAVE + SL/TP ALERT</span>
             <span id="aiRightLabel">Watching XAUUSD</span>
           </div>
           <div class="robot-stage">
@@ -1279,11 +1279,11 @@
             </svg>
           </div>
           <div class="progress-track"><div class="progress-fill" id="progFill" style="width:100%;"></div></div>
-          <div class="ai-step-text" id="aiStepText">The Best SMC Scan Engine ready: Liquidity Sweep, BOS/CHoCH, Premium/Discount, OB, FVG/IVG & Buy/Sell Levels...</div>
+          <div class="ai-step-text" id="aiStepText">Balanced SELL/BUY SMC Scan Engine ready: Liquidity Sweep, BOS/CHoCH, Premium/Discount, OB, FVG/IVG & Buy/Sell Levels...</div>
           <div class="ai-summary-box" id="aiSummaryBox">
-            Upload Entry + HTF chart screenshots above and tap <strong>THE BEST SCAN: STRUCTURE, SWEEP, BOS/CHoCH, P&D, OB, FVG & LEVELS</strong> for a complete market report, separate SELL & BUY levels, setup grade, and single exact Entry/SL/TP prices.
+            Upload Entry + HTF chart screenshots above and tap <strong>BALANCED SCAN: STRUCTURE, SWEEP, BOS/CHoCH, P&D, OB, FVG & LEVELS</strong> for an objective SELL & BUY evaluation, setup grade, and single exact Entry/SL/TP prices.
           </div>
-          <div class="ai-foot">The Best SMC scan + Setup Grade + Auto-Save + TP/SL Alert. Not financial advice.</div>
+          <div class="ai-foot">Balanced SELL/BUY SMC scan + Setup Grade + Auto-Save + TP/SL Alert. Not financial advice.</div>
         </div>
       </div>
 
@@ -1302,7 +1302,7 @@
         <div class="snap-pill" id="resSnapTime">● Price when the read was made · GMT+7</div>
 
         <div class="meta-chips">
-          <span class="chip live" id="resSourceBadge">THE BEST SMC SCAN</span>
+          <span class="chip live" id="resSourceBadge">BALANCED SMC SCAN</span>
           <span class="chip winrate" id="resWinRate">WIN RATE 0%</span>
           <span class="chip" id="resConf">CONFLUENCE 88/100</span>
           <span class="chip tag" id="resTfPair">HTF H4 + LTF M15</span>
@@ -1469,7 +1469,7 @@
         <div style="min-width:0;">
           <div class="page-title" style="font-size:20px;">Live Chart</div>
           <div style="font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="liveGoldFeedStatus">
-            XAUUSD (H4 + M15) • Select M5-H4 & The Best Scan
+            XAUUSD (H4 + M15) • Select M5-H4 & Balanced Scan
           </div>
         </div>
 
@@ -1533,7 +1533,7 @@
       </div>
 
       <div class="status-line" id="liveChartStatusLine" style="margin-top:8px;">
-        រើស Entry TF (M5–H4) & Macro HTF ខាងលើ រួចចុច ⚡ FULL LIVE SCAN — The Best SMC Scan, Auto-Save & SL/TP Alert កំពុងដំណើរការ។
+        រើស Entry TF (M5–H4) & Macro HTF ខាងលើ រួចចុច ⚡ FULL LIVE SCAN — Balanced SELL/BUY SMC Scan, Auto-Save & SL/TP Alert កំពុងដំណើរការ។
       </div>
 
       <div id="liveChartInlineResult" class="card" style="display:none;margin-top:12px;"></div>
@@ -1756,16 +1756,20 @@
 
     function buildDeepScanDirective(sym, macroTf, tf, price, newsData, notes, isLive) {
       const sessionFilter = getSessionFilterValue();
-      return `THE BEST SMC & PRECISION SCAN DIRECTIVE (${isLive ? "FULL LIVE" : "DEEP SCREENSHOT"}):
-- Analyze ${sym} with deep institutional SMC precision across Macro HTF ${macroTf} and Entry LTF ${tf} (Anchor Price: ${price || "auto-detect"}).
+      return `BALANCED SELL & BUY SMC SCAN DIRECTIVE (${isLive ? "FULL LIVE" : "DEEP SCREENSHOT"}):
+- Analyze ${sym} objectively with NO default bias toward BUY or SELL across Macro HTF ${macroTf} and Entry LTF ${tf} (Anchor Price: ${price || "auto-detect"}).
 - Session Filter Preference: ${sessionFilter}.
+- Evaluate BOTH sides equally before choosing direction:
+  * Favor SELL if price is in PREMIUM (> 50% EQ), hits Bearish OB / Supply / Bearish FVG, sweeps Buy-Side Liquidity / Swing Highs, or prints Bearish BOS/CHoCH.
+  * Favor BUY if price is in DISCOUNT (< 50% EQ), hits Bullish OB / Demand / Bullish FVG, sweeps Sell-Side Liquidity / Swing Lows, or prints Bullish BOS/CHoCH.
+  * Use WAIT only if price is trapped mid-range with conflicting structure and no clear sweep or OB/FVG reaction.
 - Explicitly inspect and articulate:
   1) Liquidity Sweeps (Buy-side / Sell-side liquidity raid above/below equal highs/lows, session extremes, or swing highs/lows).
   2) Structural Shift (BOS vs CHoCH, internal vs external structure, and current directional momentum).
   3) Premium / Discount & 50% Equilibrium (identify dealing range high/low, 50% EQ midpoint, whether price/entry is in Premium [>50%] or Discount [<50%]).
   4) Order Blocks (OB) & Fair Value Gaps / Inverse FVG (FVG / IVG imbalance & mitigation zones).
   5) Dual Key Levels & Liquidity Pools (exact single SELL supply/resistance price & exact single BUY demand/support price, plus Major/Near S&R, sweep risk & Pivot).
-  6) Session & News Guard (${newsData || "session & schedule check"}) and execution notes (${notes || "high-confluence scan"}).
+  6) Session & News Guard (${newsData || "session & schedule check"}) and execution notes (${notes || "balanced high-confluence scan"}).
 - Compute exact R:R ratios (rr1, rr2, rr3) from the real distance between entry, sl, tp1, tp2, and tp3.`;
     }
 
@@ -2027,7 +2031,7 @@
       const sym = (document.getElementById("symbolInput")?.value || "XAUUSD").trim().toUpperCase();
       const feedEl = document.getElementById("liveGoldFeedStatus");
       if (feedEl) {
-        feedEl.innerText = `${sym} (${selectedMacroTF} + ${selectedTF}) • Deep Scan & Live Graph`;
+        feedEl.innerText = `${sym} (${selectedMacroTF} + ${selectedTF}) • Balanced Scan & Live Graph`;
       }
     }
 
@@ -2107,7 +2111,7 @@
       if (feedEl) {
         feedEl.innerText = clean
           ? `${sym} (${selectedMacroTF} + ${selectedTF}) • Anchor: ${clean}`
-          : `${sym} (${selectedMacroTF} + ${selectedTF}) • Deep Scan & Live Graph`;
+          : `${sym} (${selectedMacroTF} + ${selectedTF}) • Balanced Scan & Live Graph`;
       }
       if (clean) {
         evaluateOpenSignalsAgainstPrice(sym, parseFloat(clean));
@@ -2210,7 +2214,7 @@
       if (feedEl) {
         feedEl.innerText = info.price
           ? `${sym} (${selectedMacroTF} + ${selectedTF}) • ${info.source}: ${info.price}`
-          : `${sym} (${selectedMacroTF} + ${selectedTF}) • Deep SMC line graph scan ready`;
+          : `${sym} (${selectedMacroTF} + ${selectedTF}) • Balanced SMC line graph scan ready`;
       }
       if (info.price) {
         if (tabInp && (fillInput || !tabInp.value.trim())) tabInp.value = info.price;
@@ -2256,7 +2260,7 @@
         </div>
 
         <div style="font-size:11px;color:var(--muted);margin-bottom:10px;">
-          ● ${r.snapTime || formatGmt7Timestamp()} • ${sourceLabel} • The Best SMC Scan • Stayed on Live Chart
+          ● ${r.snapTime || formatGmt7Timestamp()} • ${sourceLabel} • Balanced SELL/BUY Scan • Stayed on Live Chart
         </div>
 
         <div class="dual-zone-grid">
@@ -2340,10 +2344,10 @@
       const btn = document.getElementById("analyzeLiveGoldFullBtn");
       const liveStatus = document.getElementById("liveChartStatusLine");
       if (btn) { btn.disabled = true; btn.innerHTML = "<span>⏳</span><span>DEEP SCANNING...</span>"; }
-      if (liveStatus) liveStatus.innerText = `The Best SMC scanning ${sym} (${macroTf} + ${tf}) @ ${priceDisplay}...`;
+      if (liveStatus) liveStatus.innerText = `Balanced SMC scanning ${sym} (${macroTf} + ${tf}) @ ${priceDisplay}...`;
 
       try {
-        const prompt = `You are a thorough institutional Gold (XAUUSD) and multi-asset SMC market analyst performing THE BEST live-chart scan on ${sym} (Entry TF: ${tf}, Macro HTF: ${macroTf}).
+        const prompt = `You are a thorough institutional Gold (XAUUSD) and multi-asset SMC market analyst performing a BALANCED SELL/BUY live-chart scan on ${sym} (Entry TF: ${tf}, Macro HTF: ${macroTf}).
 Current GMT+7 Clock: ${clockNow}
 Trading Session: ${sessInfo.label} (${sessInfo.risk})
 Anchor Price Input / Feed: ${price ? price : "None provided — scan live chart structure & estimate realistic current market levels for " + sym}
@@ -2358,7 +2362,7 @@ Deliver a complete, balanced deep SMC analysis covering:
 2) Smart Money Zones (OB, FVG/IVG & Premium/Discount): Bullish/Bearish Order Blocks, Fair Value Gaps / Imbalances / Inverse FVG, dealing range high/low, 50% equilibrium, and Premium/Discount positioning.
 3) Dual Actionable Levels (SELL Level + BUY Level) & Key Levels: Exact single SELL level (upper Supply / bearish OB-FVG) AND exact single BUY level (lower Demand / bullish OB-FVG), plus Major/Near Resistance & Support, sweep risk notes & Pivot.
 4) Session & News Timing: How ${sessInfo.label} and any scheduled news affect momentum, fakeouts, and range expansion.
-5) Primary Trade Plan (Single Exact Prices): Clear direction ("BUY", "SELL", or "WAIT") with ONE exact numeric price for entry, map_entry, sl, tp1, tp2, tp3.
+5) Primary Trade Plan (Single Exact Prices): Choose the higher-probability direction ("BUY", "SELL", or "WAIT") objectively without default BUY bias, with ONE exact numeric price for entry, map_entry, sl, tp1, tp2, tp3.
 
 Symbol: ${sym}
 Entry Timeframe: ${tf}
@@ -2436,8 +2440,8 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         const wasSaved = autoSaveGeneratedSignal(lastReport);
 
         document.getElementById("aiSummaryBox").innerText = r.summary;
-        document.getElementById("statusLine").innerText = `The Best Scan Done (${macroTf} + ${tf}) @ ${r.current_price} (${r.direction} @ ${r.entry}, ${r.confluence_score || "88/100"})${wasSaved ? " • Auto-Saved!" : ""}.`;
-        if (liveStatus) liveStatus.innerText = `The Best Scan Done (${macroTf} + ${tf}) — ${r.direction} @ ${r.entry}${wasSaved ? " • Auto-Saved to Signals" : ""}.`;
+        document.getElementById("statusLine").innerText = `Balanced Scan Done (${macroTf} + ${tf}) @ ${r.current_price} (${r.direction} @ ${r.entry}, ${r.confluence_score || "88/100"})${wasSaved ? " • Auto-Saved!" : ""}.`;
+        if (liveStatus) liveStatus.innerText = `Balanced Scan Done (${macroTf} + ${tf}) — ${r.direction} @ ${r.entry}${wasSaved ? " • Auto-Saved to Signals" : ""}.`;
 
         renderLiveChartInlineResult(r, sym, tf, macroTf, r.current_price, price ? liveInfo.source : "Line Graph Deep Scan", wasSaved);
       } catch (err) {
@@ -2860,8 +2864,10 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const base = normAiCur || normFallback || (sym.includes("BTC") ? 95000 : (sym.includes("XAU") ? 2650.00 : 1.0850));
       const decimals = base >= 100 ? 2 : (base >= 1 ? 4 : 5);
       const step = base >= 20000 ? 250.0 : (base >= 1000 ? 6.0 : (base >= 100 ? 1.5 : 0.0020));
-      const isBuy = r.direction === "BUY";
-      const isSell = r.direction === "SELL";
+
+      const rawDir = String(r.direction || "").trim().toUpperCase();
+      const isBuy = rawDir === "BUY";
+      const isSell = rawDir === "SELL";
 
       const toSinglePrice = (val, fallbackVal) => {
         const n = normalizeAssetPrice(val, sym);
@@ -2872,7 +2878,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       r.current_price = toSinglePrice(r.current_price, base);
       r.is_estimated = usedEstimatedFallback;
 
-      const defaultEntryNum = isSell ? (base + step * 0.65) : (base - step * 0.65);
+      const defaultEntryNum = isSell ? (base + step * 0.65) : (isBuy ? (base - step * 0.65) : base);
       const singleEntryNum = normalizeAssetPrice(r.entry, sym) || defaultEntryNum;
       r.entry = singleEntryNum.toFixed(decimals);
       r.map_entry = r.entry;
@@ -2929,7 +2935,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       if (!r.buy_note) r.buy_note = `Buy/Demand bounce level on ${sym}`;
 
       if (!r.key_levels_note) {
-        r.key_levels_note = `The Best SMC scan on ${sym} (${aiReadCurrent ? "chart axis read" : "anchor price"} ${r.current_price}): Sell level ${r.sell_level} (Res ${r.key_res_near}/${r.key_res_major}), 50% EQ ${r.pd_equilibrium}, Buy level ${r.buy_level} (Sup ${r.key_sup_near}/${r.key_sup_major}).`;
+        r.key_levels_note = `Balanced SMC scan on ${sym} (${aiReadCurrent ? "chart axis read" : "anchor price"} ${r.current_price}): Sell level ${r.sell_level} (Res ${r.key_res_near}/${r.key_res_major}), 50% EQ ${r.pd_equilibrium}, Buy level ${r.buy_level} (Sup ${r.key_sup_near}/${r.key_sup_major}).`;
       }
 
       const sess = getTradingSessionInfo();
@@ -3513,10 +3519,10 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       btn.classList.add("active");
       currentLang = lang;
       const titles = {
-        EN: ["Chart Analyzer", "Deep SMC & Gold scan: structure, OB, FVG/IVG, Premium/Discount, Buy/Sell levels, spread guard & auto news."],
-        KM: ["កម្មវិធីវិភាគក្រាហ្វ", "ស្កេនជ្រៅ SMC & មាស៖ Sweep, BOS/CHoCH, Premium/Discount, OB, FVG/IVG, តម្លៃ Buy/Sell តែមួយគត់ & Auto-Save Alert។"],
-        ZH: ["图表分析器", "深度SMC与黄金扫描：流动性扫荡、BOS/CHoCH、溢价折价、OB、FVG/IVG、买卖单价位、自动保存与止盈止损提醒。"],
-        ID: ["Analis Grafik", "Scan mendalam SMC & emas: sweep, BOS/CHoCH, Premium/Discount, OB, FVG/IVG, level Beli/Jual tunggal, auto-save & alert SL/TP."]
+        EN: ["Chart Analyzer", "Balanced SELL/BUY SMC scan: structure, OB, FVG/IVG, Premium/Discount, Buy/Sell levels, spread guard & auto news."],
+        KM: ["កម្មវិធីវិភាគក្រាហ្វ", "ស្កេន SMC ថ្លឹងថ្លែង SELL & BUY ស្មើគ្នា៖ Sweep, BOS/CHoCH, Premium/Discount, OB, FVG/IVG, តម្លៃ Buy/Sell តែមួយគត់ & Auto-Save Alert។"],
+        ZH: ["图表分析器", "均衡多空SMC扫描：流动性扫荡、BOS/CHoCH、溢价折价、OB、FVG/IVG、买卖单价位、自动保存与止盈止损提醒。"],
+        ID: ["Analis Grafik", "Scan SMC seimbang JUAL/BELI: sweep, BOS/CHoCH, Premium/Discount, OB, FVG/IVG, level Beli/Jual tunggal, auto-save & alert SL/TP."]
       };
       document.getElementById("tTitle").innerText = titles[lang][0];
       document.getElementById("tSub").innerText = titles[lang][1];
@@ -3815,10 +3821,10 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const btn = document.getElementById("genBtn");
       const aiBox = document.getElementById("aiBoxCard");
       btn.disabled = true;
-      btn.innerText = "THE BEST SCAN: STRUCTURE, SWEEP, BOS/CHoCH, P&D, OB, FVG & LEVELS...";
+      btn.innerText = "BALANCED SCAN: STRUCTURE, SWEEP, BOS/CHoCH, P&D, OB, FVG & LEVELS...";
       if (aiBox) aiBox.classList.add("scanning");
-      document.getElementById("aiRightLabel").innerText = "The Best SMC Scan...";
-      document.getElementById("statusLine").innerText = `The Best SMC scan on ${sym} (${clockNow} • ${sessInfo.label})...`;
+      document.getElementById("aiRightLabel").innerText = "Balanced SMC Scan...";
+      document.getElementById("statusLine").innerText = `Balanced SELL/BUY SMC scan on ${sym} (${clockNow} • ${sessInfo.label})...`;
       document.getElementById("resultCard").style.display = "none";
       document.getElementById("detailsBox").style.display = "none";
 
@@ -3851,7 +3857,7 @@ Deliver a balanced, full-spectrum deep SMC analysis covering ALL pillars equally
 2) Premium / Discount & Smart Money Zones (OB & FVG/IVG): Dealing range high/low, 50% equilibrium, Premium vs Discount positioning, Bullish/Bearish Order Blocks, and Fair Value Gaps / Imbalances / Inverse FVG.
 3) Dual Actionable Levels (SELL Level + BUY Level) & Key Levels: Provide BOTH the exact single SELL level (upper Supply / bearish OB-FVG) AND the exact single BUY level (lower Demand / bullish OB-FVG), plus Major/Near Resistance & Support, sweep risk notes & Pivot/round numbers (.00 / .50).
 4) Session & News Timing: How ${sessInfo.label} and any scheduled news affect momentum, fakeouts, and range expansion.
-5) Primary Trade Plan (Single Exact Prices): Choose the higher-probability direction ("BUY", "SELL", or "WAIT") with ONE exact numeric price for entry, map_entry, sl, tp1, tp2, tp3.
+5) Primary Trade Plan (Single Exact Prices): Choose the higher-probability direction ("BUY", "SELL", or "WAIT") objectively with NO default BUY bias, with ONE exact numeric price for entry, map_entry, sl, tp1, tp2, tp3.
 
 SINGLE PRICE RULE: Every price field (current_price, sell_level, buy_level, pd_discount, pd_equilibrium, pd_premium, entry, map_entry, sl, tp1, tp2, tp3, key_res_major, key_res_near, key_pivot, key_sup_near, key_sup_major) MUST be a single clean number matching the chart's decimal format (e.g. "2652.25"), NEVER a range with a dash and NEVER "N/A".
 
@@ -3923,7 +3929,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         const proxyRes = await callWorkerProxy(prompt, imagesList);
         clearInterval(timer);
         document.getElementById("progFill").style.width = "100%";
-        document.getElementById("aiStepText").innerText = "The Best SMC analysis ready (" + (proxyRes.provider || "Proxy") + ")";
+        document.getElementById("aiStepText").innerText = "Balanced SMC analysis ready (" + (proxyRes.provider || "Proxy") + ")";
         document.getElementById("aiRightLabel").innerText = "Report ready";
 
         const parsed = safeParseJson(proxyRes.text);
@@ -3941,7 +3947,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
 
         const wasSaved = autoSaveGeneratedSignal(lastReport);
 
-        document.getElementById("statusLine").innerText = `The Best Scan Done - ${r.direction} @ ${r.entry} (${gInfo.grade}) • Sell ${r.sell_level} / Buy ${r.buy_level}${wasSaved ? " • Auto-Saved!" : ""}.`;
+        document.getElementById("statusLine").innerText = `Balanced Scan Done - ${r.direction} @ ${r.entry} (${gInfo.grade}) • Sell ${r.sell_level} / Buy ${r.buy_level}${wasSaved ? " • Auto-Saved!" : ""}.`;
         document.getElementById("aiSummaryBox").innerText = r.summary;
 
         const dirEl = document.getElementById("resDir");
@@ -3964,7 +3970,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
           srcBadge.innerText = "ESTIMATED LEVEL";
           srcBadge.className = "chip est";
         } else {
-          srcBadge.innerText = "THE BEST SMC SCAN";
+          srcBadge.innerText = "BALANCED SMC SCAN";
           srcBadge.className = "chip live";
         }
 
@@ -4049,7 +4055,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       } finally {
         if (aiBox) aiBox.classList.remove("scanning");
         btn.disabled = false;
-        btn.innerText = "THE BEST SCAN: STRUCTURE, SWEEP, BOS/CHoCH, P&D, OB, FVG & LEVELS";
+        btn.innerText = "BALANCED SCAN: STRUCTURE, SWEEP, BOS/CHoCH, P&D, OB, FVG & LEVELS";
       }
     }
 
@@ -4160,17 +4166,15 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
               <strong>${s.direction} • ${s.sym} (${s.tf})${s.grade ? " • " + s.grade : ""}${s.autoSaved ? " • AUTO" : ""}</strong>
               <span class="outcome-pill ${oc}">${oc}</span>
             </div>
-            <div style="font-size:12px;color:#cbd5e1;margin-bottom:6px;">Entry: ${s.entry} | SL: ${s.sl} | TP1: ${s.tp1} | TP2: ${s.tp2} | TP3: ${s.tp3 || "-"}</div>
-            ${s.sell_level || s.buy_level ? `<div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">Sell Level: ${s.sell_level || "-"} • Buy Level: ${s.buy_level || "-"} • 50% EQ: ${s.pd_equilibrium || "-"}</div>` : ""}
+            <div style="font-size:12px;color:#cbd5e1;margin-bottom:6px;">Entry: ${s.entry} | SL: ${s.sl} | TP1: ${s.tp1} | TP2: ${s.tp2 || "-"}</div>
+            ${s.sell_level || s.buy_level ? `<div style="font-size:11px;color:var(--muted);margin-bottom:6px;">Sell: ${s.sell_level || "-"} • Buy: ${s.buy_level || "-"}</div>` : ""}
             ${s.journal_note ? `<div style="font-size:11px;color:#7dd3fc;margin-bottom:6px;">Note: ${s.journal_note}</div>` : ""}
-            <div style="font-size:10px;color:var(--muted);">${s.snapTime || s.time}</div>
-            <div class="btn-row" style="margin-top:8px;">
-              <button class="out-btn win" onclick="setSignalOutcomeById('${s.id}', 'WIN')">Mark WIN</button>
-              <button class="out-btn lose" onclick="setSignalOutcomeById('${s.id}', 'LOSE')">Mark LOSE</button>
-              <button class="out-btn accent" onclick="loadSavedSignalById('${s.id}')">Terminal</button>
-            </div>
-            <div style="margin-top:6px;text-align:right;">
-              <button class="mini-btn" onclick="deleteSignalById('${s.id}')">Delete</button>
+            <div style="font-size:10px;color:var(--muted);margin-bottom:8px;">${s.snapTime || s.time || ""}</div>
+            <div class="btn-row" style="grid-template-columns:repeat(4,1fr);">
+              <button class="out-btn win" onclick="setSignalOutcomeById('${s.id}','WIN')">WIN</button>
+              <button class="out-btn lose" onclick="setSignalOutcomeById('${s.id}','LOSE')">LOSE</button>
+              <button class="out-btn accent" onclick="loadSavedSignalById('${s.id}')">Calc Lot</button>
+              <button class="out-btn" onclick="deleteSignalById('${s.id}')">Del</button>
             </div>
           </div>
         `;
