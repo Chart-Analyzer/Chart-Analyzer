@@ -1387,13 +1387,13 @@
         <textarea id="newsInput" rows="2" placeholder="Auto-filled by news clock or paste CPI, NFP, FOMC, Fed news here"></textarea>
 
         <span class="field-label">TRADE JOURNAL NOTE (OPTIONAL — SAVED WITH SIGNAL)</span>
-        <input type="text" id="journalNoteInput" placeholder="e.g. Structure SL + Reachable TP1/TP2/TP3 + ICT + MSNR + SMC + CRT" />
+        <input type="text" id="journalNoteInput" placeholder="e.g. Premium SELL / Discount BUY + Structure SL + TP1/TP2/TP3 + ICT + MSNR + SMC + CRT" />
 
         <span class="field-label">NOTES FOR THE AI (OPTIONAL)</span>
-        <textarea id="notesInput" rows="2" placeholder="Example: Read exact price from chart axis, realistic reachable TP1/TP2/TP3 & real SL"></textarea>
+        <textarea id="notesInput" rows="2" placeholder="Example: Avoid buy high / sell low, wait for Premium/Discount & confirmation"></textarea>
 
         <button class="gen-btn" id="genBtn" onclick="runAnalysis()">BALANCED ICT + MSNR + SMC + CRT SCAN</button>
-        <div class="status-line" id="statusLine">Ready — Real-Time 3s Live Tick + Structure SL & Reachable TP + Signal Card + ICT + MSNR + SMC + CRT Scan active.</div>
+        <div class="status-line" id="statusLine">Ready — Real-Time 3s Live Tick + Premium/Discount Guard + Structure SL/TP active.</div>
 
         <div class="ai-box" id="aiBoxCard">
           <div class="sec-row" style="margin-bottom:8px;">
@@ -1421,7 +1421,7 @@
           </div>
 
           <div class="ai-top">
-            <span>REAL-TIME LIVE TICK + STRUCTURE SL/TP + ICT + MSNR + SMC + CRT</span>
+            <span>REAL-TIME LIVE TICK + P&D GUARD + ICT + MSNR + SMC + CRT</span>
             <span id="aiRightLabel">Watching XAUUSD</span>
           </div>
           <div class="robot-stage">
@@ -1473,9 +1473,9 @@
             </svg>
           </div>
           <div class="progress-track"><div class="progress-fill" id="progFill" style="width:100%;"></div></div>
-          <div class="ai-step-text" id="aiStepText">Real-Time 3s Live Tick + Structure SL & Reachable TP + ICT/MSNR/SMC/CRT ready...</div>
+          <div class="ai-step-text" id="aiStepText">Real-Time 3s Live Tick + Premium/Discount Guard + ICT/MSNR/SMC/CRT ready...</div>
           <div class="ai-summary-box" id="aiSummaryBox">
-            Upload Entry + HTF chart screenshots above (with price axis visible) and tap <strong>BALANCED ICT + MSNR + SMC + CRT SCAN</strong> for signals built on equal ICT, MSNR, SMC & CRT confluence with reachable TP1/TP2/TP3 and real SL.
+            Upload Entry + HTF chart screenshots above (with price axis visible) and tap <strong>BALANCED ICT + MSNR + SMC + CRT SCAN</strong> for signals built on equal ICT, MSNR, SMC & CRT confluence with Premium/Discount awareness.
           </div>
           <div class="ai-foot">Real-Time Live Tick + Structure SL/TP + Signal Card + ICT + MSNR + SMC + CRT. Not financial advice.</div>
         </div>
@@ -1722,7 +1722,7 @@
         <div style="min-width:0;">
           <div class="page-title" style="font-size:20px;">Live Chart</div>
           <div style="font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="liveGoldFeedStatus">
-            XAUUSD (H4 + M15) • Real-Time Live Tick + Structure SL & TP + ICT/MSNR/SMC/CRT
+            XAUUSD (H4 + M15) • Real-Time Live Tick + P&D Guard + ICT/MSNR/SMC/CRT
           </div>
         </div>
 
@@ -1798,7 +1798,7 @@
       </div>
 
       <div class="status-line" id="liveChartStatusLine" style="margin-top:8px;">
-        រើស Entry TF (M5–H4) & Macro HTF ខាងលើ រួចចុច ⚡ FULL LIVE SCAN — Balanced ICT + MSNR + SMC + CRT & Structure SL/TP កំពុងដំណើរការ។
+        រើស Entry TF (M5–H4) & Macro HTF ខាងលើ រួចចុច ⚡ FULL LIVE SCAN — មានតម្រង Premium/Discount ការពារ Buy High / Sell Low។
       </div>
 
       <div id="liveChartInlineResult" class="card" style="display:none;margin-top:12px;"></div>
@@ -1946,27 +1946,23 @@
       const fmt = v => Number(v).toFixed(decimals);
       const curNum = Number(r.current_price || baseNum);
 
-      // 1) ICT pillar (OTE / Killzone / DOL)
       const hasIctOte = !!(r.ict_ote_killzone && !/^-$/.test(String(r.ict_ote_killzone).trim()));
       const hasIctDol = !!(r.ict_dol && !/^-$/.test(String(r.ict_dol).trim()));
       const ictScore = (hasIctOte ? 1 : 0) + (hasIctDol ? 1 : 0);
 
-      // 2) MSNR pillar (Swing structure & S&R / Supply-Demand)
       const hasMsnrStruct = !!(r.msnr_structure && !/^-$/.test(String(r.msnr_structure).trim()));
       const hasMsnrSd = !!(r.msnr_supply_demand && !/^-$/.test(String(r.msnr_supply_demand).trim()));
       const msnrScore = (hasMsnrStruct ? 1 : 0) + (hasMsnrSd ? 1 : 0);
 
-      // 3) SMC pillar (Sweep / BOS-CHoCH / OB / FVG / P&D)
       const hasSmcSweep = !!(r.liquidity_sweep && !/^-$/.test(String(r.liquidity_sweep).trim()));
       const hasSmcShift = !!(r.structure_shift && !/^-$/.test(String(r.structure_shift).trim()));
       const hasSmcZone = !!((r.order_block && !/^-$/.test(String(r.order_block).trim())) || (r.fvg_zone && !/^-$/.test(String(r.fvg_zone).trim())));
       const smcScore = (hasSmcSweep ? 1 : 0) + (hasSmcShift ? 1 : 0) + (hasSmcZone ? 1 : 0);
 
-      // 4) CRT pillar (supporting check, not sole driver)
       const crtAligned = (isSell && curNum >= crtMid) || (isBuy && curNum <= crtMid);
       const crtScore = crtAligned ? 1 : 0;
 
-      const totalPillarsAligned = ictScore + msnrScore + smcScore + crtScore; // out of 8 checks
+      const totalPillarsAligned = ictScore + msnrScore + smcScore + crtScore;
 
       const rangeSweepText = r.crt_range_sweep || (
         isSell
@@ -2232,6 +2228,10 @@
       const sessionFilter = getSessionFilterValue();
       const balancedSlDist = getBalancedSlDistance(sym, tf);
       return `EQUAL-WEIGHT MULTI-FRAMEWORK SCAN DIRECTIVE — ICT + MSNR + SMC + CRT (${isLive ? "FULL LIVE" : "DEEP SCREENSHOT"}):
+- ANTI-CHASE / NO "BUY HIGH OR SELL LOW" RULE:
+  * NEVER place BUY entry at stretched highs / resistance / premium without pullback to Discount/OB/Demand/OTE or verified breakout-retest.
+  * NEVER place SELL entry at stretched lows / support / discount without pullback to Premium/OB/Supply/OTE or verified breakdown-retest.
+  * For BUY LIMIT, place entry at or below current price (pullback into Discount / Demand / OB / OTE). For SELL LIMIT, place entry at or above current price (pullback into Premium / Supply / OB / OTE).
 - IMPORTANT BALANCE RULE: Do NOT base the signal solely or primarily on CRT! Weight all four frameworks equally:
   1) ICT: OTE (62%-79% Fib), active Killzone/session, displacement/FVG/sweep, and Draw on Liquidity (DOL).
   2) MSNR: Market structure (HH/HL/LH/LL), fresh/flipped S&R levels, and Supply/Demand zones.
@@ -2243,7 +2243,7 @@
   * TP1: Nearest high-probability structure / liquidity / 50% reaction level (~1:1.15R).
   * TP2: Main structure swing / MSNR Supply-Demand / OB target (~1:1.95R).
   * TP3: HTF Draw on Liquidity (DOL) / runner target (~1:3.10R).
-- Analyze ${sym} across Macro HTF ${macroTf} and Entry LTF ${tf} (Anchor Price: ${price || "READ DIRECTLY FROM CHART PRICE AXIS"}).
+- Analyze ${sym} across Macro HTF ${macroTf} and Entry LTF ${tf} (Anchor Price: ${price ? price : "READ DIRECTLY FROM CHART PRICE AXIS"}).
 - Session Filter Preference: ${sessionFilter}.
 - STRICT DIRECTION ORDER RULE:
   * If direction is BUY: sl < entry < tp1 < tp2 < tp3.
@@ -2547,7 +2547,7 @@
       const sym = (document.getElementById("symbolInput")?.value || "XAUUSD").trim().toUpperCase();
       const feedEl = document.getElementById("liveGoldFeedStatus");
       if (feedEl) {
-        feedEl.innerText = `${sym} (${selectedMacroTF} + ${selectedTF}) • Real-Time Live Tick + Structure SL & TP + ICT/MSNR/SMC/CRT`;
+        feedEl.innerText = `${sym} (${selectedMacroTF} + ${selectedTF}) • Real-Time Live Tick + P&D Guard + ICT/MSNR/SMC/CRT`;
       }
       updateQuickPriceButtonLabels();
     }
@@ -2662,7 +2662,7 @@
       if (feedEl) {
         feedEl.innerText = clean
           ? `${sym} (${selectedMacroTF} + ${selectedTF}) • Anchor: ${clean}`
-          : `${sym} (${selectedMacroTF} + ${selectedTF}) • Real-Time Live Tick + Structure SL & TP + ICT/MSNR/SMC/CRT`;
+          : `${sym} (${selectedMacroTF} + ${selectedTF}) • Real-Time Live Tick + P&D Guard + ICT/MSNR/SMC/CRT`;
       }
       if (clean) {
         const parsed = normalizeAssetPrice(clean, sym);
@@ -2860,7 +2860,7 @@
       if (feedEl) {
         feedEl.innerText = info.price
           ? `${sym} (${selectedMacroTF} + ${selectedTF}) • ${info.source}: ${info.price} (${liveTickState.timeStr || "LIVE"})`
-          : `${sym} (${selectedMacroTF} + ${selectedTF}) • Real-Time Live Tick + Structure SL & TP + ICT/MSNR/SMC/CRT`;
+          : `${sym} (${selectedMacroTF} + ${selectedTF}) • Real-Time Live Tick + P&D Guard + ICT/MSNR/SMC/CRT`;
       }
       if (info.price) {
         if (tabInp && (fillInput || !tabInp.value.trim())) tabInp.value = info.price;
@@ -3050,7 +3050,7 @@
       const btn = document.getElementById("analyzeLiveGoldFullBtn");
       const liveStatus = document.getElementById("liveChartStatusLine");
       if (btn) { btn.disabled = true; btn.innerHTML = "<span>⏳</span><span>ICT+MSNR+SMC+CRT...</span>"; }
-      if (liveStatus) liveStatus.innerText = `Live Tick + Structure SL & Reachable TP + ICT/MSNR/SMC/CRT scanning ${sym} (${macroTf} + ${tf}) @ ${priceDisplay}...`;
+      if (liveStatus) liveStatus.innerText = `Live Tick + P&D Guard + Structure SL/TP scanning ${sym} (${macroTf} + ${tf}) @ ${priceDisplay}...`;
 
       try {
         const prompt = `You are a thorough institutional Gold (XAUUSD) and multi-asset ICT + MSNR + SMC + CRT market analyst performing a balanced live-chart scan on ${sym} (Entry TF: ${tf}, Macro HTF: ${macroTf}).
@@ -3585,14 +3585,27 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const decimals = base >= 100 ? 2 : (base >= 1 ? 4 : 5);
       const step = base >= 20000 ? 250.0 : (base >= 1000 ? 3.5 : (base >= 100 ? 1.0 : 0.0015));
 
+      const eqDefault = (base + step * 3.8 + (base - step * 3.8)) / 2;
+      const eqNum = normalizeAssetPrice(r.pd_equilibrium, sym) || eqDefault;
+
       let rawDir = String(r.direction || "").trim().toUpperCase();
       let bullScore = parseInt(r.bullish_score, 10);
       let bearScore = parseInt(r.bearish_score, 10);
 
+      // Prevent blind "buy high" / "sell low" when direction is ambiguous or stretched against 50% EQ
       if (rawDir !== "BUY" && rawDir !== "SELL" && rawDir !== "WAIT") {
         if (!isNaN(bullScore) && !isNaN(bearScore) && bullScore !== bearScore) {
           rawDir = bullScore > bearScore ? "BUY" : "SELL";
         } else {
+          rawDir = base > eqNum ? "SELL" : "BUY";
+        }
+      }
+
+      if (usedEstimatedFallback && rawDir !== "WAIT") {
+        // Avoid chasing stretched highs with BUY or stretched lows with SELL on fallback
+        if (rawDir === "BUY" && base > eqNum + step * 1.1) {
+          rawDir = "SELL";
+        } else if (rawDir === "SELL" && base < eqNum - step * 1.1) {
           rawDir = "BUY";
         }
       }
@@ -3609,8 +3622,18 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       r.current_price = toSinglePrice(r.current_price, base);
       r.is_estimated = usedEstimatedFallback;
 
-      const defaultEntryNum = isSell ? (base + step * 0.35) : (isBuy ? (base - step * 0.35) : base);
-      const singleEntryNum = normalizeAssetPrice(r.entry, sym) || defaultEntryNum;
+      // Pullback-aware entry (avoid buying top wick or selling bottom wick)
+      const pullbackOffset = step * 0.45;
+      const defaultEntryNum = isSell
+        ? Math.max(base, eqNum + step * 0.25)
+        : (isBuy ? Math.min(base, eqNum - step * 0.25) : base);
+
+      let singleEntryNum = normalizeAssetPrice(r.entry, sym) || defaultEntryNum;
+      if (isBuy && singleEntryNum > base + pullbackOffset) {
+        singleEntryNum = Math.min(base, defaultEntryNum);
+      } else if (isSell && singleEntryNum < base - pullbackOffset) {
+        singleEntryNum = Math.max(base, defaultEntryNum);
+      }
 
       const targetSlDist = getBalancedSlDistance(sym, activeTf);
       const effectiveGuard = Math.min(guardVal, targetSlDist * 0.35);
@@ -3648,6 +3671,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
             ? Math.min(tp2Num - (tpProf.d3 - tpProf.d2) * 0.70, singleEntryNum - tpProf.d3)
             : (singleEntryNum + tpProf.d3));
 
+      r.direction = rawDir;
       r.entry = singleEntryNum.toFixed(decimals);
       r.map_entry = r.entry;
       r.sl = formatTenDigitSL(guardedSlNum, sym);
@@ -3702,26 +3726,25 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       r.confluence_score = `${finalScore}/100`;
 
       if (!r.score_reason) {
-        r.score_reason = `ICT (${mf.ictScore}/2) + MSNR (${mf.msnrScore}/2) + SMC (${mf.smcScore}/3) + CRT (${mf.crtScore}/1) -> ${isSell ? "Bearish" : (isBuy ? "Bullish" : "Neutral")} confluence ${r.confluence_score}.`;
+        r.score_reason = `ICT (${mf.ictScore}/2) + MSNR (${mf.msnrScore}/2) + SMC (${mf.smcScore}/3) + CRT (${mf.crtScore}/1) -> ${isSell ? "Bearish" : (isBuy ? "Bullish" : "Neutral")} confluence ${r.confluence_score} (anti-chase P&D checked).`;
       }
 
       if (!r.confirmation_trigger) {
         r.confirmation_trigger = isSell
-          ? `SELL Trigger: ICT/SMC bearish shift + MSNR supply/S&R + CRT Mid ${r.crt_mid} rejection -> Enter ${r.entry}, Real SL ${r.sl}, TP ${r.tp1} / ${r.tp2} / ${r.tp3}.`
+          ? `SELL Trigger (No Sell Low): Wait for pullback into Premium/Supply/OB near ${r.entry} + ICT/SMC bear shift & CRT rejection -> SL ${r.sl}, TP ${r.tp1} / ${r.tp2} / ${r.tp3}.`
           : (isBuy
-              ? `BUY Trigger: ICT/SMC bullish shift + MSNR demand/S&R + CRT Mid ${r.crt_mid} hold -> Enter ${r.entry}, Real SL ${r.sl}, TP ${r.tp1} / ${r.tp2} / ${r.tp3}.`
+              ? `BUY Trigger (No Buy High): Wait for pullback into Discount/Demand/OB near ${r.entry} + ICT/SMC bull shift & CRT reclaim -> SL ${r.sl}, TP ${r.tp1} / ${r.tp2} / ${r.tp3}.`
               : `Wait for ICT + MSNR + SMC + CRT alignment before entering.`);
       }
 
-      const eqDefault = (Number(r.key_res_major) + Number(r.key_sup_major)) / 2;
-      r.pd_equilibrium = toSinglePrice(r.pd_equilibrium, eqDefault);
+      r.pd_equilibrium = toSinglePrice(r.pd_equilibrium, eqNum);
       r.pd_discount = toSinglePrice(r.pd_discount, (Number(r.key_sup_major) + Number(r.pd_equilibrium)) / 2);
       r.pd_premium = toSinglePrice(r.pd_premium, (Number(r.key_res_major) + Number(r.pd_equilibrium)) / 2);
       const curNum = Number(r.current_price);
-      const eqNum = Number(r.pd_equilibrium);
+      const eqFinal = Number(r.pd_equilibrium);
       if (!r.pd_zone_current || !["DISCOUNT", "PREMIUM", "EQUILIBRIUM"].includes(String(r.pd_zone_current).toUpperCase())) {
-        if (Math.abs(curNum - eqNum) <= step * 0.15) r.pd_zone_current = "EQUILIBRIUM";
-        else r.pd_zone_current = curNum > eqNum ? "PREMIUM" : "DISCOUNT";
+        if (Math.abs(curNum - eqFinal) <= step * 0.15) r.pd_zone_current = "EQUILIBRIUM";
+        else r.pd_zone_current = curNum > eqFinal ? "PREMIUM" : "DISCOUNT";
       } else {
         r.pd_zone_current = String(r.pd_zone_current).toUpperCase();
       }
@@ -4135,455 +4158,251 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
-      } catch (e) {
-        console.warn("Telegram worker alert failed:", e);
-      }
+      } catch (_) {}
     }
 
-    function sendAlert(title, body, meta = {}) {
-      const cooldownKey = `${meta.id || title}|${body}`;
-      const lastFired = recentAlertMap.get(cooldownKey) || 0;
-      if (Date.now() - lastFired < ALERT_COOLDOWN_MS) return;
-      recentAlertMap.set(cooldownKey, Date.now());
+    function triggerSignalAlert(title, body, alertMeta = {}) {
+      const dedupeKey = `${alertMeta.sym || ""}|${alertMeta.eventLabel || title}`;
+      const now = Date.now();
+      const prevTs = recentAlertMap.get(dedupeKey) || 0;
+      if (now - prevTs < ALERT_COOLDOWN_MS) return;
+      recentAlertMap.set(dedupeKey, now);
 
       playAlertSound();
+      showToast(`${title}: ${body}`);
       if ("Notification" in window && Notification.permission === "granted") {
-        try {
-          new Notification(title, { body });
-        } catch (_) {}
+        new Notification(title, { body });
       }
       sendAlertToTelegramWorker({
-        outcome: meta.outcome || (title.includes("WIN") ? "WIN" : (title.includes("LOSE") ? "LOSE" : "ALERT")),
-        direction: meta.direction || "",
-        sym: meta.sym || (document.getElementById("symbolInput")?.value || "XAUUSD"),
-        tf: meta.tf || selectedTF || "M15",
-        reason: body,
-        price: meta.price || "",
-        entry: meta.entry || "",
-        sl: meta.sl || "",
-        tp1: meta.tp1 || "",
-        tp2: meta.tp2 || "",
-        tp3: meta.tp3 || "",
-        message: `*${title}*\n${body}`
+        sym: alertMeta.sym || "XAUUSD",
+        tf: alertMeta.tf || "M15",
+        direction: alertMeta.direction || "SIGNAL",
+        outcome: alertMeta.outcome || "ALERT",
+        reason: alertMeta.eventLabel || title,
+        price: alertMeta.price || "",
+        entry: alertMeta.entry || "",
+        sl: alertMeta.sl || "",
+        tp1: alertMeta.tp1 || "",
+        tp2: alertMeta.tp2 || "",
+        tp3: alertMeta.tp3 || ""
       });
-      showToast(`${title}: ${body}`);
     }
 
-    async function requestNotifPermission() {
-      if (!closeRegisterModalIfValid()) return;
-      if (!("Notification" in window)) return showToast("Notifications not supported");
-      const perm = await Notification.requestPermission();
-      showToast("Notification permission: " + perm);
+    function requestNotifPermission() {
+      if (!("Notification" in window)) return showToast("Browser does not support notifications");
+      Notification.requestPermission().then(perm => {
+        showToast("Notification permission: " + perm);
+      });
     }
 
     function startWatcherLoop(silent = false) {
       if (watcherTimer) clearInterval(watcherTimer);
-      const btn = document.getElementById("toggleWatcherBtn");
-      const txt = document.getElementById("watcherStatusText");
-      if (btn) btn.innerText = "Stop Watcher";
-      if (txt) txt.innerText = `Watcher: ON (${getAlertConditionValue()}) — Checking OPEN signals every 20s.`;
-      checkLiveTpSl(silent);
-      watcherTimer = setInterval(() => checkLiveTpSl(true), 20000);
+      watcherTimer = setInterval(checkAllOpenSignalsNow, 20000);
+      document.getElementById("toggleWatcherBtn").innerText = "Stop Watcher";
+      updateAlertConditionLabel();
+      if (!silent) showToast("Live TP/SL Watcher started");
     }
 
     function toggleWatcher() {
-      if (!closeRegisterModalIfValid()) return;
       if (watcherTimer) {
         clearInterval(watcherTimer);
         watcherTimer = null;
         document.getElementById("toggleWatcherBtn").innerText = "Start Watcher";
-        document.getElementById("watcherStatusText").innerText = "Watcher: OFF — Tap Start Watcher to monitor TP1/TP2/TP3/SL hits.";
-        showToast("Watcher stopped");
+        document.getElementById("watcherStatusText").innerText = "Watcher: Paused.";
+        showToast("Watcher paused");
+      } else {
+        startWatcherLoop(false);
+      }
+    }
+
+    async function runManualPriceCheckNow() {
+      if (!closeRegisterModalIfValid()) return;
+      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
+      const openSignals = list.filter(x => (x.outcome || "OPEN") === "OPEN");
+      if (!openSignals.length) {
+        return showToast("No OPEN signals to check");
+      }
+
+      const activeSym = (document.getElementById("symbolInput")?.value || "XAUUSD").trim().toUpperCase();
+      const activeInfo = await fetchRealPriceForSymbol(activeSym);
+      if (!isNaN(activeInfo.num) && activeInfo.num > 0) {
+        evaluateOpenSignalsAgainstPrice(activeSym, activeInfo.num);
         return;
       }
-      startWatcherLoop(false);
-      showToast("Watcher started (20s loop)");
-    }
 
-    function runManualPriceCheckNow() {
-      if (!closeRegisterModalIfValid()) return;
-      checkLiveTpSl(false);
-    }
-
-    function parseNum(v) {
-      if (v === null || v === undefined) return NaN;
-      const clean = String(v).replace(/,/g, "").trim();
-      if (!clean) return NaN;
-      const matches = clean.match(/\d+(\.\d+)?/g);
-      if (!matches || !matches.length) return NaN;
-      const n = parseFloat(matches[0]);
-      return isNaN(n) ? NaN : n;
-    }
-
-    function extractMidPrice(v) {
-      if (v === null || v === undefined) return NaN;
-      const clean = String(v).replace(/,/g, "").trim();
-      if (!clean) return NaN;
-      const matches = clean.match(/\d+(\.\d+)?/g);
-      if (!matches || !matches.length) return NaN;
-      if (matches.length >= 2 && (clean.includes("-") || clean.includes("–") || clean.includes("to") || clean.includes("/"))) {
-        const a = parseFloat(matches[0]);
-        const b = parseFloat(matches[1]);
-        if (!isNaN(a) && !isNaN(b)) return (a + b) / 2;
-      }
-      const n = parseFloat(matches[0]);
-      return isNaN(n) ? NaN : n;
+      await checkAllOpenSignalsNow();
+      showToast("Checked live price feed");
     }
 
     function evaluateOpenSignalsAgainstPrice(symRaw, curPriceNum) {
-      const cur = parseFloat(curPriceNum);
-      if (isNaN(cur) || cur <= 0) return false;
-      const sym = String(symRaw || "").trim().toUpperCase();
-      const alertMode = getAlertConditionValue();
+      const sym = String(symRaw || "XAUUSD").trim().toUpperCase();
+      const p = Number(curPriceNum);
+      if (isNaN(p) || p <= 0) return;
 
       const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
       let changed = false;
 
-      list.forEach(item => {
-        if (!item || (item.outcome || "OPEN") !== "OPEN") return;
-        const itemSym = String(item.sym || "").trim().toUpperCase();
-        if (sym && itemSym && itemSym !== sym) return;
+      for (const item of list) {
+        if ((item.outcome || "OPEN") !== "OPEN") continue;
+        if (String(item.sym || "XAUUSD").trim().toUpperCase() !== sym) continue;
 
-        const dir = String(item.direction || "").toUpperCase();
-        if (dir !== "BUY" && dir !== "SELL") return;
-
-        const scoreVal = parseInt(item.confluence_score || item.confidence, 10) || 85;
-        if (alertMode === "SWEEP_BOS_ONLY" && scoreVal < 85) return;
+        const isBuy = item.direction === "BUY";
+        const isSell = item.direction === "SELL";
+        if (!isBuy && !isSell) continue;
 
         const sl = parseNum(item.sl);
         const tp1 = parseNum(item.tp1);
         const tp2 = parseNum(item.tp2);
         const tp3 = parseNum(item.tp3);
+        const cond = getAlertConditionValue();
 
-        if (dir === "BUY") {
-          if (!isNaN(sl) && cur <= sl) {
-            item.outcome = "LOSE";
-            item.closedAt = new Date().toLocaleString();
-            changed = true;
-            sendAlert(`SL HIT (LOSE) • ${item.sym}`, `BUY ${item.sym} hit SL @ ${cur} (SL: ${sl})`, { ...item, price: cur });
-          } else if (alertMode === "TP2_OR_SL") {
-            if (!isNaN(tp2) && cur >= tp2) {
-              item.outcome = "WIN";
-              item.closedAt = new Date().toLocaleString();
-              changed = true;
-              sendAlert(`TP2 HIT (WIN) • ${item.sym}`, `BUY ${item.sym} hit TP2 @ ${cur} (TP2: ${tp2})`, { ...item, price: cur });
-            } else if (!isNaN(tp1) && cur >= tp1 && !item.tp1Alerted) {
-              item.tp1Alerted = true;
-              changed = true;
-              sendAlert(`TP1 HIT • ${item.sym}`, `BUY ${item.sym} hit TP1 @ ${cur} — move SL to BE!`, { ...item, price: cur });
-            }
-          } else {
-            if (!isNaN(tp3) && cur >= tp3) {
-              item.outcome = "WIN";
-              item.closedAt = new Date().toLocaleString();
-              changed = true;
-              sendAlert(`TP3 HIT (WIN) • ${item.sym}`, `BUY ${item.sym} hit TP3 @ ${cur} (TP3: ${tp3})`, { ...item, price: cur });
-            } else if (!isNaN(tp2) && cur >= tp2 && !item.tp2Alerted) {
-              item.tp2Alerted = true;
-              changed = true;
-              sendAlert(`TP2 HIT • ${item.sym}`, `BUY ${item.sym} hit TP2 @ ${cur} — lock major profit!`, { ...item, price: cur });
-            } else if (!isNaN(tp1) && cur >= tp1 && !item.tp1Alerted) {
-              item.tp1Alerted = true;
-              changed = true;
-              sendAlert(`TP1 HIT • ${item.sym}`, `BUY ${item.sym} hit TP1 @ ${cur} — move SL to BE!`, { ...item, price: cur });
-            }
+        let hitLabel = "";
+        let nextOutcome = "OPEN";
+
+        if (isBuy) {
+          if (!isNaN(sl) && p <= sl) {
+            hitLabel = "SL HIT";
+            nextOutcome = "LOSE";
+          } else if (!isNaN(tp3) && p >= tp3) {
+            hitLabel = "TP3 HIT";
+            nextOutcome = "WIN";
+          } else if (!isNaN(tp2) && p >= tp2 && cond !== "SWEEP_BOS_ONLY") {
+            hitLabel = "TP2 HIT";
+            nextOutcome = "WIN";
+          } else if (!isNaN(tp1) && p >= tp1 && cond === "ANY_TP_SL") {
+            hitLabel = "TP1 HIT";
+            nextOutcome = "WIN";
           }
-        } else if (dir === "SELL") {
-          if (!isNaN(sl) && cur >= sl) {
-            item.outcome = "LOSE";
-            item.closedAt = new Date().toLocaleString();
-            changed = true;
-            sendAlert(`SL HIT (LOSE) • ${item.sym}`, `SELL ${item.sym} hit SL @ ${cur} (SL: ${sl})`, { ...item, price: cur });
-          } else if (alertMode === "TP2_OR_SL") {
-            if (!isNaN(tp2) && cur <= tp2) {
-              item.outcome = "WIN";
-              item.closedAt = new Date().toLocaleString();
-              changed = true;
-              sendAlert(`TP2 HIT (WIN) • ${item.sym}`, `SELL ${item.sym} hit TP2 @ ${cur} (TP2: ${tp2})`, { ...item, price: cur });
-            } else if (!isNaN(tp1) && cur <= tp1 && !item.tp1Alerted) {
-              item.tp1Alerted = true;
-              changed = true;
-              sendAlert(`TP1 HIT • ${item.sym}`, `SELL ${item.sym} hit TP1 @ ${cur} — move SL to BE!`, { ...item, price: cur });
-            }
-          } else {
-            if (!isNaN(tp3) && cur <= tp3) {
-              item.outcome = "WIN";
-              item.closedAt = new Date().toLocaleString();
-              changed = true;
-              sendAlert(`TP3 HIT (WIN) • ${item.sym}`, `SELL ${item.sym} hit TP3 @ ${cur} (TP3: ${tp3})`, { ...item, price: cur });
-            } else if (!isNaN(tp2) && cur <= tp2 && !item.tp2Alerted) {
-              item.tp2Alerted = true;
-              changed = true;
-              sendAlert(`TP2 HIT • ${item.sym}`, `SELL ${item.sym} hit TP2 @ ${cur} — lock major profit!`, { ...item, price: cur });
-            } else if (!isNaN(tp1) && cur <= tp1 && !item.tp1Alerted) {
-              item.tp1Alerted = true;
-              changed = true;
-              sendAlert(`TP1 HIT • ${item.sym}`, `SELL ${item.sym} hit TP1 @ ${cur} — move SL to BE!`, { ...item, price: cur });
-            }
+        } else if (isSell) {
+          if (!isNaN(sl) && p >= sl) {
+            hitLabel = "SL HIT";
+            nextOutcome = "LOSE";
+          } else if (!isNaN(tp3) && p <= tp3) {
+            hitLabel = "TP3 HIT";
+            nextOutcome = "WIN";
+          } else if (!isNaN(tp2) && p <= tp2 && cond !== "SWEEP_BOS_ONLY") {
+            hitLabel = "TP2 HIT";
+            nextOutcome = "WIN";
+          } else if (!isNaN(tp1) && p <= tp1 && cond === "ANY_TP_SL") {
+            hitLabel = "TP1 HIT";
+            nextOutcome = "WIN";
           }
         }
-      });
+
+        if (hitLabel) {
+          item.outcome = nextOutcome;
+          item.closedAt = new Date().toLocaleString();
+          item.closedPrice = p;
+          changed = true;
+          triggerSignalAlert(
+            `${hitLabel} • ${sym} ${item.direction}`,
+            `Price ${p} triggered ${hitLabel} (Entry ${item.entry}, SL ${item.sl}, TP1 ${item.tp1}, TP2 ${item.tp2}, TP3 ${item.tp3})`,
+            {
+              sym,
+              tf: item.tf,
+              direction: item.direction,
+              outcome: nextOutcome,
+              eventLabel: hitLabel,
+              price: p,
+              entry: item.entry,
+              sl: item.sl,
+              tp1: item.tp1,
+              tp2: item.tp2,
+              tp3: item.tp3
+            }
+          );
+        }
+      }
 
       if (changed) {
         localStorage.setItem("saved_chart_signals", JSON.stringify(list));
         renderSaved();
         updateWinStats();
       }
-      return changed;
     }
 
-    async function checkLiveTpSl(silent = false) {
+    async function checkAllOpenSignalsNow() {
       const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
       const openItems = list.filter(x => (x.outcome || "OPEN") === "OPEN");
-      if (!openItems.length) {
-        if (!silent) showToast("No OPEN signals to check");
-        return;
-      }
+      if (!openItems.length) return;
 
-      const symbols = [...new Set(openItems.map(x => (x.sym || "").trim().toUpperCase()).filter(Boolean))];
-      let anyChecked = false;
-
-      for (const sym of symbols) {
-        const info = await fetchRealPriceForSymbol(sym);
-        const cur = info.num;
-        if (isNaN(cur) || cur <= 0) continue;
-        anyChecked = true;
-        evaluateOpenSignalsAgainstPrice(sym, cur);
-      }
-
-      if (!silent) {
-        showToast(anyChecked ? "Checked OPEN signals against live price" : "No live price feed available right now");
-      }
-    }
-
-    function computeWinStats() {
-      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
-      let wins = 0, losses = 0, openCount = 0;
-      let buyW = 0, buyL = 0, sellW = 0, sellL = 0;
-
-      list.forEach(item => {
-        const st = item.outcome || "OPEN";
-        const dir = (item.direction || "").toUpperCase();
-        if (st === "WIN") {
-          wins++;
-          if (dir === "BUY") buyW++;
-          if (dir === "SELL") sellW++;
-        } else if (st === "LOSE") {
-          losses++;
-          if (dir === "BUY") buyL++;
-          if (dir === "SELL") sellL++;
-        } else {
-          openCount++;
+      const syms = Array.from(new Set(openItems.map(x => String(x.sym || "XAUUSD").trim().toUpperCase())));
+      for (const s of syms) {
+        const info = await fetchRealPriceForSymbol(s);
+        if (!isNaN(info.num) && info.num > 0) {
+          evaluateOpenSignalsAgainstPrice(s, info.num);
         }
-      });
-
-      const closed = wins + losses;
-      const winRate = closed > 0 ? Math.round((wins / closed) * 100) : 0;
-      const buyWr = (buyW + buyL) > 0 ? Math.round((buyW / (buyW + buyL)) * 100) : 0;
-      const sellWr = (sellW + sellL) > 0 ? Math.round((sellW / (sellW + sellL)) * 100) : 0;
-      return { wins, losses, openCount, closed, winRate, buyW, buyL, buyWr, sellW, sellL, sellWr };
-    }
-
-    function updateWinStats() {
-      const s = computeWinStats();
-      const wrText = s.closed > 0 ? `${s.winRate}%` : "0%";
-      document.getElementById("topWinRateBadge").innerText = `WR ${wrText}`;
-      document.getElementById("ovWinRate").innerText = wrText;
-      document.getElementById("ovWins").innerText = s.wins;
-      document.getElementById("ovLosses").innerText = s.losses;
-      document.getElementById("ovEdgeBreakdown").innerText =
-        `Closed Trades: ${s.closed} (${s.wins}W / ${s.losses}L) • Open Signals: ${s.openCount} • BUY WR: ${s.buyWr}% (${s.buyW}W/${s.buyL}L) • SELL WR: ${s.sellWr}% (${s.sellW}W/${s.sellL}L)`;
-      document.getElementById("sigWinSummary").innerText =
-        `Win Rate: ${wrText} (${s.wins}W / ${s.losses}L • ${s.openCount} OPEN)`;
-      if (lastReport) {
-        lastReport.win_rate = wrText;
-        document.getElementById("resWinRate").innerText = `WIN RATE ${wrText}`;
       }
-    }
-
-    function calcTerminal() {
-      const bal = parseFloat(document.getElementById("termBalance").value) || 0;
-      const riskPct = parseFloat(document.getElementById("termRiskPct").value) || 0;
-      const entry = parseFloat(document.getElementById("termEntry").value);
-      const sl = parseFloat(document.getElementById("termSL").value);
-      const tp1 = parseFloat(document.getElementById("termTP1").value);
-      const sym = (document.getElementById("termSym").value || "XAUUSD").toUpperCase();
-
-      const riskAmt = bal * (riskPct / 100);
-      document.getElementById("outRiskAmt").innerText = `$${riskAmt.toFixed(2)}`;
-
-      if (!isNaN(entry) && !isNaN(sl) && entry !== sl) {
-        const dist = Math.abs(entry - sl);
-        const isFx = sym.includes("EUR") || sym.includes("GBP") || sym.includes("AUD") || sym.includes("NZD");
-        const isJpy = sym.includes("JPY");
-        const isBtc = sym.includes("BTC");
-        const isEth = sym.includes("ETH");
-
-        let pipOrPtValPerLot = 100;
-        let distLabel = dist.toFixed(2);
-        if (isFx) {
-          const pips = dist * 10000;
-          distLabel = `${pips.toFixed(1)} pips`;
-          pipOrPtValPerLot = pips * 10;
-        } else if (isJpy) {
-          const pips = dist * 100;
-          distLabel = `${pips.toFixed(1)} pips`;
-          pipOrPtValPerLot = pips * 9;
-        } else if (isBtc || isEth) {
-          distLabel = `$${dist.toFixed(2)}`;
-          pipOrPtValPerLot = dist;
-        } else {
-          distLabel = `$${dist.toFixed(2)}`;
-          pipOrPtValPerLot = dist * 100;
-        }
-
-        document.getElementById("outDist").innerText = distLabel;
-        const lot = pipOrPtValPerLot > 0 ? Math.max(0.01, riskAmt / pipOrPtValPerLot) : 0.01;
-        document.getElementById("outLot").innerText = `${lot.toFixed(2)} lot`;
-
-        if (!isNaN(tp1) && tp1 !== entry) {
-          const reward = Math.abs(tp1 - entry);
-          document.getElementById("outRR").innerText = `1 : ${(reward / dist).toFixed(2)}`;
-        } else {
-          document.getElementById("outRR").innerText = "-";
-        }
-      } else {
-        document.getElementById("outDist").innerText = "-";
-        document.getElementById("outLot").innerText = "-";
-        document.getElementById("outRR").innerText = "-";
-      }
-    }
-
-    function sendSignalToTerminal() {
-      if (!lastReport) return;
-      document.getElementById("termSym").value = lastReport.sym || "XAUUSD";
-      const eNum = parseNum(lastReport.entry);
-      const sNum = parseNum(lastReport.sl);
-      const t1Num = parseNum(lastReport.tp1);
-      if (!isNaN(eNum)) document.getElementById("termEntry").value = eNum;
-      if (!isNaN(sNum)) document.getElementById("termSL").value = sNum;
-      if (!isNaN(t1Num)) document.getElementById("termTP1").value = t1Num;
-      calcTerminal();
-      switchView("terminal");
-    }
-
-    function copyTerminalOrder() {
-      if (!closeRegisterModalIfValid()) return;
-      const sym = document.getElementById("termSym").value;
-      const lot = document.getElementById("outLot").innerText;
-      const entry = document.getElementById("termEntry").value;
-      const sl = document.getElementById("termSL").value;
-      const tp1 = document.getElementById("termTP1").value;
-      const risk = document.getElementById("outRiskAmt").innerText;
-      navigator.clipboard.writeText(`${sym} | Lot: ${lot} | Risk: ${risk} | Entry: ${entry} | SL: ${sl} | TP1: ${tp1}`);
-      showToast("Terminal order copied!");
-    }
-
-    function saveTerminalToSignals() {
-      if (!closeRegisterModalIfValid()) return;
-      const sym = (document.getElementById("termSym").value || "XAUUSD").toUpperCase();
-      const entry = document.getElementById("termEntry").value || "-";
-      const sl = document.getElementById("termSL").value || "-";
-      const tp1 = document.getElementById("termTP1").value || "-";
-      const e = parseFloat(entry), s = parseFloat(sl), t = parseFloat(tp1);
-      const dir = (!isNaN(e) && !isNaN(s)) ? (e > s ? "BUY" : "SELL") : "BUY";
-      const item = {
-        id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        sym, tf: selectedTF, macroTf: selectedMacroTF, direction: dir, order_type: "TERMINAL",
-        current_price: entry, entry, sl, tp1, tp2: "-", tp3: "-",
-        rr: document.getElementById("outRR").innerText,
-        confidence: "Terminal", win_rate: computeWinStats().winRate + "%",
-        summary: `Terminal order plan (${document.getElementById("outLot").innerText}, Risk ${document.getElementById("outRiskAmt").innerText}).`,
-        outcome: "OPEN", time: new Date().toLocaleString()
-      };
-      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
-      list.unshift(item);
-      localStorage.setItem("saved_chart_signals", JSON.stringify(list.slice(0, 50)));
-      renderSaved();
-      updateWinStats();
-      showToast("Saved terminal order to Signals!");
     }
 
     function switchView(name) {
-      if (!closeRegisterModalIfValid()) return;
+      if (name !== "more" && !closeRegisterModalIfValid()) return;
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("view-" + name).classList.add("active");
-      document.getElementById("nav-" + name).classList.add("active");
-      if (name === "signals") { renderSaved(); updateWinStats(); }
-      if (name === "overview") { updateWinStats(); }
-      if (name === "terminal") { calcTerminal(); }
+      const nav = document.getElementById("nav-" + name);
+      if (nav) nav.classList.add("active");
+      if (name === "signals") renderSaved();
+      if (name === "overview") updateWinStats();
+      if (name === "terminal") calcTerminal();
       if (name === "live-chart") {
         syncLiveTfPillsUI();
         renderDedicatedLiveChart();
         refreshLiveGoldPriceBadge(false);
       }
       if (name === "analyzer") {
-        syncAutoNewsSchedule(false);
         updateAnalyzerTickerStrip();
+        syncAutoNewsSchedule(false);
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function toggleTheme() {
       document.body.classList.toggle("light");
       const isLight = document.body.classList.contains("light");
       document.getElementById("themeBtn").innerText = isLight ? "☀️" : "🌙";
-      if (document.getElementById("view-live-chart")?.classList.contains("active")) {
-        renderDedicatedLiveChart();
-      }
+      renderDedicatedLiveChart();
     }
 
     function setLang(btn, lang) {
       currentLang = lang;
       document.querySelectorAll("#langPill button").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      const titles = {
-        EN: ["Chart Analyzer", "Real-Time 3s Live Tick + Structure SL & Reachable TP1/TP2/TP3 + Balanced ICT + MSNR + SMC + CRT scan."],
-        KM: ["Chart Analyzer", "Live Tick 3 វិនាទី + Structure SL & Reachable TP1/TP2/TP3 + វិភាគ ICT + MSNR + SMC + CRT ស្មើគ្នា។"],
-        ZH: ["Chart Analyzer", "3秒实时Tick + 结构止损与可达止盈 + ICT + MSNR + SMC + CRT 均衡共振扫描。"],
-        ID: ["Chart Analyzer", "Live Tick 3d + Structure SL & TP1/TP2/TP3 + Pemindaian ICT + MSNR + SMC + CRT seimbang."]
-      };
-      document.getElementById("tTitle").innerText = titles[lang][0];
-      document.getElementById("tSub").innerText = titles[lang][1];
     }
 
     function pickTF(btn, tf) {
       selectedTF = tf;
-      document.querySelectorAll("#tfGrid .tf-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
       syncLiveTfPillsUI();
     }
 
     function pickMacroTF(btn, tf) {
       selectedMacroTF = tf;
-      document.querySelectorAll("#macroTfGrid .tf-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
       syncLiveTfPillsUI();
     }
 
     function quickSymbol(sym) {
-      if (!closeRegisterModalIfValid()) return;
       document.getElementById("symbolInput").value = sym;
       document.getElementById("aiRightLabel").innerText = "Watching " + sym;
       updateQuickPriceButtonLabels();
+      renderDedicatedLiveChart();
+      refreshLiveGoldPriceBadge(false);
       switchView("analyzer");
     }
 
-    function loadImg(e, kind) {
-      if (!closeRegisterModalIfValid()) return;
+    function loadImg(e, type) {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         const dataUrl = reader.result;
-        if (kind === "entry") {
-          entryImg = dataUrl;
+        const base64 = dataUrl.split(",")[1];
+        const obj = { base64, mimeType: file.type || "image/jpeg" };
+        if (type === "entry") {
+          entryImg = obj;
           document.getElementById("entryPlaceholder").style.display = "none";
           document.getElementById("entryPrevWrap").style.display = "block";
           document.getElementById("entryPrevImg").src = dataUrl;
         } else {
-          htfImg = dataUrl;
+          htfImg = obj;
           document.getElementById("htfPlaceholder").style.display = "none";
           document.getElementById("htfPrevWrap").style.display = "block";
           document.getElementById("htfPrevImg").src = dataUrl;
@@ -4592,120 +4411,210 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       reader.readAsDataURL(file);
     }
 
-    function clearImg(ev, kind) {
-      ev.stopPropagation();
-      if (kind === "entry") {
+    function clearImg(e, type) {
+      e.stopPropagation();
+      if (type === "entry") {
         entryImg = null;
         document.getElementById("entryFile").value = "";
-        document.getElementById("entryPlaceholder").style.display = "block";
         document.getElementById("entryPrevWrap").style.display = "none";
+        document.getElementById("entryPlaceholder").style.display = "block";
       } else {
         htfImg = null;
         document.getElementById("htfFile").value = "";
-        document.getElementById("htfPlaceholder").style.display = "block";
         document.getElementById("htfPrevWrap").style.display = "none";
+        document.getElementById("htfPlaceholder").style.display = "block";
       }
     }
 
     function saveKeys() {
-      const acc = getSavedAccount();
-      if (!isOwnerUser(acc)) {
-        return showToast("Owner only");
-      }
-      const wUrl = document.getElementById("workerProxyUrlInput").value.trim();
-      const cUrl = document.getElementById("customPriceUrlInput")?.value.trim() || "";
+      const wUrl = document.getElementById("workerProxyUrlInput").value.trim().replace(/\/+$/, "");
+      const cUrl = (document.getElementById("customPriceUrlInput")?.value || "").trim();
       const td = document.getElementById("tdApiKey").value.trim();
-      localStorage.setItem("chart_worker_url", wUrl);
-      localStorage.setItem("chart_custom_price_url", cUrl);
-      localStorage.setItem("chart_td_key", td);
-      showToast("Saved config!");
-      refreshLiveGoldPriceBadge(false);
+      if (wUrl) localStorage.setItem("chart_worker_url", wUrl);
+      else localStorage.removeItem("chart_worker_url");
+      if (cUrl) localStorage.setItem("chart_custom_price_url", cUrl);
+      else localStorage.removeItem("chart_custom_price_url");
+      if (td) localStorage.setItem("chart_td_key", td);
+      else localStorage.removeItem("chart_td_key");
+      showToast("Worker & live feed settings saved");
+      syncAutoNewsSchedule(true);
+      refreshLiveGoldPriceBadge(true);
     }
 
-    function setProgress(pct, stepText) {
-      document.getElementById("progFill").style.width = pct + "%";
-      document.getElementById("aiStepText").innerText = stepText;
+    function parseNum(v) {
+      if (v === null || v === undefined) return NaN;
+      const m = String(v).replace(/,/g, "").match(/-?\d+(\.\d+)?/);
+      return m ? parseFloat(m[0]) : NaN;
     }
 
-    async function callWorkerProxy(promptText, imagesDataUrls) {
+    function extractMidPrice(v) {
+      if (v === null || v === undefined) return NaN;
+      const cleaned = String(v).replace(/,/g, "");
+      const matches = cleaned.match(/\d+(\.\d+)?/g);
+      if (!matches || !matches.length) return NaN;
+      const nums = matches.map(Number).filter(n => !isNaN(n) && n > 0);
+      if (!nums.length) return NaN;
+      if (nums.length >= 2) return (nums[0] + nums[1]) / 2;
+      return nums[0];
+    }
+
+    function sendSignalToTerminal() {
+      if (!lastReport) return;
+      document.getElementById("termSym").value = lastReport.sym || "XAUUSD";
+      const e = parseNum(lastReport.entry);
+      const s = parseNum(lastReport.sl);
+      const t1 = parseNum(lastReport.tp1);
+      if (!isNaN(e)) document.getElementById("termEntry").value = e;
+      if (!isNaN(s)) document.getElementById("termSL").value = s;
+      if (!isNaN(t1)) document.getElementById("termTP1").value = t1;
+      calcTerminal();
+      switchView("terminal");
+    }
+
+    function calcTerminal() {
+      const bal = parseFloat(document.getElementById("termBalance").value) || 0;
+      const pct = parseFloat(document.getElementById("termRiskPct").value) || 0;
+      const entry = parseFloat(document.getElementById("termEntry").value);
+      const sl = parseFloat(document.getElementById("termSL").value);
+      const tp1 = parseFloat(document.getElementById("termTP1").value);
+      const sym = (document.getElementById("termSym").value || "XAUUSD").toUpperCase();
+
+      const riskAmt = bal * (pct / 100);
+      document.getElementById("outRiskAmt").innerText = "$" + riskAmt.toFixed(2);
+
+      if (isNaN(entry) || isNaN(sl) || entry === sl || riskAmt <= 0) {
+        document.getElementById("outDist").innerText = "-";
+        document.getElementById("outLot").innerText = "-";
+        document.getElementById("outRR").innerText = "-";
+        return;
+      }
+
+      const dist = Math.abs(entry - sl);
+      const isJpy = sym.includes("JPY");
+      const isFx = sym.includes("EUR") || sym.includes("GBP") || sym.includes("AUD") || sym.includes("NZD") || sym.includes("USDCHF") || isJpy;
+      const pipSize = isJpy ? 0.01 : (isFx ? 0.0001 : 0.01);
+      const pips = dist / pipSize;
+      const pipValPerStdLot = isFx ? 10 : 1;
+      const lots = Math.max(0.01, riskAmt / Math.max(0.1, pips * pipValPerStdLot));
+
+      document.getElementById("outDist").innerText = dist.toFixed(isFx ? (isJpy ? 2 : 4) : 2) + ` (${pips.toFixed(1)}p)`;
+      document.getElementById("outLot").innerText = lots.toFixed(2) + " lot";
+
+      if (!isNaN(tp1) && tp1 !== entry) {
+        const reward = Math.abs(tp1 - entry);
+        document.getElementById("outRR").innerText = "1 : " + (reward / dist).toFixed(2);
+      } else {
+        document.getElementById("outRR").innerText = "-";
+      }
+    }
+
+    function copyTerminalOrder() {
+      const sym = document.getElementById("termSym").value;
+      const e = document.getElementById("termEntry").value;
+      const sl = document.getElementById("termSL").value;
+      const tp1 = document.getElementById("termTP1").value;
+      const lot = document.getElementById("outLot").innerText;
+      const risk = document.getElementById("outRiskAmt").innerText;
+      navigator.clipboard.writeText(`${sym} | Entry: ${e} | SL: ${sl} | TP1: ${tp1} | Lot: ${lot} | Risk: ${risk}`);
+      showToast("Order copied");
+    }
+
+    function saveTerminalToSignals() {
+      if (!closeRegisterModalIfValid()) return;
+      const sym = (document.getElementById("termSym").value || "XAUUSD").toUpperCase();
+      const e = parseFloat(document.getElementById("termEntry").value);
+      const sl = parseFloat(document.getElementById("termSL").value);
+      const tp1 = parseFloat(document.getElementById("termTP1").value);
+      if (isNaN(e) || isNaN(sl)) return showToast("Enter valid Entry & SL first");
+
+      const dir = tp1 >= e ? "BUY" : "SELL";
+      const dist = Math.abs(e - sl);
+      const tp2 = !isNaN(tp1) ? tp1 : (dir === "BUY" ? e + dist * 1.95 : e - dist * 1.95);
+      const tp3 = dir === "BUY" ? e + dist * 3.10 : e - dist * 3.10;
+      const dec = e >= 100 ? 2 : 4;
+
+      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
+      list.unshift({
+        id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        sym, tf: selectedTF, macroTf: selectedMacroTF,
+        direction: dir, order_type: "TERMINAL",
+        current_price: e.toFixed(dec), entry: e.toFixed(dec),
+        sl: formatTenDigitSL(sl, sym),
+        tp1: (!isNaN(tp1) ? tp1 : (dir === "BUY" ? e + dist * 1.15 : e - dist * 1.15)).toFixed(dec),
+        tp2: tp2.toFixed(dec), tp3: tp3.toFixed(dec),
+        outcome: "OPEN",
+        snapTime: formatGmt7Timestamp(),
+        time: new Date().toLocaleString()
+      });
+      localStorage.setItem("saved_chart_signals", JSON.stringify(list.slice(0, 50)));
+      renderSaved();
+      updateWinStats();
+      showToast("Saved to Signals");
+      switchView("signals");
+    }
+
+    async function callWorkerProxy(prompt, imagesList) {
       const proxyUrl = getEffectiveWorkerUrl();
       if (!proxyUrl) {
-        throw new Error("Worker Proxy URL is not configured.");
+        throw new Error("Worker URL is not configured.");
       }
-
-      const images = (imagesDataUrls || []).filter(Boolean).map(url => {
-        const parts = url.split(",");
-        const mime = (parts[0].match(/data:(.*?);base64/) || [])[1] || "image/jpeg";
-        return { mimeType: mime, data: parts[1] || "" };
-      });
 
       const res = await fetch(`${proxyUrl}/analyze`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt: promptText, images })
+        body: JSON.stringify({
+          prompt,
+          images: imagesList
+        })
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        throw new Error(data.error || `Proxy error (${res.status})`);
+        throw new Error(data.error || `Worker HTTP ${res.status}`);
       }
       if (!data.text) {
-        throw new Error("Empty analysis text from proxy.");
+        throw new Error("Worker returned empty AI response.");
       }
-      return { text: data.text };
+      return data;
     }
 
     async function runAnalysis() {
       if (!closeRegisterModalIfValid()) return;
+      if (!entryImg && !htfImg) return showToast("Please select an Entry or HTF chart screenshot first");
       await syncAutoNewsSchedule(false);
-
-      const sym = (document.getElementById("symbolInput").value || "XAUUSD").trim().toUpperCase();
-      let price = document.getElementById("priceInput").value.trim();
-      if (!price) {
-        const liveInfo = await fetchRealPriceForSymbol(sym);
-        if (liveInfo.price) {
-          price = liveInfo.price;
-          document.getElementById("priceInput").value = price;
-          if (document.getElementById("liveTabPriceInput")) document.getElementById("liveTabPriceInput").value = price;
-        }
-      }
-      const newsData = document.getElementById("newsInput").value.trim();
-      const journalNote = (document.getElementById("journalNoteInput")?.value || "").trim();
-      const notes = document.getElementById("notesInput").value.trim();
-      const clockNow = formatClockGmt7();
-      const sessInfo = getTradingSessionInfo();
-      const langNames = { EN: "English", KM: "Khmer", ZH: "Simplified Chinese", ID: "Indonesian" };
-      const activeLang = langNames[currentLang] || "English";
-
-      if (!entryImg && !htfImg && !price) {
-        return showToast("Upload a chart screenshot or enter a price");
-      }
 
       const btn = document.getElementById("genBtn");
       const aiBox = document.getElementById("aiBoxCard");
+      const status = document.getElementById("statusLine");
+      const stepTxt = document.getElementById("aiStepText");
+      const prog = document.getElementById("progFill");
+
       btn.disabled = true;
       aiBox.classList.add("scanning");
-      document.getElementById("aiRightLabel").innerText = "Scanning " + sym;
-      setProgress(22, "Step 1/4: Reading chart price axis & ICT OTE / Killzone / DOL...");
+      prog.style.width = "35%";
+      stepTxt.innerText = "Scanning ICT, MSNR, SMC & CRT + Premium/Discount...";
+      status.innerText = "Scanning via Cloudflare Worker (ICT + MSNR + SMC + CRT)...";
 
       try {
-        setTimeout(() => { if (btn.disabled) setProgress(52, "Step 2/4: Checking MSNR structure, S&R flips & Supply/Demand..."); }, 900);
-        setTimeout(() => { if (btn.disabled) setProgress(78, "Step 3/4: Mapping SMC BOS/CHoCH, Sweeps, OB/FVG & CRT levels..."); }, 1800);
+        const sym = (document.getElementById("symbolInput").value || "XAUUSD").toUpperCase();
+        const price = document.getElementById("priceInput").value.trim();
+        const newsData = document.getElementById("newsInput").value.trim();
+        const journalNote = (document.getElementById("journalNoteInput")?.value || "").trim();
+        const notes = document.getElementById("notesInput").value.trim();
+        const clockNow = formatClockGmt7();
+        const sessInfo = getTradingSessionInfo();
+        const langNames = { EN: "English", KM: "Khmer", ZH: "Simplified Chinese", ID: "Indonesian" };
+        const activeLang = langNames[currentLang] || "English";
 
-        const prompt = `You are a thorough institutional Gold (XAUUSD) and multi-asset ICT + MSNR + SMC + CRT market analyst performing a deep screenshot & live-tick scan on ${sym} (Entry TF: ${selectedTF}, Macro HTF: ${selectedMacroTF}).
+        const prompt = `You are a thorough institutional Gold (XAUUSD) and multi-asset ICT + MSNR + SMC + CRT chart analyst.
 Current GMT+7 Clock: ${clockNow}
 Trading Session: ${sessInfo.label} (${sessInfo.risk})
 ${buildDeepScanDirective(sym, selectedMacroTF, selectedTF, price, newsData, notes, false)}
 
-IMPORTANT SCALE & SANITY RULES:
-- Match the true current market price scale of ${sym} (NEVER default to outdated fixed numbers like 2650.00 or 3720.00).
-- Output a SINGLE exact numeric price (never a range like "4620 - 4625" and never "N/A" or "-") for every price field.
-- If direction is BUY: sl < entry < tp1 < tp2 < tp3. If direction is SELL: sl > entry > tp1 > tp2 > tp3.
-
 Symbol: ${sym}
 Entry Timeframe: ${selectedTF}
 Macro Timeframe: ${selectedMacroTF}
-${price ? "Current Price Anchor: " + price : "Current Price Anchor: Read exact price from chart right-hand axis"}
+${price ? "Current Price Anchor: " + price : "Current Price Anchor: Read exact price from chart price axis"}
 ${newsData ? "News / Event Context: " + newsData : "News / Event Context: None"}
 ${journalNote ? "Trader Journal Note: " + journalNote : ""}
 ${notes ? "Trader Notes: " + notes : ""}
@@ -4719,7 +4628,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "score_reason": "concise 1-sentence reason explaining ICT, MSNR, SMC & CRT alignment",
   "confirmation_trigger": "exact ICT + MSNR + SMC + CRT entry confirmation trigger",
   "win_rate": "e.g. 78%",
-  "current_price": "single numeric price read from chart axis or anchor",
+  "current_price": "single exact numeric price read from chart axis or anchor",
   "confidence": "e.g. 88/100",
   "order_type": "BUY LIMIT" or "SELL LIMIT" or "MARKET" or "WAIT / CONFIRM",
   "sell_level": "single exact numeric SELL / MSNR Supply / SMC OB level price",
@@ -4772,11 +4681,22 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "details": "Complete structured breakdown covering ICT, MSNR, SMC & CRT equally"
 }`;
 
-        const proxyRes = await callWorkerProxy(prompt, [entryImg, htfImg]);
-        const parsed = safeParseJson(proxyRes.text);
-        const r = ensureNumericLevels(parsed, price, newsData, journalNote);
-        const snapTime = formatGmt7Timestamp();
+        const imgs = [];
+        if (htfImg) imgs.push(htfImg);
+        if (entryImg) imgs.push(entryImg);
 
+        prog.style.width = "72%";
+        stepTxt.innerText = "Evaluating ICT, MSNR, SMC & CRT confluence...";
+
+        const proxyRes = await callWorkerProxy(prompt, imgs);
+        const parsed = safeParseJson(proxyRes.text);
+        const r = ensureNumericLevels(parsed, price, newsData, journalNote, selectedTF);
+
+        prog.style.width = "100%";
+        stepTxt.innerText = "Balanced ICT + MSNR + SMC + CRT analysis complete.";
+        document.getElementById("aiSummaryBox").innerText = r.summary;
+
+        const snapTime = formatGmt7Timestamp();
         lastReport = {
           ...r,
           id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
@@ -4786,114 +4706,113 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         };
 
         const wasSaved = autoSaveGeneratedSignal(lastReport);
-
-        setProgress(100, "Step 4/4: ICT + MSNR + SMC + CRT & Structure SL/TP ready.");
-        document.getElementById("aiSummaryBox").innerText = r.summary;
-        renderResult(r, sym, selectedTF, selectedMacroTF, snapTime, wasSaved);
-        document.getElementById("statusLine").innerText = `Done (${selectedMacroTF} + ${selectedTF}) @ ${r.current_price}${wasSaved ? " • Auto-Saved to Signals!" : ""}.`;
+        renderResult(lastReport);
+        status.innerText = `Done (${proxyRes.provider || "Worker"} • ICT+MSNR+SMC+CRT)${wasSaved ? " • Auto-Saved!" : ""}.`;
       } catch (err) {
-        setProgress(100, "Analysis failed");
-        document.getElementById("aiSummaryBox").innerText = "Error: " + err.message;
-        document.getElementById("statusLine").innerText = "Error: " + err.message;
+        prog.style.width = "100%";
+        stepTxt.innerText = "Analysis error";
+        status.innerText = "Error: " + err.message;
+        showToast("Error: " + err.message);
       } finally {
-        btn.disabled = false;
         aiBox.classList.remove("scanning");
-        document.getElementById("aiRightLabel").innerText = "Watching " + sym;
+        btn.disabled = false;
       }
     }
 
-    function renderResult(r, sym, tf, macroTf, snapTimeStr = "", wasAutoSaved = false) {
-      const card = document.getElementById("resultCard");
-      card.style.display = "block";
-      const stats = computeWinStats();
-      const wrDisplay = stats.closed > 0 ? `${stats.winRate}%` : (r.win_rate || "0%");
+    function renderResult(r) {
+      document.getElementById("resultCard").style.display = "block";
       const dirClass = ["BUY", "SELL", "WAIT"].includes(r.direction) ? r.direction : "WAIT";
       const gInfo = computeSetupGrade(r);
-      const slDistText = r.sl_distance_label || formatSlDistanceLabel(parseNum(r.entry), parseNum(r.sl), sym, 2);
+      const isBuy = r.direction === "BUY";
+      const isSell = r.direction === "SELL";
 
       const qCard = document.getElementById("resQuickSigCard");
-      qCard.className = "quick-sig-card " + (dirClass === "SELL" ? "sell-theme" : (dirClass === "BUY" ? "buy-theme" : ""));
+      if (qCard) {
+        qCard.className = `quick-sig-card ${isSell ? "sell-theme" : (isBuy ? "buy-theme" : "")}`;
+      }
       document.getElementById("qsigDir").className = "dir-badge " + dirClass;
       document.getElementById("qsigDir").innerText = r.direction;
-      document.getElementById("qsigSymTf").innerText = `${sym} • ${macroTf}+${tf}`;
-      document.getElementById("qsigGrade").className = "grade-badge " + (gInfo.caution ? "caution" : "");
+      document.getElementById("qsigSymTf").innerText = `${r.sym} • ${r.macroTf}+${r.tf}`;
+      document.getElementById("qsigGrade").className = `grade-badge ${gInfo.caution ? "caution" : ""}`;
       document.getElementById("qsigGrade").innerText = gInfo.grade;
-      document.getElementById("qsigOrderType").innerText = r.order_type || "LIMIT";
+      document.getElementById("qsigOrderType").innerText = r.order_type || (isSell ? "SELL LIMIT" : (isBuy ? "BUY LIMIT" : "WAIT"));
       document.getElementById("qsigEntry").innerText = r.entry;
       document.getElementById("qsigCurHint").innerText = `Cur: ${r.current_price}`;
       document.getElementById("qsigSL").innerText = r.sl;
-      document.getElementById("qsigSlDist").innerText = slDistText;
+      document.getElementById("qsigSlDist").innerText = r.sl_distance_label || "Dist: -";
       document.getElementById("qsigTP2").innerText = r.tp2;
       document.getElementById("qsigRR2").innerText = r.rr2 || "R:R 1:1.95";
       document.getElementById("qsigTP1").innerText = r.tp1;
       document.getElementById("qsigTP3").innerText = r.tp3;
       document.getElementById("qsigScore").innerText = `${r.bullish_score}% / ${r.bearish_score}%`;
 
-      const dirEl = document.getElementById("resDir");
-      dirEl.className = "dir-badge " + dirClass;
-      dirEl.innerText = r.direction;
-
+      document.getElementById("resDir").className = "dir-badge " + dirClass;
+      document.getElementById("resDir").innerText = r.direction;
       document.getElementById("resType").innerText = r.order_type || "LIMIT";
-      const resGrade = document.getElementById("resGradeBadge");
-      resGrade.className = "grade-badge " + (gInfo.caution ? "caution" : "");
-      resGrade.innerText = gInfo.grade;
-      document.getElementById("resSym").innerText = sym;
-      document.getElementById("resTf").innerText = tf;
-      document.getElementById("resCurPrice").innerText = r.current_price;
+      document.getElementById("resGradeBadge").className = `grade-badge ${gInfo.caution ? "caution" : ""}`;
+      document.getElementById("resGradeBadge").innerText = `${gInfo.grade} (${gInfo.score})`;
+      document.getElementById("resSym").innerText = r.sym;
+      document.getElementById("resTf").innerText = r.tf;
+      document.getElementById("resCurPrice").innerText = r.current_price || "";
+      document.getElementById("resSnapTime").innerText = "● " + (r.snapTime || formatGmt7Timestamp());
 
-      const snapEl = document.getElementById("resSnapTime");
-      snapEl.innerText = `● ${snapTimeStr || formatGmt7Timestamp()}${wasAutoSaved ? " • AUTO-SAVED" : ""}`;
+      const srcBadge = document.getElementById("resSourceBadge");
+      if (r.is_estimated) {
+        srcBadge.className = "chip est";
+        srcBadge.innerText = "ESTIMATED LEVELS • ICT + MSNR + SMC + CRT";
+      } else {
+        srcBadge.className = "chip live";
+        srcBadge.innerText = "CHART READ • ICT + MSNR + SMC + CRT";
+      }
 
-      const badge = document.getElementById("resSourceBadge");
-      badge.className = r.is_estimated ? "chip est" : "chip live";
-      badge.innerText = r.is_estimated ? "ESTIMATED LEVELS • ICT + MSNR + SMC + CRT" : "LIVE CHART READ • ICT + MSNR + SMC + CRT";
+      document.getElementById("resWinRate").innerText = "WIN RATE " + getWinRateText();
+      document.getElementById("resConf").innerText = "CONFLUENCE " + (r.confluence_score || r.confidence || "88/100");
+      document.getElementById("resTfPair").innerText = "HTF " + r.macroTf + " + LTF " + r.tf;
 
-      document.getElementById("resWinRate").innerText = `WIN RATE ${wrDisplay}`;
-      document.getElementById("resConf").innerText = `CONFLUENCE ${r.confluence_score || "88/100"}`;
-      document.getElementById("resTfPair").innerText = `HTF ${macroTf} + LTF ${tf}`;
+      const bScore = Number(r.bullish_score ?? 50);
+      const sScore = Number(r.bearish_score ?? 50);
+      document.getElementById("resBullScoreLbl").innerText = `BULLISH ${bScore}%`;
+      document.getElementById("resBearScoreLbl").innerText = `BEARISH ${sScore}%`;
+      document.getElementById("resBullScoreBar").style.width = `${bScore}%`;
+      document.getElementById("resBearScoreBar").style.width = `${sScore}%`;
+      document.getElementById("resScoreReasonTxt").innerText = r.score_reason || "";
+      document.getElementById("resConfirmTriggerText").innerText = r.confirmation_trigger || "";
 
-      document.getElementById("resBullScoreLbl").innerText = `BULLISH ${r.bullish_score}%`;
-      document.getElementById("resBearScoreLbl").innerText = `BEARISH ${r.bearish_score}%`;
-      document.getElementById("resBullScoreBar").style.width = `${r.bullish_score}%`;
-      document.getElementById("resBearScoreBar").style.width = `${r.bearish_score}%`;
-      document.getElementById("resScoreReasonTxt").innerText = r.score_reason;
+      document.getElementById("newsImpactBadge").innerText = r.news_impact_badge || "IMPACT: AUTO";
+      document.getElementById("resNewsAnalysis").innerText = r.news_analysis || "";
 
-      document.getElementById("newsImpactBadge").innerText = r.news_impact_badge || "IMPACT: ICT+MSNR+SMC+CRT";
-      document.getElementById("resNewsAnalysis").innerText = r.news_analysis || "Session, ICT killzone, MSNR/SMC structure & CRT range evaluated.";
+      document.getElementById("goldPivotBadge").innerText = "PIVOT: " + (r.key_pivot || "-");
+      document.getElementById("resSellLevel").innerText = r.sell_level || "-";
+      document.getElementById("resSellNote").innerText = r.sell_note || "";
+      document.getElementById("resBuyLevel").innerText = r.buy_level || "-";
+      document.getElementById("resBuyNote").innerText = r.buy_note || "";
 
-      document.getElementById("goldPivotBadge").innerText = `PIVOT: ${r.key_pivot}`;
-      document.getElementById("resSellLevel").innerText = r.sell_level;
-      document.getElementById("resSellNote").innerText = r.sell_note;
-      document.getElementById("resBuyLevel").innerText = r.buy_level;
-      document.getElementById("resBuyNote").innerText = r.buy_note;
+      document.getElementById("pdCurrentZoneTag").innerText = "ZONE: " + (r.pd_zone_current || "EQ");
+      document.getElementById("pdDiscountVal").innerText = r.pd_discount || "-";
+      document.getElementById("pdEqVal").innerText = r.pd_equilibrium || "-";
+      document.getElementById("pdPremiumVal").innerText = r.pd_premium || "-";
+      document.getElementById("pdNoteText").innerText = r.pd_note || "";
 
-      document.getElementById("pdCurrentZoneTag").innerText = `ZONE: ${r.pd_zone_current}`;
-      document.getElementById("pdDiscountVal").innerText = r.pd_discount;
-      document.getElementById("pdEqVal").innerText = r.pd_equilibrium;
-      document.getElementById("pdPremiumVal").innerText = r.pd_premium;
-      document.getElementById("pdNoteText").innerText = r.pd_note;
+      document.getElementById("glResMajor").innerText = r.key_res_major || "-";
+      document.getElementById("glResNear").innerText = r.key_res_near || "-";
+      document.getElementById("glSupNear").innerText = r.key_sup_near || "-";
+      document.getElementById("glSupMajor").innerText = r.key_sup_major || "-";
+      document.getElementById("glNoteText").innerText = r.key_levels_note || "";
 
-      document.getElementById("glResMajor").innerText = r.key_res_major;
-      document.getElementById("glResNear").innerText = r.key_res_near;
-      document.getElementById("glSupNear").innerText = r.key_sup_near;
-      document.getElementById("glSupMajor").innerText = r.key_sup_major;
-      document.getElementById("glNoteText").innerText = r.key_levels_note;
-
-      document.getElementById("resTrigTitle").innerText = `PRIMARY TRADE PLAN - LTF ${tf}`;
-      document.getElementById("resEntryHeadline").innerText = r.entry_headline;
-      document.getElementById("resSL").innerText = r.sl;
-      document.getElementById("resSLNote").innerText = r.sl_note || "Structure invalidation + guard";
-      document.getElementById("resTP1").innerText = r.tp1;
+      document.getElementById("resTrigTitle").innerText = "PRIMARY TRADE PLAN - LTF " + r.tf;
+      document.getElementById("resEntryHeadline").innerText = r.entry_headline || "";
+      document.getElementById("resSL").innerText = r.sl || "";
+      document.getElementById("resSLNote").innerText = r.sl_note || "";
+      document.getElementById("resTP1").innerText = r.tp1 || "";
       document.getElementById("resRR1").innerText = r.rr1 || "R:R 1:1.15";
-      document.getElementById("resTP1Note").innerText = r.tp1_note || "High-probability target";
-      document.getElementById("resTP2").innerText = r.tp2;
+      document.getElementById("resTP1Note").innerText = r.tp1_note || "";
+      document.getElementById("resTP2").innerText = r.tp2 || "";
       document.getElementById("resRR2").innerText = r.rr2 || "R:R 1:1.95";
-      document.getElementById("resTP2Note").innerText = r.tp2_note || "Main structure target";
-      document.getElementById("resTP3").innerText = r.tp3;
+      document.getElementById("resTP2Note").innerText = r.tp2_note || "";
+      document.getElementById("resTP3").innerText = r.tp3 || "";
       document.getElementById("resRR3").innerText = r.rr3 || "R:R 1:3.10";
-      document.getElementById("resTP3Note").innerText = r.tp3_note || "Runner target";
-      document.getElementById("resConfirmTriggerText").innerText = r.confirmation_trigger;
-      document.getElementById("resValid").innerText = r.valid_rule;
+      document.getElementById("resTP3Note").innerText = r.tp3_note || "";
+      document.getElementById("resValid").innerText = r.valid_rule || "";
 
       document.getElementById("ictOteKillzone").innerText = r.ict_ote_killzone || "-";
       document.getElementById("ictDol").innerText = r.ict_dol || "-";
@@ -4906,14 +4825,14 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       document.getElementById("crtRangeSweep").innerText = r.crt_range_sweep || "-";
       document.getElementById("crtMidReclaim").innerText = r.crt_mid_reclaim || "-";
 
-      document.getElementById("resBiasTitle").innerText = `FULL MARKET BIAS - HTF ${macroTf} / LTF ${tf}`;
-      document.getElementById("resBiasText").innerText = r.macro_bias;
+      document.getElementById("resBiasTitle").innerText = "FULL MARKET BIAS - HTF " + r.macroTf + " / LTF " + r.tf;
+      document.getElementById("resBiasText").innerText = r.macro_bias || r.summary || "";
 
-      document.getElementById("mapSL").innerText = r.sl;
-      document.getElementById("mapEntry").innerText = r.map_entry || r.entry;
-      document.getElementById("mapTP1").innerText = r.tp1;
-      document.getElementById("mapTP2").innerText = r.tp2;
-      document.getElementById("mapTP3").innerText = r.tp3;
+      document.getElementById("mapSL").innerText = r.sl || "";
+      document.getElementById("mapEntry").innerText = r.map_entry || r.entry || "";
+      document.getElementById("mapTP1").innerText = r.tp1 || "";
+      document.getElementById("mapTP2").innerText = r.tp2 || "";
+      document.getElementById("mapTP3").innerText = r.tp3 || "";
 
       const ul = document.getElementById("resWhyList");
       ul.innerHTML = "";
@@ -4922,103 +4841,160 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         li.innerText = b;
         ul.appendChild(li);
       });
-      document.getElementById("resActionNote").innerText = r.execution_note;
+      document.getElementById("resActionNote").innerText = r.execution_note || "";
 
       const jBox = document.getElementById("resJournalDisplay");
-      if (r.journal_note) {
-        jBox.style.display = "block";
-        jBox.innerText = "📝 Journal Note: " + r.journal_note;
-      } else {
-        jBox.style.display = "none";
-        jBox.innerText = "";
+      if (jBox) {
+        if (r.journal_note) {
+          jBox.style.display = "block";
+          jBox.innerText = "📓 Journal Note: " + r.journal_note;
+        } else {
+          jBox.style.display = "none";
+          jBox.innerText = "";
+        }
       }
 
-      document.getElementById("resDetailsText").innerText = r.details;
-      card.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function buildSignalText(r, isTelegram = false) {
-      const prefix = isTelegram ? "⚡ *CHART ANALYZER SIGNAL*\n" : "";
-      return `${prefix}${r.sym} (${r.macroTf || "H4"} + ${r.tf}) • ${r.direction} (${r.order_type || "LIMIT"}) • ${r.confluence_score || "88/100"}\n` +
-        `Cur: ${r.current_price} | Entry: ${r.entry} | SL: ${r.sl} (${r.sl_distance_label || ""})\n` +
-        `TP1: ${r.tp1} (${r.rr1 || ""}) | TP2: ${r.tp2} (${r.rr2 || ""}) | TP3: ${r.tp3} (${r.rr3 || ""})\n` +
-        `ICT: ${r.ict_ote_killzone || "-"} | DOL: ${r.ict_dol || "-"}\n` +
-        `MSNR: ${r.msnr_structure || "-"} | ${r.msnr_supply_demand || "-"}\n` +
-        `SMC: ${r.structure_shift || "-"} | ${r.order_block || "-"} | ${r.fvg_zone || "-"}\n` +
-        `CRT: ${r.crt_range_sweep || "-"} | ${r.crt_mid_reclaim || "-"}\n` +
-        `Trigger: ${r.confirmation_trigger || ""}\n` +
-        `${r.journal_note ? "Note: " + r.journal_note + "\n" : ""}${r.summary || ""}`;
-    }
-
-    function copyReport() {
-      if (!closeRegisterModalIfValid()) return;
-      if (!lastReport) return;
-      navigator.clipboard.writeText(buildSignalText(lastReport, false));
-      showToast("Copied signal text!");
-    }
-
-    function copyTelegramFormat() {
-      if (!closeRegisterModalIfValid()) return;
-      if (!lastReport) return;
-      navigator.clipboard.writeText(buildSignalText(lastReport, true));
-      showToast("Copied Telegram format!");
+      document.getElementById("resDetailsText").innerText = r.details || r.macro_bias || "";
+      document.getElementById("resultCard").scrollIntoView({ behavior: "smooth" });
     }
 
     function toggleDetails() {
-      const d = document.getElementById("detailsBox");
-      d.style.display = d.style.display === "none" ? "block" : "none";
+      const box = document.getElementById("detailsBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+
+    function buildFormattedReportText(r) {
+      return [
+        `${r.sym} (${r.macroTf}+${r.tf}) • ${r.direction} (${r.order_type || "LIMIT"})`,
+        `Price: ${r.current_price} • ${r.snapTime || ""}`,
+        `Score: BULLISH ${r.bullish_score ?? 50}% vs BEARISH ${r.bearish_score ?? 50}% (${r.confluence_score || r.confidence || "88/100"})`,
+        `Trigger: ${r.confirmation_trigger || ""}`,
+        `ICT: ${r.ict_ote_killzone || "-"} | DOL: ${r.ict_dol || "-"}`,
+        `MSNR: ${r.msnr_structure || "-"} | S&D: ${r.msnr_supply_demand || "-"}`,
+        `SMC: Sweep ${r.liquidity_sweep || "-"} | Shift ${r.structure_shift || "-"} | OB ${r.order_block || "-"} | FVG ${r.fvg_zone || "-"}`,
+        `CRT: Range ${r.crt_range_sweep || "-"} | 50% Mid ${r.crt_mid_reclaim || "-"}`,
+        `P&D: ${r.pd_zone_current || "EQ"} (Disc ${r.pd_discount} / 50% EQ ${r.pd_equilibrium} / Prem ${r.pd_premium})`,
+        `Sell Level: ${r.sell_level} | Buy Level: ${r.buy_level}`,
+        `Entry: ${r.entry} | SL: ${r.sl} (${r.sl_distance_label || ""})`,
+        `TP1: ${r.tp1} (${r.rr1}) | TP2: ${r.tp2} (${r.rr2}) | TP3: ${r.tp3} (${r.rr3})`,
+        r.journal_note ? `Journal: ${r.journal_note}` : "",
+        `By QIIQII168 (@qiiqii168)`
+      ].filter(Boolean).join("\n");
+    }
+
+    function copyReport() {
+      if (!lastReport) return;
+      navigator.clipboard.writeText(buildFormattedReportText(lastReport));
+      showToast("Copied full report");
+    }
+
+    function copyTelegramFormat() {
+      if (!lastReport) return;
+      const r = lastReport;
+      const tgText = [
+        `📊 *${r.sym}* (${r.macroTf}+${r.tf}) — *${r.direction}* \`${r.order_type || "LIMIT"}\``,
+        `⚡ *Score:* BUY \`${r.bullish_score ?? 50}%\` / SELL \`${r.bearish_score ?? 50}%\` (${r.confluence_score || "88/100"})`,
+        `🎯 *Entry:* \`${r.entry}\` | *SL:* \`${r.sl}\``,
+        `🏆 *TP1:* \`${r.tp1}\` | *TP2:* \`${r.tp2}\` | *TP3:* \`${r.tp3}\``,
+        `🧭 *ICT/MSNR/SMC/CRT:* ${r.confirmation_trigger || r.score_reason || ""}`,
+        `👤 By QIIQII168 (@qiiqii168)`
+      ].join("\n");
+      navigator.clipboard.writeText(tgText);
+      showToast("Copied Telegram signal");
     }
 
     function saveSignal() {
       if (!closeRegisterModalIfValid()) return;
       if (!lastReport) return;
       const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
-      const entryToSave = {
-        ...lastReport,
-        id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        outcome: lastReport.outcome || "OPEN",
-        time: new Date().toLocaleString()
-      };
-      list.unshift(entryToSave);
+      const jNote = (document.getElementById("journalNoteInput")?.value || "").trim() || lastReport.journal_note || "";
+      list.unshift({ ...lastReport, journal_note: jNote, outcome: lastReport.outcome || "OPEN" });
       localStorage.setItem("saved_chart_signals", JSON.stringify(list.slice(0, 50)));
       renderSaved();
       updateWinStats();
-      showToast("Saved to Signals!");
+      showToast("Signal saved!");
+    }
+
+    function setSignalFilter(filterName) {
+      currentSignalFilter = filterName;
+      document.querySelectorAll("#signalFilterBar .filter-btn").forEach(b => b.classList.remove("active"));
+      const activeBtn = document.getElementById("filter-" + filterName);
+      if (activeBtn) activeBtn.classList.add("active");
+      renderSaved();
     }
 
     function setOutcome(id, outcome) {
       if (!closeRegisterModalIfValid()) return;
       const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
-      const item = list.find(x => x.id === id);
-      if (!item) return;
-      item.outcome = outcome;
-      item.closedAt = new Date().toLocaleString();
+      const idx = list.findIndex(x => String(x.id) === String(id));
+      if (idx === -1) return;
+      list[idx].outcome = outcome;
+      list[idx].closedAt = new Date().toLocaleString();
       localStorage.setItem("saved_chart_signals", JSON.stringify(list));
       renderSaved();
       updateWinStats();
-      if (outcome === "WIN" || outcome === "LOSE") {
-        sendAlert(
-          `Signal Marked ${outcome} • ${item.sym}`,
-          `${item.direction} ${item.sym} (${item.tf}) marked ${outcome} at Entry ${item.entry}.`,
-          item
-        );
+      if (lastReport && String(lastReport.id) === String(id)) {
+        lastReport.outcome = outcome;
+        document.getElementById("resWinRate").innerText = "WIN RATE " + getWinRateText();
+      }
+      showToast(`Marked as ${outcome}`);
+    }
+
+    function computeWinMetrics(list) {
+      const wins = list.filter(x => x.outcome === "WIN").length;
+      const losses = list.filter(x => x.outcome === "LOSE").length;
+      const open = list.filter(x => (x.outcome || "OPEN") === "OPEN").length;
+      const closed = wins + losses;
+      const pct = closed > 0 ? Math.round((wins / closed) * 100) : 0;
+
+      const buyClosed = list.filter(x => x.direction === "BUY" && (x.outcome === "WIN" || x.outcome === "LOSE"));
+      const buyWins = buyClosed.filter(x => x.outcome === "WIN").length;
+      const buyWr = buyClosed.length > 0 ? Math.round((buyWins / buyClosed.length) * 100) : 0;
+
+      const sellClosed = list.filter(x => x.direction === "SELL" && (x.outcome === "WIN" || x.outcome === "LOSE"));
+      const sellWins = sellClosed.filter(x => x.outcome === "WIN").length;
+      const sellWr = sellClosed.length > 0 ? Math.round((sellWins / sellClosed.length) * 100) : 0;
+
+      return { wins, losses, open, closed, pct, buyWins, buyClosedCount: buyClosed.length, buyWr, sellWins, sellClosedCount: sellClosed.length, sellWr };
+    }
+
+    function getWinRateText() {
+      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
+      const m = computeWinMetrics(list);
+      return `${m.pct}% (${m.wins}W/${m.losses}L)`;
+    }
+
+    function updateWinStats() {
+      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
+      const m = computeWinMetrics(list);
+
+      document.getElementById("topWinRateBadge").innerText = `WR ${m.pct}%`;
+      document.getElementById("sigWinSummary").innerText = `Win Rate: ${m.pct}% (${m.wins}W / ${m.losses}L • ${m.open} OPEN)`;
+
+      const ovWr = document.getElementById("ovWinRate");
+      const ovW = document.getElementById("ovWins");
+      const ovL = document.getElementById("ovLosses");
+      const ovEdge = document.getElementById("ovEdgeBreakdown");
+      if (ovWr) ovWr.innerText = `${m.pct}%`;
+      if (ovW) ovW.innerText = `${m.wins}`;
+      if (ovL) ovL.innerText = `${m.losses}`;
+      if (ovEdge) {
+        ovEdge.innerText = `Closed Trades: ${m.closed} (${m.wins}W / ${m.losses}L) • Open Signals: ${m.open} • BUY WR: ${m.buyWr}% (${m.buyWins}/${m.buyClosedCount}) • SELL WR: ${m.sellWr}% (${m.sellWins}/${m.sellClosedCount})`;
+      }
+      if (lastReport) {
+        document.getElementById("resWinRate").innerText = "WIN RATE " + getWinRateText();
       }
     }
 
-    function setSignalFilter(filter) {
-      currentSignalFilter = filter;
-      document.querySelectorAll("#signalFilterBar .filter-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById("filter-" + filter).classList.add("active");
-      renderSaved();
-    }
-
     function renderSaved() {
-      const box = document.getElementById("savedList");
       const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
-      const filtered = currentSignalFilter === "ALL"
-        ? list
-        : list.filter(x => (x.outcome || "OPEN") === currentSignalFilter);
+      const filtered = list.filter(item => {
+        const st = item.outcome || "OPEN";
+        if (currentSignalFilter === "ALL") return true;
+        return st === currentSignalFilter;
+      });
 
+      const box = document.getElementById("savedList");
       if (!filtered.length) {
         box.innerHTML = `<div class="card"><p style="font-size:12px;color:var(--muted);">No ${currentSignalFilter === "ALL" ? "" : currentSignalFilter + " "}signals yet.</p></div>`;
         return;
@@ -5026,47 +5002,52 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
 
       box.innerHTML = filtered.map((item) => {
         const st = item.outcome || "OPEN";
-        const dirClass = ["BUY", "SELL", "WAIT"].includes(item.direction) ? item.direction : "WAIT";
         const gInfo = computeSetupGrade(item);
         return `
-          <div class="card">
-            <div class="sig-top">
-              <div class="sig-left">
-                <span class="dir-badge ${dirClass}">${item.direction}</span>
-                <strong style="font-size:14px;">${item.sym}</strong>
-                <span class="tf-chip">${item.macroTf ? item.macroTf + "+" : ""}${item.tf}</span>
-                <span class="grade-badge ${gInfo.caution ? "caution" : ""}">${gInfo.grade}</span>
-                <span class="outcome-pill ${st}">${st}</span>
-              </div>
-              <span style="font-size:10px;color:var(--muted);">${item.time || ""}</span>
+        <div class="card">
+          <div class="sig-top">
+            <div class="sig-left">
+              <span class="dir-badge ${item.direction}">${item.direction}</span>
+              <strong>${item.sym}</strong>
+              <span class="tf-chip">${item.macroTf || "H4"}+${item.tf}</span>
+              <span class="grade-badge ${gInfo.caution ? "caution" : ""}">${gInfo.grade}</span>
             </div>
-            <p style="font-size:12px;color:#cbd5e1;margin-bottom:8px;">
-              Entry: <b>${item.entry}</b> • SL: <b class="sl-10d" style="color:#fb7185;">${item.sl}</b> • TP1: <b style="color:#34d399;">${item.tp1}</b> • TP2: <b style="color:#34d399;">${item.tp2}</b> • TP3: <b style="color:#34d399;">${item.tp3}</b>
-            </p>
-            ${item.journal_note ? `<p style="font-size:11px;color:#7dd3fc;margin-bottom:8px;">📝 ${item.journal_note}</p>` : ""}
-            <p style="font-size:11.5px;color:var(--muted);line-height:1.45;">${item.summary || ""}</p>
-            <div class="btn-row">
-              <button class="out-btn win" onclick="setOutcome('${item.id}', 'WIN')">Mark WIN</button>
-              <button class="out-btn lose" onclick="setOutcome('${item.id}', 'LOSE')">Mark LOSE</button>
-              <button class="out-btn" onclick="setOutcome('${item.id}', 'OPEN')">Reopen</button>
-            </div>
+            <span class="outcome-pill ${st}">${st}</span>
           </div>
-        `;
+          <p style="font-size:12px;color:#cbd5e1;margin-bottom:6px;">
+            Entry: <b>${item.entry}</b> • Real SL: <b class="sl-10d" style="color:#fb7185;">${item.sl}</b> • TP1: <b style="color:#34d399;">${item.tp1}</b> • TP2: <b style="color:#34d399;">${item.tp2}</b> • TP3: <b style="color:#34d399;">${item.tp3}</b>
+          </p>
+          ${item.journal_note ? `<p style="font-size:11px;color:#7dd3fc;margin-bottom:6px;">📓 ${item.journal_note}</p>` : ""}
+          <small style="color:var(--muted);display:block;margin-bottom:8px;">${item.snapTime || item.time || ""}</small>
+          <div class="btn-row">
+            <button class="out-btn win" onclick="setOutcome('${item.id}', 'WIN')">✓ WIN</button>
+            <button class="out-btn lose" onclick="setOutcome('${item.id}', 'LOSE')">✕ LOSE</button>
+            <button class="out-btn" onclick="deleteSignal('${item.id}')">Delete</button>
+          </div>
+        </div>
+      `;
       }).join("");
+    }
+
+    function deleteSignal(id) {
+      if (!closeRegisterModalIfValid()) return;
+      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]").filter(x => String(x.id) !== String(id));
+      localStorage.setItem("saved_chart_signals", JSON.stringify(list));
+      renderSaved();
+      updateWinStats();
+      showToast("Signal deleted");
     }
 
     function clearFilteredSignals() {
       if (!closeRegisterModalIfValid()) return;
-      if (currentSignalFilter === "ALL") {
-        localStorage.removeItem("saved_chart_signals");
-      } else {
-        const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
-        const remaining = list.filter(x => (x.outcome || "OPEN") !== currentSignalFilter);
-        localStorage.setItem("saved_chart_signals", JSON.stringify(remaining));
-      }
+      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
+      const remaining = currentSignalFilter === "ALL"
+        ? []
+        : list.filter(x => (x.outcome || "OPEN") !== currentSignalFilter);
+      localStorage.setItem("saved_chart_signals", JSON.stringify(remaining));
       renderSaved();
       updateWinStats();
-      showToast("Cleared " + currentSignalFilter + " signals");
+      showToast(`Cleared ${currentSignalFilter} signals`);
     }
   </script>
 </body>
