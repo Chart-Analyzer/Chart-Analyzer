@@ -8,14 +8,14 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Chart Analyzer" />
   <title>Chart Analyzer — Full Gold XAUUSD Key Levels, Buy/Sell Zones & Auto News SMC AI by QiiXiiqq</title>
-  <meta name="description" content="Chart Analyzer by QiiXiiqq (@qiiqii168): Full Gold XAUUSD key levels, Buy/Sell zones, OB, FVG/IVG, ICT OTE/Killzone, CRT Candle Range Theory, MSNR Supply/Demand, Premium/Discount, swing structure, spread guard, automatic economic news & event time checker, risk/lot calculator, and win rate tracker." />
-  <meta name="keywords" content="Chart Analyzer, QiiXiiqq, QIIQII168, qiiqii168, XAUUSD key levels, Gold support resistance, ICT OTE Killzone, CRT Candle Range Theory, MSNR supply demand, auto economic news, SMC analyzer, Order Block, Fair Value Gap, Premium Discount, trading terminal" />
+  <meta name="description" content="Chart Analyzer by QiiXiiqq (@qiiqii168): Full Gold XAUUSD key levels, Buy/Sell zones, OB, FVG/IVG, SMT, LIQ, CISD, ICT OTE/Killzone, CRT Candle Range Theory, MSNR Supply/Demand, Premium/Discount, swing structure, spread guard, automatic economic news & event time checker, risk/lot calculator, and win rate tracker." />
+  <meta name="keywords" content="Chart Analyzer, QiiXiiqq, QIIQII168, qiiqii168, XAUUSD key levels, SMT divergence, LIQ, CISD, ICT OTE Killzone, CRT Candle Range Theory, MSNR supply demand, auto economic news, SMC analyzer, Order Block, Fair Value Gap, Premium Discount, trading terminal" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://chart-analyzer.github.io/Chart-Analyzer/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Chart Analyzer — Full Gold XAUUSD Key Levels & Auto News SMC AI" />
-  <meta property="og:description" content="Full-spectrum Gold XAUUSD scan: Buy/Sell zones, ICT OTE & Killzones, CRT Candle Range Theory, MSNR Supply/Demand & S&R flips, spread guard, auto economic news times, liquidity sweeps, BOS/CHoCH, Premium/Discount, Order Blocks, FVG, and risk/lot calculator." />
+  <meta property="og:description" content="Full-spectrum Gold XAUUSD scan: Buy/Sell zones, SMT, LIQ, CISD, ICT OTE & Killzones, CRT Candle Range Theory, MSNR Supply/Demand & S&R flips, spread guard, auto economic news times, liquidity sweeps, BOS/CHoCH, Premium/Discount, Order Blocks, FVG, and risk/lot calculator." />
   <meta property="og:url" content="https://chart-analyzer.github.io/Chart-Analyzer/" />
   <meta property="og:site_name" content="Chart Analyzer" />
 
@@ -28,7 +28,7 @@
     "url": "https://chart-analyzer.github.io/Chart-Analyzer/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Web, iOS, Android",
-    "description": "Full-spectrum ICT, CRT Candle Range Theory, MSNR & Smart Money Concepts (SMC) chart analyzer, Gold (XAUUSD) key levels & Buy/Sell zone scanner, and automatic economic news time checker.",
+    "description": "Full-spectrum ICT, CRT Candle Range Theory, MSNR, SMT, LIQ, CISD & Smart Money Concepts (SMC) chart analyzer, Gold (XAUUSD) key levels & Buy/Sell zone scanner, and automatic economic news time checker.",
     "author": {
       "@type": "Person",
       "name": "QIIQII168",
@@ -315,6 +315,107 @@
       color: var(--muted);
       margin-top: 6px;
       line-height: 1.4;
+    }
+
+    /* 7 PILLARS BADGES + TAP-TO-VIEW REASON BAR */
+    .pillars-badge-box {
+      background: var(--panel2);
+      border: 1px solid var(--border-hi);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .pillars-badge-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 7px;
+    }
+    .pillar-badge {
+      border-radius: 9px;
+      padding: 6px 7px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .pillar-badge:active {
+      transform: scale(0.95);
+    }
+    .pillar-badge.selected {
+      box-shadow: 0 0 0 1.5px var(--accent), 0 6px 14px rgba(0, 0, 0, 0.25);
+    }
+    .pillar-badge .p-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .pillar-badge .p-status {
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .pillar-badge.confirmed-sell {
+      border-color: rgba(244, 63, 94, 0.55);
+      background: rgba(244, 63, 94, 0.14);
+      color: #fda4af;
+    }
+    .pillar-badge.confirmed-buy {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+    }
+    .pillar-badge.confirmed-neutral {
+      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+    }
+    .pillar-badge.weak {
+      border-color: rgba(251, 191, 36, 0.5);
+      background: rgba(251, 191, 36, 0.12);
+      color: #fde68a;
+    }
+    .pillar-badge.none {
+      opacity: 0.72;
+      color: var(--muted);
+    }
+    .pillar-reason-bar {
+      margin-top: 8px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border-hi);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .pillar-reason-bar .p-reason-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .pillar-reason-bar .p-reason-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pillar-reason-bar .p-reason-body {
+      color: #cbd5e1;
+      word-break: break-word;
+    }
+    body.light .pillar-reason-bar .p-reason-body {
+      color: #334155;
     }
 
     .trigger-callout {
@@ -1168,15 +1269,15 @@
       <div class="card">
         <span class="sec-label">QUICK WATCHLIST</span>
         <div class="watch-row">
-          <div><strong>XAUUSD</strong><small>Gold Spot • Scans ICT+MSNR+SMC+CRT (1–2 confirms triggers BUY/SELL)</small></div>
+          <div><strong>XAUUSD</strong><small>Gold Spot • ICT+MSNR+SMC+CRT+SMT+LIQ+CISD</small></div>
           <button class="mini-btn" onclick="quickSymbol('XAUUSD')">Analyze</button>
         </div>
         <div class="watch-row">
-          <div><strong>BTCUSD</strong><small>Bitcoin • Scans ICT+MSNR+SMC+CRT + Structure SL & TP</small></div>
+          <div><strong>BTCUSD</strong><small>Bitcoin • ICT+MSNR+SMC+CRT+SMT+LIQ+CISD</small></div>
           <button class="mini-btn" onclick="quickSymbol('BTCUSD')">Analyze</button>
         </div>
         <div class="watch-row">
-          <div><strong>EURUSD</strong><small>Major FX • Session Killzone, ICT+MSNR+SMC+CRT Scan</small></div>
+          <div><strong>EURUSD</strong><small>Major FX • Session Killzone & Multi-Confluence Scan</small></div>
           <button class="mini-btn" onclick="quickSymbol('EURUSD')">Analyze</button>
         </div>
         <button class="gen-btn" onclick="switchView('analyzer')">OPEN CHART ANALYZER</button>
@@ -1251,7 +1352,7 @@
   <div id="view-analyzer" class="view active">
     <div class="container">
       <div class="page-title" id="tTitle">Chart Analyzer</div>
-      <div class="page-sub" id="tSub">Scans ICT + MSNR + SMC + CRT — 1–2 clear confirms output BUY/SELL immediately (Score >= 68).</div>
+      <div class="page-sub" id="tSub">Scans ICT + MSNR + SMC + CRT + SMT + LIQ + CISD — 1–2 clear confirms output BUY/SELL immediately (Score >= 68).</div>
 
       <div class="live-tick-strip">
         <div>
@@ -1269,7 +1370,7 @@
 
       <div class="card">
         <div class="sec-row">
-          <span class="sec-label">ICT + MSNR + SMC + CRT (1–2 CONFIRMS) • PENDING->OPEN->WIN/LOSE</span>
+          <span class="sec-label">ICT+MSNR+SMC+CRT+SMT+LIQ+CISD • PENDING->OPEN->WIN/LOSE</span>
           <div style="display:flex;gap:6px;align-items:center;">
             <label style="display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;color:#34d399;cursor:pointer;">
               <input type="checkbox" id="autoSaveSignalChk" checked onchange="saveAutoSavePref()" style="width:auto;" />
@@ -1297,7 +1398,7 @@
           <input type="file" id="htfFile" accept="image/*" hidden onchange="loadImg(event, 'htf')" />
           <div id="htfPlaceholder">
             <div class="up-icon" style="margin:0 auto 6px;">↑</div>
-            <p>Attach HTF screenshot (H4/D1) for macro trend, MSNR/ICT/SMC & liquidity alignment</p>
+            <p>Attach HTF screenshot (H4/D1) for macro trend, SMT/LIQ/CISD & liquidity alignment</p>
           </div>
           <div class="preview-wrap" id="htfPrevWrap">
             <img id="htfPrevImg" alt="HTF Chart" />
@@ -1389,13 +1490,13 @@
         <textarea id="newsInput" rows="2" placeholder="Auto-filled by news clock or paste CPI, NFP, FOMC, Fed news here"></textarea>
 
         <span class="field-label">TRADE JOURNAL NOTE (OPTIONAL — SAVED WITH SIGNAL)</span>
-        <input type="text" id="journalNoteInput" placeholder="e.g. Scans ICT+MSNR+SMC+CRT; 1–2 clear confirms output BUY/SELL" />
+        <input type="text" id="journalNoteInput" placeholder="e.g. SMT divergence + LIQ sweep + CISD reclaim into OB" />
 
         <span class="field-label">NOTES FOR THE AI (OPTIONAL)</span>
-        <textarea id="notesInput" rows="2" placeholder="Example: Avoid buy high / sell low, trigger BUY/SELL when 1–2 of ICT/MSNR/SMC/CRT confirm"></textarea>
+        <textarea id="notesInput" rows="2" placeholder="Example: Confirm SMT divergence, BSL/SSL LIQ sweep & CISD before entry"></textarea>
 
-        <button class="gen-btn" id="genBtn" onclick="runAnalysis()">SCAN ICT + MSNR + SMC + CRT</button>
-        <div class="status-line" id="statusLine">Ready — Scans all 4 (ICT, MSNR, SMC, CRT); 1–2 clear confirms output BUY/SELL.</div>
+        <button class="gen-btn" id="genBtn" onclick="runAnalysis()">SCAN ICT + MSNR + SMC + CRT + SMT/LIQ/CISD</button>
+        <div class="status-line" id="statusLine">Ready — Scans ICT, MSNR, SMC, CRT + SMT, LIQ & CISD.</div>
 
         <div class="ai-box" id="aiBoxCard">
           <div class="sec-row" style="margin-bottom:8px;">
@@ -1423,7 +1524,7 @@
           </div>
 
           <div class="ai-top">
-            <span>ICT + MSNR + SMC + CRT (1–2 CONFIRMS) • PENDING->OPEN->WIN/LOSE</span>
+            <span>ICT+MSNR+SMC+CRT + SMT/LIQ/CISD • PENDING->OPEN->WIN/LOSE</span>
             <span id="aiRightLabel">Watching XAUUSD</span>
           </div>
           <div class="robot-stage">
@@ -1461,8 +1562,8 @@
               <polygon points="130,69 138,74 130,79" fill="#22d3ee"/>
 
               <rect x="144" y="54" width="128" height="22" rx="4" fill="url(#fvgBandGrad)" stroke="rgba(34,211,238,0.35)" stroke-width="0.9"/>
-              <text x="150" y="24" fill="#7dd3fc" font-size="9.5" font-weight="800" letter-spacing="0.5">ICT + MSNR</text>
-              <text x="220" y="24" fill="#c4b5fd" font-size="9.5" font-weight="800" letter-spacing="0.5">SMC + CRT</text>
+              <text x="150" y="24" fill="#7dd3fc" font-size="9.5" font-weight="800" letter-spacing="0.5">SMT • LIQ</text>
+              <text x="218" y="24" fill="#c4b5fd" font-size="9.5" font-weight="800" letter-spacing="0.5">CISD • SMC</text>
 
               <rect class="wave-bar-1" x="152" y="76" width="14" height="36" rx="3" fill="#0ea5e9" opacity="0.72"/>
               <rect class="wave-bar-2" x="174" y="62" width="14" height="50" rx="3" fill="#22d3ee" opacity="0.82"/>
@@ -1475,11 +1576,11 @@
             </svg>
           </div>
           <div class="progress-track"><div class="progress-fill" id="progFill" style="width:100%;"></div></div>
-          <div class="ai-step-text" id="aiStepText">Scans ICT + MSNR + SMC + CRT — 1–2 clear confirms output BUY/SELL...</div>
+          <div class="ai-step-text" id="aiStepText">Scans ICT + MSNR + SMC + CRT + SMT + LIQ + CISD...</div>
           <div class="ai-summary-box" id="aiSummaryBox">
-            Upload Entry + HTF chart screenshots above (with price axis visible) and tap <strong>SCAN ICT + MSNR + SMC + CRT</strong>. It scans all 4 frameworks and outputs <strong>BUY</strong> or <strong>SELL</strong> as soon as 1–2 clear confirmations align.
+            Upload Entry + HTF chart screenshots above (with price axis visible) and tap <strong>SCAN ICT + MSNR + SMC + CRT + SMT/LIQ/CISD</strong>.
           </div>
-          <div class="ai-foot">ICT + MSNR + SMC + CRT (1–2 Confirms) + PENDING->OPEN->WIN/LOSE Guard. Not financial advice.</div>
+          <div class="ai-foot">ICT + MSNR + SMC + CRT + SMT + LIQ + CISD Guard. Not financial advice.</div>
         </div>
       </div>
 
@@ -1531,7 +1632,7 @@
         <div class="snap-pill" id="resSnapTime">● Price when the read was made · GMT+7</div>
 
         <div class="meta-chips">
-          <span class="chip live" id="resSourceBadge">LIVE CHART READ • ICT + MSNR + SMC + CRT</span>
+          <span class="chip live" id="resSourceBadge">LIVE CHART READ • ICT+MSNR+SMC+CRT+SMT/LIQ/CISD</span>
           <span class="chip winrate" id="resWinRate">WIN RATE 0%</span>
           <span class="chip" id="resConf">CONFLUENCE 80/100</span>
           <span class="chip tag" id="resTfPair">HTF H4 + LTF M15</span>
@@ -1540,7 +1641,7 @@
         <div class="score-battle-box" id="resScoreBattleBox">
           <div class="score-labels">
             <span class="score-buy-txt" id="resBullScoreLbl">BULLISH 50%</span>
-            <span style="font-size:9.5px;color:var(--muted);">CONFLUENCE SCORE (ICT + MSNR + SMC + CRT)</span>
+            <span style="font-size:9.5px;color:var(--muted);">CONFLUENCE SCORE (ICT+MSNR+SMC+CRT+SMT/LIQ/CISD)</span>
             <span class="score-sell-txt" id="resBearScoreLbl">BEARISH 50%</span>
           </div>
           <div class="score-bar-track">
@@ -1548,13 +1649,34 @@
             <div class="score-bar-sell" id="resBearScoreBar" style="width:50%;"></div>
           </div>
           <div class="score-reason-txt" id="resScoreReasonTxt">
-            Scanning ICT (OTE/Killzone/DOL), MSNR (Swings/S&R/Supply-Demand), SMC (BOS/CHoCH/Sweep/OB/FVG/P&D), and CRT (Range/Sweep/Reclaim).
+            Scanning ICT, MSNR, SMC, CRT, SMT Divergence, LIQ Pools & CISD Shift.
+          </div>
+        </div>
+
+        <!-- 7 PILLARS VERIFICATION BADGES + TAP-TO-VIEW REASON BAR -->
+        <div class="pillars-badge-box" id="resPillarsBadgeBox">
+          <div class="sec-row" style="margin-bottom:0;">
+            <span class="sec-label" style="margin-bottom:0;">7 PILLARS VERIFICATION</span>
+            <span class="tf-chip" id="resPillarsSummaryChip">0/7 CONFIRMED</span>
+          </div>
+          <div class="pillars-badge-grid" id="resPillarsBadgeGrid"></div>
+          <div class="pillar-reason-bar" id="resPillarReasonBar">
+            <div class="p-reason-head">
+              <span id="resPillarReasonTitle">TAP A PILLAR</span>
+              <div class="p-reason-actions">
+                <span id="resPillarReasonMeta">DETAIL</span>
+                <button type="button" class="mini-btn" style="padding:3px 7px;font-size:9.5px;" onclick="copySelectedPillarReason()">Copy</button>
+              </div>
+            </div>
+            <div class="p-reason-body" id="resPillarReasonBody">
+              ចុចលើ badge ណាមួយ (ICT, MSNR, SMC, CRT, SMT, LIQ, CISD) ដើម្បីមើល reason ពេញលេញ។
+            </div>
           </div>
         </div>
 
         <div class="sub-card">
           <div class="sec-row" style="margin-bottom:6px;">
-            <span class="sec-label" id="newsImpactTitle">NEWS, ICT KILLZONE, MSNR/SMC & SESSION IMPACT</span>
+            <span class="sec-label" id="newsImpactTitle">NEWS, ICT KILLZONE, SMT/LIQ/CISD & SESSION IMPACT</span>
             <span class="news-badge" id="newsImpactBadge">IMPACT: AUTO</span>
           </div>
           <div class="news-callout" id="resNewsAnalysis"></div>
@@ -1644,8 +1766,8 @@
           </div>
 
           <div class="trigger-callout" id="resConfirmTriggerBox">
-            <strong>⚡ ENTRY CONFIRMATION TRIGGER (ICT + MSNR + SMC + CRT)</strong>
-            <span id="resConfirmTriggerText">Actionable on 1–2 clear confirms across ICT, MSNR, SMC & CRT.</span>
+            <strong>⚡ ENTRY CONFIRMATION TRIGGER (ICT+MSNR+SMC+CRT+SMT/LIQ/CISD)</strong>
+            <span id="resConfirmTriggerText">Actionable on 1–2 clear confirms across frameworks.</span>
           </div>
 
           <div class="be-callout" id="resBreakevenTip">
@@ -1660,18 +1782,21 @@
         </div>
 
         <div class="sub-card">
-          <span class="sec-label">ICT • MSNR • SMC • CRT CONFLUENCE CHECKLIST</span>
+          <span class="sec-label">ICT • MSNR • SMC • CRT • SMT • LIQ • CISD CHECKLIST</span>
           <div class="smc-grid">
             <div class="smc-pill"><small>ICT OTE & KILLZONE</small><strong id="ictOteKillzone">-</strong></div>
             <div class="smc-pill"><small>ICT DRAW ON LIQ (DOL)</small><strong id="ictDol">-</strong></div>
             <div class="smc-pill"><small>MSNR STRUCTURE & S&R</small><strong id="msnrStructure">-</strong></div>
             <div class="smc-pill"><small>MSNR SUPPLY / DEMAND</small><strong id="msnrSupplyDemand">-</strong></div>
             <div class="smc-pill"><small>LIQUIDITY SWEEP</small><strong id="smcSweep">-</strong></div>
+            <div class="smc-pill"><small>LIQUIDITY (LIQ) POOLS</small><strong id="smcLiq">-</strong></div>
+            <div class="smc-pill"><small>SMT DIVERGENCE</small><strong id="smtDivergence">-</strong></div>
+            <div class="smc-pill"><small>CISD STATE SHIFT</small><strong id="cisdShift">-</strong></div>
             <div class="smc-pill"><small>BOS / CHoCH</small><strong id="smcShift">-</strong></div>
             <div class="smc-pill"><small>ORDER BLOCK (OB)</small><strong id="smcOB">-</strong></div>
             <div class="smc-pill"><small>FAIR VALUE GAP (FVG)</small><strong id="smcFVG">-</strong></div>
             <div class="smc-pill"><small>CRT RANGE & SWEEP</small><strong id="crtRangeSweep">-</strong></div>
-            <div class="smc-pill"><small>CRT 50% & RECLAIM</small><strong id="crtMidReclaim">-</strong></div>
+            <div class="smc-pill" style="grid-column:span 2;"><small>CRT 50% & RECLAIM</small><strong id="crtMidReclaim">-</strong></div>
           </div>
         </div>
 
@@ -1724,7 +1849,7 @@
         <div style="min-width:0;">
           <div class="page-title" style="font-size:20px;">Live Chart</div>
           <div style="font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="liveGoldFeedStatus">
-            XAUUSD (H4 + M15) • ICT + MSNR + SMC + CRT (1–2 Confirms)
+            XAUUSD (H4 + M15) • ICT+MSNR+SMC+CRT+SMT/LIQ/CISD
           </div>
         </div>
 
@@ -1800,7 +1925,7 @@
       </div>
 
       <div class="status-line" id="liveChartStatusLine" style="margin-top:8px;">
-        រើស Entry TF (M5–H4) & Macro HTF ខាងលើ រួចចុច ⚡ FULL LIVE SCAN — 1–2 confirms triggers BUY/SELL.
+        រើស Entry TF (M5–H4) & Macro HTF ខាងលើ រួចចុច ⚡ FULL LIVE SCAN — ត្រូវការ 2+ CONFIRMED pillars។
       </div>
 
       <div id="liveChartInlineResult" class="card" style="display:none;margin-top:12px;"></div>
@@ -1842,7 +1967,7 @@
           <div style="flex:1;min-width:0;">
             <strong style="font-size:15px;display:block;">QIIQII168</strong>
             <small style="font-size:11.5px;color:#22d3ee;font-weight:700;display:block;">Telegram Supporter: @qiiqii168</small>
-            <small style="font-size:10.5px;color:var(--muted);display:block;">Chart Analyzer • ICT + MSNR + SMC + CRT (1–2 Confirms)</small>
+            <small style="font-size:10.5px;color:var(--muted);display:block;">Chart Analyzer • ICT+MSNR+SMC+CRT+SMT/LIQ/CISD</small>
           </div>
         </div>
         <div class="btn-row-2" style="margin-top:12px;">
@@ -1937,6 +2062,20 @@
     let liveTickState = { sym: "XAUUSD", price: "", num: NaN, prevNum: NaN, source: "", timeStr: "", ts: 0 };
     const recentAlertMap = new Map();
 
+    let pillarsDetailCache = {};
+    let selectedPillarKey = "";
+
+    const PILLARS_SCHEMA_SNIPPET = `
+  "pillars_confirm": {
+    "ict":  { "status": "CONFIRMED" | "WEAK" | "NONE", "bias": "BUY" | "SELL" | "NEUTRAL", "reason": "concise reason" },
+    "msnr": { "status": "CONFIRMED" | "WEAK" | "NONE", "bias": "BUY" | "SELL" | "NEUTRAL", "reason": "concise reason" },
+    "smc":  { "status": "CONFIRMED" | "WEAK" | "NONE", "bias": "BUY" | "SELL" | "NEUTRAL", "reason": "concise reason" },
+    "crt":  { "status": "CONFIRMED" | "WEAK" | "NONE", "bias": "BUY" | "SELL" | "NEUTRAL", "reason": "concise reason" },
+    "smt":  { "status": "CONFIRMED" | "WEAK" | "NONE", "bias": "BUY" | "SELL" | "NEUTRAL", "reason": "concise reason" },
+    "liq":  { "status": "CONFIRMED" | "WEAK" | "NONE", "bias": "BUY" | "SELL" | "NEUTRAL", "reason": "concise reason" },
+    "cisd": { "status": "CONFIRMED" | "WEAK" | "NONE", "bias": "BUY" | "SELL" | "NEUTRAL", "reason": "concise reason" }
+  },`;
+
     function formatStatusBadge(st) {
       const s = st || "PENDING";
       if (s === "PENDING") return "PENDING (WAITING ENTRY)";
@@ -1944,74 +2083,189 @@
       return s;
     }
 
-    // Scans ICT + MSNR + SMC + CRT using 1–2+ directional confirms (Same-Side Lock, no empty placeholder counts)
+    // រាប់តែ pillars ដែល AI ដាក់ status === "CONFIRMED" ពិតប្រាកដ + reason >= 3 chars
     function evaluatePartialConfirmGate(r) {
-      const txt = (v) => String(v || "").trim().toLowerCase();
-      const isEmptyOrPlaceholder = (v) => {
-        const s = txt(v);
-        return !s || s.length < 2 || /^(-|n\/?a|none|null|undefined|waiting|pending|neutral|no\s*confirm)$/.test(s);
+      const PILLAR_KEYS = ["ict", "msnr", "smc", "crt", "smt", "liq", "cisd"];
+      const WEIGHTS = {
+        ict: 1.0,
+        msnr: 1.0,
+        smc: 1.2,
+        crt: 1.0,
+        smt: 1.2,
+        liq: 1.1,
+        cisd: 1.3
       };
 
-      const sellRe = /\b(sell|bear|bearish|short|lh|ll|supply|premium|sweep\s*high|bos\s*down|choch\s*down|rejection|breakdown)\b/;
-      const buyRe  = /\b(buy|bull|bullish|long|hh|hl|demand|discount|sweep\s*low|bos\s*up|choch\s*up|reclaim|breakout)\b/;
+      const rawMap = (r && typeof r.pillars_confirm === "object" && r.pillars_confirm) ? r.pillars_confirm : {};
+      const sellConfirmed = [];
+      const buyConfirmed = [];
+      let sellWeight = 0;
+      let buyWeight = 0;
+      let conflictCount = 0;
 
-      const pillars = {
-        ict:  [r.ict_ote_killzone, r.ict_dol],
-        msnr: [r.msnr_structure, r.msnr_supply_demand],
-        smc:  [r.liquidity_sweep, r.structure_shift, r.order_block, r.fvg_zone],
-        crt:  [r.crt_range_sweep, r.crt_mid_reclaim]
-      };
+      PILLAR_KEYS.forEach((key) => {
+        const entry = rawMap[key] || {};
+        const status = String(entry.status || "NONE").trim().toUpperCase();
+        const bias = String(entry.bias || "NEUTRAL").trim().toUpperCase();
+        const reason = String(entry.reason || "").trim();
 
-      let sellConfirmPillars = 0;
-      let buyConfirmPillars  = 0;
-      const matched = { SELL: [], BUY: [] };
+        if (status !== "CONFIRMED" || reason.length < 3) return;
 
-      Object.entries(pillars).forEach(([name, vals]) => {
-        let sHit = 0;
-        let bHit = 0;
-        vals.forEach((v) => {
-          if (isEmptyOrPlaceholder(v)) return;
-          const s = txt(v);
-          const hasSell = sellRe.test(s);
-          const hasBuy  = buyRe.test(s);
-          if (hasSell && !hasBuy) sHit++;
-          if (hasBuy && !hasSell) bHit++;
-        });
-
-        if (sHit > 0 && sHit >= bHit) {
-          sellConfirmPillars++;
-          matched.SELL.push(name.toUpperCase());
-        } else if (bHit > 0 && bHit > sHit) {
-          buyConfirmPillars++;
-          matched.BUY.push(name.toUpperCase());
+        if (bias === "SELL") {
+          sellConfirmed.push(key.toUpperCase());
+          sellWeight += WEIGHTS[key] || 1;
+        } else if (bias === "BUY") {
+          buyConfirmed.push(key.toUpperCase());
+          buyWeight += WEIGHTS[key] || 1;
+        } else {
+          conflictCount++;
         }
       });
 
       const bull = parseInt(r.bullish_score, 10) || 50;
       const bear = parseInt(r.bearish_score, 10) || 50;
+      const scoreGap = Math.abs(bull - bear);
 
-      const sellValid = sellConfirmPillars >= 1 && (sellConfirmPillars > buyConfirmPillars || (sellConfirmPillars === buyConfirmPillars && bear > bull));
-      const buyValid  = buyConfirmPillars >= 1  && (buyConfirmPillars > sellConfirmPillars  || (buyConfirmPillars === sellConfirmPillars  && bull > bear));
+      const sellCount = sellConfirmed.length;
+      const buyCount = buyConfirmed.length;
+      const hasStrongConflict = sellCount > 0 && buyCount > 0 && Math.min(sellCount, buyCount) >= 2;
 
-      if (sellValid) {
+      const sellReady = !hasStrongConflict
+        && sellCount >= 2
+        && sellCount > buyCount
+        && sellWeight >= buyWeight + 0.8
+        && bear >= 60
+        && scoreGap >= 12;
+
+      const buyReady = !hasStrongConflict
+        && buyCount >= 2
+        && buyCount > sellCount
+        && buyWeight >= sellWeight + 0.8
+        && bull >= 60
+        && scoreGap >= 12;
+
+      r.confirmed_pillars_detail = {
+        sell: sellConfirmed,
+        buy: buyConfirmed,
+        conflictCount
+      };
+
+      if (sellReady) {
         r.direction = "SELL";
         r.order_type = "SELL LIMIT";
-        r.pillars_passed = sellConfirmPillars;
-        r.valid_rule = `CONFIRMED SELL (${sellConfirmPillars}/4: ${matched.SELL.join("+")}) • នៅជា PENDING រហូតប៉ះ Entry។`;
-      } else if (buyValid) {
+        r.pillars_passed = sellCount;
+        r.valid_rule = `VERIFIED SELL (${sellCount}/7 CONFIRMED: ${sellConfirmed.join("+")}) • Gap ${scoreGap}%`;
+      } else if (buyReady) {
         r.direction = "BUY";
         r.order_type = "BUY LIMIT";
-        r.pillars_passed = buyConfirmPillars;
-        r.valid_rule = `CONFIRMED BUY (${buyConfirmPillars}/4: ${matched.BUY.join("+")}) • នៅជា PENDING រហូតប៉ះ Entry។`;
+        r.pillars_passed = buyCount;
+        r.valid_rule = `VERIFIED BUY (${buyCount}/7 CONFIRMED: ${buyConfirmed.join("+")}) • Gap ${scoreGap}%`;
       } else {
         r.direction = "WAIT";
         r.order_type = "WAIT / CONFIRM";
-        r.pillars_passed = 0;
-        r.entry_headline = `WAIT — មិនទាន់មាន confirm ទិសដៅច្បាស់ (SELL ${sellConfirmPillars}/4 vs BUY ${buyConfirmPillars}/4)`;
-        r.valid_rule = `រង់ចាំ 1–2 confirm ពិតប្រាកដពី ICT/MSNR/SMC/CRT។`;
+        r.pillars_passed = Math.max(sellCount, buyCount);
+        r.entry_headline = `WAIT — CONFIRMED មិនគ្រប់ (SELL ${sellCount}/7, BUY ${buyCount}/7, Gap ${scoreGap}%)`;
+        r.valid_rule = `ត្រូវការយ៉ាងតិច 2 CONFIRMED pillars លើសគ្នា និងគ្មាន conflict ធំ។`;
       }
 
       return r;
+    }
+
+    function selectPillarReason(key) {
+      const item = pillarsDetailCache[key];
+      if (!item) return;
+
+      selectedPillarKey = key;
+
+      document.querySelectorAll("#resPillarsBadgeGrid .pillar-badge").forEach(el => {
+        el.classList.toggle("selected", el.dataset.pillarKey === key);
+      });
+
+      const titleEl = document.getElementById("resPillarReasonTitle");
+      const metaEl = document.getElementById("resPillarReasonMeta");
+      const bodyEl = document.getElementById("resPillarReasonBody");
+      if (!titleEl || !metaEl || !bodyEl) return;
+
+      titleEl.innerText = `${item.label} PILLAR`;
+      metaEl.innerText = `${item.status} • ${item.bias}`;
+      bodyEl.innerText = item.reason || "មិនមាន reason លម្អិតពី AI សម្រាប់ pillar នេះទេ។";
+    }
+
+    function copySelectedPillarReason() {
+      const item = pillarsDetailCache[selectedPillarKey];
+      if (!item) return showToast("No pillar selected");
+      const txt = `${item.label} (${item.status} • ${item.bias}): ${item.reason || "-"}`;
+      navigator.clipboard.writeText(txt);
+      showToast(`Copied ${item.label} reason`);
+    }
+
+    function renderPillarsBadges(r) {
+      const grid = document.getElementById("resPillarsBadgeGrid");
+      const summaryChip = document.getElementById("resPillarsSummaryChip");
+      if (!grid || !summaryChip) return;
+
+      const KEYS = [
+        ["ict", "ICT"],
+        ["msnr", "MSNR"],
+        ["smc", "SMC"],
+        ["crt", "CRT"],
+        ["smt", "SMT"],
+        ["liq", "LIQ"],
+        ["cisd", "CISD"]
+      ];
+
+      const rawMap = (r && typeof r.pillars_confirm === "object" && r.pillars_confirm) ? r.pillars_confirm : {};
+      pillarsDetailCache = {};
+      let confirmedCount = 0;
+      let firstConfirmedKey = "";
+
+      grid.innerHTML = KEYS.map(([key, label]) => {
+        const item = rawMap[key] || {};
+        const statusRaw = String(item.status || "NONE").trim().toUpperCase();
+        const biasRaw = String(item.bias || "NEUTRAL").trim().toUpperCase();
+        const reason = String(item.reason || "").trim();
+
+        const status = (statusRaw === "CONFIRMED" && reason.length >= 3)
+          ? "CONFIRMED"
+          : (statusRaw === "WEAK" ? "WEAK" : "NONE");
+
+        const bias = (biasRaw === "SELL" || biasRaw === "BUY") ? biasRaw : "EQ";
+
+        if (status === "CONFIRMED") {
+          confirmedCount++;
+          if (!firstConfirmedKey) firstConfirmedKey = key;
+        }
+
+        pillarsDetailCache[key] = { label, status, bias, reason };
+
+        let cls = "none";
+        let dirTag = "";
+        if (status === "CONFIRMED") {
+          if (bias === "SELL") { cls = "confirmed-sell"; dirTag = "SELL"; }
+          else if (bias === "BUY") { cls = "confirmed-buy"; dirTag = "BUY"; }
+          else { cls = "confirmed-neutral"; dirTag = "EQ"; }
+        } else if (status === "WEAK") {
+          cls = "weak";
+          dirTag = (biasRaw === "SELL" || biasRaw === "BUY") ? biasRaw : "MIX";
+        }
+
+        return `
+          <button type="button" class="pillar-badge ${cls}" data-pillar-key="${key}" onclick="selectPillarReason('${key}')">
+            <div class="p-top">
+              <span>${label}</span>
+              <span>${dirTag}</span>
+            </div>
+            <div class="p-status">${status}</div>
+          </button>
+        `;
+      }).join("");
+
+      summaryChip.innerText = `${confirmedCount}/7 CONFIRMED`;
+
+      const defaultKey = (selectedPillarKey && pillarsDetailCache[selectedPillarKey])
+        ? selectedPillarKey
+        : (firstConfirmedKey || "ict");
+      selectPillarReason(defaultKey);
     }
 
     function evaluateMultiFrameworkConfluence(r, baseNum, step, decimals, isBuy, isSell) {
@@ -2024,23 +2278,15 @@
       const fmt = v => Number(v).toFixed(decimals);
       const curNum = Number(r.current_price || baseNum);
 
-      const hasIctOte = !!(r.ict_ote_killzone && !/^-$/.test(String(r.ict_ote_killzone).trim()));
-      const hasIctDol = !!(r.ict_dol && !/^-$/.test(String(r.ict_dol).trim()));
-      const ictScore = (hasIctOte ? 1 : 0) + (hasIctDol ? 1 : 0);
+      const rawMap = (r && typeof r.pillars_confirm === "object" && r.pillars_confirm) ? r.pillars_confirm : {};
+      const isConf = (k) => String(rawMap[k]?.status || "").toUpperCase() === "CONFIRMED" && String(rawMap[k]?.reason || "").trim().length >= 3;
 
-      const hasMsnrStruct = !!(r.msnr_structure && !/^-$/.test(String(r.msnr_structure).trim()));
-      const hasMsnrSd = !!(r.msnr_supply_demand && !/^-$/.test(String(r.msnr_supply_demand).trim()));
-      const msnrScore = (hasMsnrStruct ? 1 : 0) + (hasMsnrSd ? 1 : 0);
-
-      const hasSmcSweep = !!(r.liquidity_sweep && !/^-$/.test(String(r.liquidity_sweep).trim()));
-      const hasSmcShift = !!(r.structure_shift && !/^-$/.test(String(r.structure_shift).trim()));
-      const hasSmcZone = !!((r.order_block && !/^-$/.test(String(r.order_block).trim())) || (r.fvg_zone && !/^-$/.test(String(r.fvg_zone).trim())));
-      const smcScore = (hasSmcSweep ? 1 : 0) + (hasSmcShift ? 1 : 0) + (hasSmcZone ? 1 : 0);
-
-      const crtAligned = (isSell && curNum >= crtMid) || (isBuy && curNum <= crtMid);
-      const crtScore = crtAligned ? 1 : 0;
-
-      const totalPillarsAligned = ictScore + msnrScore + smcScore + crtScore;
+      const ictScore = (isConf("ict") ? 2 : 0);
+      const msnrScore = (isConf("msnr") ? 2 : 0);
+      const smcScore = (isConf("smc") ? 3 : 0);
+      const crtScore = (isConf("crt") ? 1 : 0);
+      const extraScore = (isConf("smt") ? 1 : 0) + (isConf("liq") ? 1 : 0) + (isConf("cisd") ? 1 : 0);
+      const totalPillarsAligned = ictScore + msnrScore + smcScore + crtScore + extraScore;
 
       const rangeSweepText = r.crt_range_sweep || (
         isSell
@@ -2052,9 +2298,9 @@
 
       const midReclaimText = r.crt_mid_reclaim || (
         isSell
-          ? `CRT 50% Mid ${fmt(crtMid)} • Actionable when 1–2 of ICT/MSNR/SMC/CRT confirm`
+          ? `CRT 50% Mid ${fmt(crtMid)} • Actionable when SMT/LIQ/CISD & CRT confirm`
           : (isBuy
-              ? `CRT 50% Mid ${fmt(crtMid)} • Actionable when 1–2 of ICT/MSNR/SMC/CRT confirm`
+              ? `CRT 50% Mid ${fmt(crtMid)} • Actionable when SMT/LIQ/CISD & CRT confirm`
               : `CRT 50% EQ Midpoint @ ${fmt(crtMid)}`)
       );
 
@@ -2068,6 +2314,7 @@
         msnrScore,
         smcScore,
         crtScore,
+        extraScore,
         totalPillarsAligned
       };
     }
@@ -2188,15 +2435,7 @@
         return jpyMap[tf] || 0.65;
       }
 
-      const goldMap = {
-        M5: 4.80,
-        M15: 7.50,
-        M30: 10.50,
-        H1: 14.50,
-        H4: 21.00,
-        D1: 30.00,
-        W1: 42.00
-      };
+      const goldMap = { M5: 4.80, M15: 7.50, M30: 10.50, H1: 14.50, H4: 21.00, D1: 30.00, W1: 42.00 };
       return goldMap[tf] || 8.50;
     }
 
@@ -2304,15 +2543,14 @@
     function buildDeepScanDirective(sym, macroTf, tf, price, newsData, notes, isLive) {
       const sessionFilter = getSessionFilterValue();
       const balancedSlDist = getBalancedSlDistance(sym, tf);
-      return `MULTI-FRAMEWORK SCAN DIRECTIVE — ICT + MSNR + SMC + CRT (${isLive ? "FULL LIVE" : "DEEP SCREENSHOT"}):
-- SAME-SIDE DIRECTION LOCK (1–2 REAL CONFIRMS):
-  * Evaluate all 4 frameworks (ICT, MSNR, SMC, CRT).
-  * Output "SELL" when 1–2+ pillars show clear bearish confirmation (LH/LL, Bearish BOS/CHoCH, Supply/OB rejection, Sweep High) and bearish_score >= bullish_score.
-  * Output "BUY" when 1–2+ pillars show clear bullish confirmation (HH/HL, Bullish BOS/CHoCH, Demand/OB reclaim, Sweep Low) and bullish_score > bearish_score.
-  * Only output "WAIT" if confirmations conflict or no directional bias exists.
+      return `MULTI-FRAMEWORK SCAN DIRECTIVE — ICT + MSNR + SMC + CRT + SMT + LIQ + CISD (${isLive ? "FULL LIVE" : "DEEP SCREENSHOT"}):
+- For EVERY pillar in pillars_confirm (ict, msnr, smc, crt, smt, liq, cisd), explicitly output:
+  * status: "CONFIRMED" ONLY when clear chart/context evidence exists with a concise reason (min 3 chars); otherwise "WEAK" or "NONE".
+  * bias: "BUY", "SELL", or "NEUTRAL".
+- Require at least 2 CONFIRMED pillars on the same side with no major conflict to output BUY or SELL; otherwise output WAIT.
 - ANTI-CHASE / NO "BUY HIGH OR SELL LOW" RULE:
-  * For BUY LIMIT, place entry at or below current price (pullback into Discount / Demand / OB / OTE).
-  * For SELL LIMIT, place entry at or above current price (pullback into Premium / Supply / OB / OTE).
+  * For BUY LIMIT, place entry at or below current price (pullback into Discount / Demand / OB / OTE / CISD).
+  * For SELL LIMIT, place entry at or above current price (pullback into Premium / Supply / OB / OTE / CISD).
 - CRITICAL PRICE AXIS RULE: Read the EXACT current market price printed on the right-hand vertical price axis of the chart or use the provided Live Tick Anchor! NEVER default to outdated fixed numbers like 2650.00 or 3720.00.
 - REAL SL & REACHABLE TP RULE:
   * Stop Loss (SL): ~${balancedSlDist} structure buffer on ${tf}.
@@ -2339,7 +2577,7 @@
 
     function autoSaveGeneratedSignal(reportObj) {
       if (!reportObj || !isAutoSaveEnabled()) return false;
-      if (reportObj.direction === "WAIT" || (reportObj.pillars_passed || 0) < 1) return false;
+      if (reportObj.direction === "WAIT" || (reportObj.pillars_passed || 0) < 2) return false;
 
       const sigKey = `${reportObj.sym}|${reportObj.tf}|${reportObj.direction}|${reportObj.entry}|${reportObj.sl}|${reportObj.tp1}|${reportObj.tp2}|${reportObj.tp3}`;
       if (sigKey === lastAutoSavedSignature) return false;
@@ -2499,7 +2737,7 @@
       if (!listEl) return;
 
       if (!events || !events.length) {
-        listEl.innerHTML = `<div class="news-item-card"><div><strong>No major events in current window</strong><small>AI will still scan ICT, MSNR, SMC, CRT & session volatility.</small></div><span class="impact-tag low">CLEAR</span></div>`;
+        listEl.innerHTML = `<div class="news-item-card"><div><strong>No major events in current window</strong><small>AI will still scan ICT, MSNR, SMC, CRT, SMT, LIQ & CISD.</small></div><span class="impact-tag low">CLEAR</span></div>`;
         return;
       }
 
@@ -2623,7 +2861,7 @@
       const sym = (document.getElementById("symbolInput")?.value || "XAUUSD").trim().toUpperCase();
       const feedEl = document.getElementById("liveGoldFeedStatus");
       if (feedEl) {
-        feedEl.innerText = `${sym} (${selectedMacroTF} + ${selectedTF}) • ICT + MSNR + SMC + CRT (1–2 Confirms)`;
+        feedEl.innerText = `${sym} (${selectedMacroTF} + ${selectedTF}) • ICT+MSNR+SMC+CRT+SMT/LIQ/CISD`;
       }
       updateQuickPriceButtonLabels();
     }
@@ -2692,12 +2930,8 @@
       const n = extractMidPrice(rawVal);
       if (isNaN(n) || n <= 0) return NaN;
       const s = String(sym || "").toUpperCase();
-      if (s.includes("BTC") && n < 500) {
-        return n * 1000;
-      }
-      if (s.includes("ETH") && n < 20) {
-        return n * 1000;
-      }
+      if (s.includes("BTC") && n < 500) return n * 1000;
+      if (s.includes("ETH") && n < 20) return n * 1000;
       return n;
     }
 
@@ -2738,7 +2972,7 @@
       if (feedEl) {
         feedEl.innerText = clean
           ? `${sym} (${selectedMacroTF} + ${selectedTF}) • Anchor: ${clean}`
-          : `${sym} (${selectedMacroTF} + ${selectedTF}) • ICT + MSNR + SMC + CRT (1–2 Confirms)`;
+          : `${sym} (${selectedMacroTF} + ${selectedTF}) • ICT+MSNR+SMC+CRT+SMT/LIQ/CISD`;
       }
       if (clean) {
         const parsed = normalizeAssetPrice(clean, sym);
@@ -2771,12 +3005,8 @@
         const liveInfo = await fetchRealGoldPriceNow();
         baseNum = liveInfo.num;
       }
-      if (isNaN(baseNum) || baseNum <= 0) {
-        baseNum = getLastKnownPrice(sym);
-      }
-      if (isNaN(baseNum) || baseNum <= 0) {
-        return showToast("Tap ● Current or type current chart price first");
-      }
+      if (isNaN(baseNum) || baseNum <= 0) baseNum = getLastKnownPrice(sym);
+      if (isNaN(baseNum) || baseNum <= 0) return showToast("Tap ● Current or type current chart price first");
 
       let stepDelta = goldDelta;
       if (sym.includes("BTC")) stepDelta = goldDelta * 100;
@@ -2808,7 +3038,6 @@
       const wrap = document.getElementById("liveChartFrameWrap");
       const btn = document.getElementById("btnExpandLiveChart");
       if (!wrap || !btn) return;
-
       isLiveChartExpanded = !isLiveChartExpanded;
       wrap.classList.toggle("expanded", isLiveChartExpanded);
       btn.innerHTML = isLiveChartExpanded ? "⤡ បង្រួម" : "⤢ ពង្រីក";
@@ -2936,7 +3165,7 @@
       if (feedEl) {
         feedEl.innerText = info.price
           ? `${sym} (${selectedMacroTF} + ${selectedTF}) • ${info.source}: ${info.price} (${liveTickState.timeStr || "LIVE"})`
-          : `${sym} (${selectedMacroTF} + ${selectedTF}) • ICT + MSNR + SMC + CRT (1–2 Confirms)`;
+          : `${sym} (${selectedMacroTF} + ${selectedTF}) • ICT+MSNR+SMC+CRT+SMT/LIQ/CISD`;
       }
       if (info.price) {
         if (tabInp && (fillInput || !tabInp.value.trim())) tabInp.value = info.price;
@@ -2971,6 +3200,7 @@
       const drawnList = [
         `Sell Level: <strong>${r.sell_level}</strong> (${r.sell_note})`,
         `Buy Level: <strong>${r.buy_level}</strong> (${r.buy_note})`,
+        `SMT Divergence: <strong>${r.smt_divergence || "-"}</strong> • LIQ Pool: <strong>${r.liq_pool || "-"}</strong> • CISD: <strong>${r.cisd_shift || "-"}</strong>`,
         `ICT OTE & Killzone: <strong>${r.ict_ote_killzone || "-"}</strong> • DOL: <strong>${r.ict_dol || "-"}</strong>`,
         `MSNR S&R / Structure: <strong>${r.msnr_structure || "-"}</strong> • Supply/Demand: <strong>${r.msnr_supply_demand || "-"}</strong>`,
         `SMC Sweep & Shift: <strong>${r.liquidity_sweep || "-"}</strong> • <strong>${r.structure_shift || "-"}</strong>`,
@@ -2982,7 +3212,7 @@
 
       const undrawnList = [
         `Liquidity Sweep: <strong>${r.liquidity_sweep || "រង់ចាំបំបែក Swing High/Low បន្ទាប់"}</strong>`,
-        `BOS / CHoCH Shift: <strong>${r.structure_shift || "រង់ចាំបញ្ជាក់ BOS/CHoCH លើក្រាហ្វ"}</strong>`,
+        `BOS / CHoCH / CISD: <strong>${r.structure_shift || "-"} • ${r.cisd_shift || "-"}</strong>`,
         `Confirm & Guard Rule: <strong>${r.valid_rule || r.execution_note || "តាមដានការប៉ះកម្រិតផ្ទាល់"}</strong>`
       ];
 
@@ -3024,20 +3254,20 @@
         <div class="sig-top">
           <div class="sig-left">
             <span class="tf-chip" onclick="cycleLiveTfPair()" title="Tap to switch M5-H4">${macroTf} + ${tf} ▾</span>
-            <span class="tf-chip">${r.confluence_score || "80/100"} • ${r.pillars_passed ?? "-"}/4</span>
+            <span class="tf-chip">${r.confluence_score || "80/100"} • ${r.pillars_passed ?? "-"}/7</span>
             ${wasAutoSaved ? `<span class="outcome-pill PENDING">SAVED • PENDING</span>` : ``}
           </div>
           <strong style="font-size:14px;color:#fbbf24;">${priceLabel}</strong>
         </div>
 
         <div style="font-size:11px;color:var(--muted);margin-bottom:10px;">
-          ● ${r.snapTime || formatGmt7Timestamp()} • ${sourceLabel} • ICT + MSNR + SMC + CRT (1–2 Confirms)
+          ● ${r.snapTime || formatGmt7Timestamp()} • ${sourceLabel} • ICT+MSNR+SMC+CRT+SMT/LIQ/CISD
         </div>
 
         <div class="score-battle-box">
           <div class="score-labels">
             <span class="score-buy-txt">BULLISH ${r.bullish_score}%</span>
-            <span style="font-size:9.5px;color:var(--muted);">CONFLUENCE SCORE (ICT + MSNR + SMC + CRT)</span>
+            <span style="font-size:9.5px;color:var(--muted);">CONFLUENCE SCORE</span>
             <span class="score-sell-txt">BEARISH ${r.bearish_score}%</span>
           </div>
           <div class="score-bar-track">
@@ -3061,7 +3291,7 @@
         </div>
 
         <div class="trigger-callout" style="margin-bottom:10px;">
-          <strong>⚡ ENTRY CONFIRMATION TRIGGER (ICT + MSNR + SMC + CRT)</strong>
+          <strong>⚡ ENTRY CONFIRMATION TRIGGER (ICT+MSNR+SMC+CRT+SMT/LIQ/CISD)</strong>
           <span>${r.confirmation_trigger}</span>
         </div>
 
@@ -3073,7 +3303,7 @@
         </div>
 
         <div class="sub-card" style="margin-bottom:10px;">
-          <span class="sec-label" style="color:#fbbf24;">ICT, MSNR, SMC & CRT DETAILS</span>
+          <span class="sec-label" style="color:#fbbf24;">SMT • LIQ • CISD DETAILS</span>
           <ul class="why-list" style="margin-bottom:0;">
             ${undrawnList.map(item => `<li>${item}</li>`).join("")}
           </ul>
@@ -3125,11 +3355,11 @@
 
       const btn = document.getElementById("analyzeLiveGoldFullBtn");
       const liveStatus = document.getElementById("liveChartStatusLine");
-      if (btn) { btn.disabled = true; btn.innerHTML = "<span>⏳</span><span>SCANNING 4...</span>"; }
-      if (liveStatus) liveStatus.innerText = `Scanning ICT+MSNR+SMC+CRT on ${sym} (${macroTf} + ${tf}) @ ${priceDisplay}...`;
+      if (btn) { btn.disabled = true; btn.innerHTML = "<span>⏳</span><span>SCANNING...</span>"; }
+      if (liveStatus) liveStatus.innerText = `Scanning ICT+MSNR+SMC+CRT+SMT/LIQ/CISD on ${sym} (${macroTf} + ${tf}) @ ${priceDisplay}...`;
 
       try {
-        const prompt = `You are a thorough institutional Gold (XAUUSD) and multi-asset ICT + MSNR + SMC + CRT market analyst performing a live-chart scan on ${sym} (Entry TF: ${tf}, Macro HTF: ${macroTf}).
+        const prompt = `You are a thorough institutional Gold (XAUUSD) and multi-asset ICT + MSNR + SMC + CRT + SMT + LIQ + CISD market analyst performing a live-chart scan on ${sym} (Entry TF: ${tf}, Macro HTF: ${macroTf}).
 Current GMT+7 Clock: ${clockNow}
 Trading Session: ${sessInfo.label} (${sessInfo.risk})
 Anchor Price Input / Feed: ${price ? price : "Use current real-world spot market scale for " + sym}
@@ -3151,11 +3381,12 @@ Language for all text fields: ${activeLang}.
 
 Return ONLY valid JSON with double-quoted property names (no markdown, no comments, no trailing commas) matching this exact structure:
 {
+${PILLARS_SCHEMA_SNIPPET}
   "direction": "BUY" or "SELL" or "WAIT",
   "bullish_score": 50,
   "bearish_score": 50,
-  "score_reason": "concise 1-sentence reason explaining ICT, MSNR, SMC & CRT scan",
-  "confirmation_trigger": "exact ICT + MSNR + SMC + CRT entry confirmation trigger",
+  "score_reason": "concise 1-sentence reason explaining ICT, MSNR, SMC, CRT, SMT, LIQ & CISD scan",
+  "confirmation_trigger": "exact ICT+MSNR+SMC+CRT+SMT/LIQ/CISD entry confirmation trigger",
   "win_rate": "e.g. 78%",
   "current_price": "single numeric price matching ${sym} current market scale",
   "confidence": "e.g. 82/100",
@@ -3170,14 +3401,17 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "pd_premium": "single numeric premium zone reference price",
   "pd_note": "concise note on Premium/Discount 50% equilibrium & entry placement",
   "entry_headline": "1-2 line trade plan summary using the single entry price",
-  "news_impact_badge": "short badge e.g. IMPACT: ICT + MSNR + SMC + CRT",
-  "news_analysis": "session timing, ICT killzone, MSNR/SMC structure, CRT range, volatility & news risk analysis on ${sym}",
+  "news_impact_badge": "short badge e.g. IMPACT: SMT+LIQ+CISD+SMC",
+  "news_analysis": "session timing, ICT killzone, SMT/LIQ/CISD, MSNR/SMC structure, CRT range & news risk analysis on ${sym}",
   "key_res_major": "single numeric major resistance price",
   "key_res_near": "single numeric near resistance price",
   "key_pivot": "single numeric key pivot / round level price",
   "key_sup_near": "single numeric near support price",
   "key_sup_major": "single numeric major support price",
-  "key_levels_note": "complete note on key levels, ICT DOL/OTE, MSNR S&R/Supply-Demand, SMC OB/FVG & CRT levels",
+  "key_levels_note": "complete note on key levels, SMT/LIQ/CISD, ICT DOL/OTE, MSNR S&R/Supply-Demand, SMC OB/FVG & CRT levels",
+  "smt_divergence": "SMT divergence status vs correlated asset (e.g. Bearish SMT vs DXY / Bullish SMT)",
+  "liq_pool": "Liquidity pool status (e.g. BSL swept above highs / SSL resting below lows / EQH-EQL)",
+  "cisd_shift": "CISD state shift status (e.g. CISD Down confirmed / CISD Up reclaim)",
   "crt_range_sweep": "CRT candle range high/low & sweep status",
   "crt_mid_reclaim": "CRT 50% midpoint & candle close reclaim status",
   "liquidity_sweep": "SMC / ICT liquidity sweep, stop hunt or inducement details",
@@ -3188,8 +3422,8 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "ict_dol": "ICT Draw on Liquidity (external liquidity target & magnet)",
   "msnr_structure": "MSNR swing structure & S&R flip status",
   "msnr_supply_demand": "MSNR Supply/Demand zone & flip confirmation",
-  "summary": "3-4 sentence balanced ICT + MSNR + SMC + CRT market overview",
-  "macro_bias": "full HTF vs LTF ICT, MSNR, SMC & CRT structure, trend momentum & key area assessment",
+  "summary": "3-4 sentence balanced ICT+MSNR+SMC+CRT+SMT/LIQ/CISD market overview",
+  "macro_bias": "full HTF vs LTF structure, trend momentum & key area assessment",
   "entry": "single exact numeric entry price",
   "map_entry": "same single exact numeric entry price",
   "sl": "single exact numeric stop loss price",
@@ -3205,9 +3439,9 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "rr3": "e.g. R:R 1:3.10",
   "tp3_note": "short runner target note",
   "valid_rule": "clear invalidation and scenario condition",
-  "why_bullets": ["ICT OTE/Killzone/DOL & SMC BOS/CHoCH/Sweep/OB/FVG point", "MSNR swings/S&R/Supply-Demand & CRT range/50% reclaim point", "session, news & risk/execution point"],
-  "execution_note": "practical guidance on ICT/MSNR/SMC/CRT confirmation and risk management",
-  "details": "Complete structured breakdown covering ICT, MSNR, SMC & CRT equally"
+  "why_bullets": ["SMT divergence, LIQ pool & CISD shift point", "ICT OTE/Killzone/DOL & SMC BOS/CHoCH/OB/FVG point", "MSNR swings/S&R, CRT range/50% reclaim & session/risk point"],
+  "execution_note": "practical guidance on confirmation and risk management",
+  "details": "Complete structured breakdown covering ICT, MSNR, SMC, CRT, SMT, LIQ & CISD"
 }`;
 
         const proxyRes = await callWorkerProxy(prompt, []);
@@ -3226,8 +3460,8 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
         const wasSaved = autoSaveGeneratedSignal(lastReport);
 
         document.getElementById("aiSummaryBox").innerText = r.summary;
-        document.getElementById("statusLine").innerText = `Live Scan Done (${macroTf} + ${tf}) @ ${r.current_price} (${r.direction} • ${r.pillars_passed}/4 confirms)${wasSaved ? " • Saved as PENDING" : ""}.`;
-        if (liveStatus) liveStatus.innerText = `Scan Done (${macroTf} + ${tf}) — ${r.direction} (${r.pillars_passed}/4 confirms, ${r.confluence_score}) @ ${r.entry}${wasSaved ? " • PENDING Entry" : ""}.`;
+        document.getElementById("statusLine").innerText = `Live Scan Done (${macroTf} + ${tf}) @ ${r.current_price} (${r.direction} • ${r.pillars_passed}/7 CONFIRMED)${wasSaved ? " • Saved as PENDING" : ""}.`;
+        if (liveStatus) liveStatus.innerText = `Scan Done (${macroTf} + ${tf}) — ${r.direction} (${r.pillars_passed}/7 CONFIRMED, ${r.confluence_score}) @ ${r.entry}${wasSaved ? " • PENDING Entry" : ""}.`;
 
         renderLiveChartInlineResult(r, sym, tf, macroTf, r.current_price, price ? liveInfo.source : "Live Feed Scan", wasSaved);
       } catch (err) {
@@ -3242,9 +3476,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       try {
         const reg = JSON.parse(localStorage.getItem(ACCOUNTS_REGISTRY_KEY) || "{}");
         return (reg && typeof reg === "object") ? reg : {};
-      } catch (_) {
-        return {};
-      }
+      } catch (_) { return {}; }
     }
 
     function saveAccountsRegistry(reg) {
@@ -3255,12 +3487,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const reg = getAccountsRegistry();
       const ownerKey = OWNER_USERNAME.toLowerCase();
       if (!reg[ownerKey]) {
-        reg[ownerKey] = {
-          username: OWNER_USERNAME,
-          age: "",
-          gender: "",
-          password: OWNER_DEFAULT_PASS
-        };
+        reg[ownerKey] = { username: OWNER_USERNAME, age: "", gender: "", password: OWNER_DEFAULT_PASS };
         saveAccountsRegistry(reg);
       }
       addTakenUsername(OWNER_USERNAME);
@@ -3271,12 +3498,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const key = acc.username.trim().toLowerCase();
       if (!key) return;
       const reg = getAccountsRegistry();
-      reg[key] = {
-        username: acc.username.trim(),
-        age: acc.age || "",
-        gender: acc.gender || "",
-        password: acc.password || ""
-      };
+      reg[key] = { username: acc.username.trim(), age: acc.age || "", gender: acc.gender || "", password: acc.password || "" };
       saveAccountsRegistry(reg);
       addTakenUsername(acc.username.trim());
     }
@@ -3285,51 +3507,32 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       ensureSeedOwnerInRegistry();
       const key = (uname || "").trim().toLowerCase();
       if (!key) return null;
-      const reg = getAccountsRegistry();
-      return reg[key] || null;
+      return getAccountsRegistry()[key] || null;
     }
 
     function clearAuthFeedback() {
       ["loginErrMsg", "forgotErrMsg"].forEach(id => {
         const el = document.getElementById(id);
-        if (el) {
-          el.innerText = "";
-          el.classList.remove("show");
-        }
+        if (el) { el.innerText = ""; el.classList.remove("show"); }
       });
     }
 
     function showAuthError(id, msg) {
       const el = document.getElementById(id);
-      if (el) {
-        el.innerText = msg;
-        el.classList.add("show");
-      }
+      if (el) { el.innerText = msg; el.classList.add("show"); }
     }
 
     function switchAuthMode(mode) {
       ensureSeedOwnerInRegistry();
       clearAuthFeedback();
       const target = ["register", "login", "forgot"].includes(mode) ? mode : "register";
-      document.querySelectorAll("#authModeTabs .auth-tab-btn").forEach(b => {
-        b.classList.toggle("active", b.id === "tab-" + target);
-      });
-      document.querySelectorAll(".auth-panel").forEach(p => {
-        p.classList.toggle("active", p.id === "panel-" + target);
-      });
-
+      document.querySelectorAll("#authModeTabs .auth-tab-btn").forEach(b => b.classList.toggle("active", b.id === "tab-" + target));
+      document.querySelectorAll(".auth-panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + target));
       const titleEl = document.getElementById("authModalTitle");
       const subEl = document.getElementById("authModalSub");
-      if (target === "register") {
-        titleEl.innerText = "Trader Register";
-        subEl.innerText = "Create a structured account to unlock Chart Analyzer.";
-      } else if (target === "login") {
-        titleEl.innerText = "Account Login";
-        subEl.innerText = "Enter your registered username and matching password.";
-      } else {
-        titleEl.innerText = "Forget Password";
-        subEl.innerText = "Verify your username first, then set a new password.";
-      }
+      if (target === "register") { titleEl.innerText = "Trader Register"; subEl.innerText = "Create a structured account to unlock Chart Analyzer."; }
+      else if (target === "login") { titleEl.innerText = "Account Login"; subEl.innerText = "Enter your registered username and matching password."; }
+      else { titleEl.innerText = "Forget Password"; subEl.innerText = "Verify your username first, then set a new password."; }
     }
 
     function updateForgotMeter() {
@@ -3338,10 +3541,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const st = checkPasswordPolicy(pwd);
       const score = (st.hasLen ? 1 : 0) + (st.hasAlpha ? 1 : 0) + (st.hasNum ? 1 : 0);
       const fill = document.getElementById("forgotPwdBarFill");
-      if (fill) {
-        fill.style.width = (score / 3 * 100) + "%";
-        fill.style.background = score === 3 ? "#34d399" : (score === 2 ? "#fbbf24" : "#fb7185");
-      }
+      if (fill) { fill.style.width = (score / 3 * 100) + "%"; fill.style.background = score === 3 ? "#34d399" : (score === 2 ? "#fbbf24" : "#fb7185"); }
       const fLen = document.getElementById("fRuleLen");
       const fAlpha = document.getElementById("fRuleAlpha");
       const fNum = document.getElementById("fRuleNum");
@@ -3357,23 +3557,18 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const pwd = document.getElementById("loginPassword").value;
       if (!uname) return showAuthError("loginErrMsg", "សូមបញ្ចូល Username ជាមុនសិន។");
       if (!pwd) return showAuthError("loginErrMsg", "សូមបញ្ចូល Password សម្រាប់ Username នេះ។");
-
       const found = findRegistryAccount(uname);
       const curAcc = getSavedAccount();
       const matchedAcc = found || (curAcc && curAcc.username && curAcc.username.trim().toLowerCase() === uname.toLowerCase() ? curAcc : null);
-
-      if (!matchedAcc) return showAuthError("loginErrMsg", "រកមិនឃើញ Username នេះទេ។ សូមពិនិត្យម្ដងទៀត ឬចុច Register។");
-      if (matchedAcc.password !== pwd) return showAuthError("loginErrMsg", "Password មិនត្រឹមត្រូវសម្រាប់ Username នេះទេ។");
-
+      if (!matchedAcc) return showAuthError("loginErrMsg", "រកមិនឃើញ Username នេះទេ។");
+      if (matchedAcc.password !== pwd) return showAuthError("loginErrMsg", "Password មិនត្រឹមត្រូវ។");
       const activeAcc = { username: matchedAcc.username, age: matchedAcc.age || "", gender: matchedAcc.gender || "", password: matchedAcc.password };
       upsertRegistryAccount(activeAcc);
       localStorage.setItem("chart_trader_account", JSON.stringify(activeAcc));
-
       document.getElementById("regUsername").value = activeAcc.username;
       document.getElementById("regAge").value = activeAcc.age;
       document.getElementById("regGender").value = activeAcc.gender;
       document.getElementById("regPassword").value = activeAcc.password;
-
       refreshAccountUI(activeAcc);
       updatePasswordMeter(activeAcc.password);
       applyOwnerVisibility(activeAcc);
@@ -3388,23 +3583,17 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const uname = document.getElementById("forgotUsername").value.trim();
       const newPwd = document.getElementById("forgotNewPassword").value;
       const confirmPwd = document.getElementById("forgotConfirmPassword").value;
-
       if (!uname) return showAuthError("forgotErrMsg", "សូមបញ្ចូល Username ដែលបានចុះឈ្មោះ។");
-
       const found = findRegistryAccount(uname);
       const curAcc = getSavedAccount();
       const targetAcc = found || (curAcc && curAcc.username && curAcc.username.trim().toLowerCase() === uname.toLowerCase() ? curAcc : null);
-
-      if (!targetAcc) return showAuthError("forgotErrMsg", "Username នេះមិនទាន់មានក្នុងប្រព័ន្ធទេ។ មិនអាចដូរ Password បានទេ។");
-
+      if (!targetAcc) return showAuthError("forgotErrMsg", "Username នេះមិនទាន់មានក្នុងប្រព័ន្ធទេ។");
       const pol = checkPasswordPolicy(newPwd);
-      if (!pol.valid) return showAuthError("forgotErrMsg", "Password ថ្មីត្រូវមានយ៉ាងតិច ៦ តួអក្សរ មានទាំងអក្សរ និងលេខ។");
+      if (!pol.valid) return showAuthError("forgotErrMsg", "Password ថ្មីត្រូវមានយ៉ាងតិច ៦ តួអក្សរ មានអក្សរ និងលេខ។");
       if (newPwd !== confirmPwd) return showAuthError("forgotErrMsg", "Confirm Password មិនដូចគ្នាទេ។");
-
       const updatedAcc = { username: targetAcc.username, age: targetAcc.age || "", gender: targetAcc.gender || "", password: newPwd };
       upsertRegistryAccount(updatedAcc);
       localStorage.setItem("chart_trader_account", JSON.stringify(updatedAcc));
-
       document.getElementById("regUsername").value = updatedAcc.username;
       document.getElementById("regAge").value = updatedAcc.age;
       document.getElementById("regGender").value = updatedAcc.gender;
@@ -3412,7 +3601,6 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       document.getElementById("forgotNewPassword").value = "";
       document.getElementById("forgotConfirmPassword").value = "";
       updateForgotMeter();
-
       refreshAccountUI(updatedAcc);
       updatePasswordMeter(updatedAcc.password);
       applyOwnerVisibility(updatedAcc);
@@ -3429,16 +3617,11 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       document.documentElement.style.setProperty("--accent", cfg.accent || "#38bdf8");
       document.documentElement.style.setProperty("--accent-2", cfg.accent2 || "#22d3ee");
       document.documentElement.style.setProperty("--blue-btn", cfg.btn || `linear-gradient(90deg, ${cfg.accent2 || "#22d3ee"}, ${cfg.accent || "#38bdf8"})`);
-
       const bgPicker = document.getElementById("customPanelBg");
       const accPicker = document.getElementById("customAccentColor");
       if (bgPicker && cfg.panel) bgPicker.value = cfg.panel;
       if (accPicker && cfg.accent2) accPicker.value = cfg.accent2;
-
-      document.querySelectorAll("#colorPresetRow .preset-chip").forEach(btn => {
-        btn.classList.toggle("active", cfg.preset && btn.id === "preset-" + cfg.preset);
-      });
-
+      document.querySelectorAll("#colorPresetRow .preset-chip").forEach(btn => btn.classList.toggle("active", cfg.preset && btn.id === "preset-" + cfg.preset));
       if (save) localStorage.setItem(PANEL_THEME_KEY, JSON.stringify(cfg));
     }
 
@@ -3450,15 +3633,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
     function applyCustomColorsFromPicker() {
       const panelCol = document.getElementById("customPanelBg").value || "#131d2b";
       const accentCol = document.getElementById("customAccentColor").value || "#22d3ee";
-      applyPanelColorConfig({
-        bg: "#0c131d",
-        panel: panelCol,
-        panel2: panelCol,
-        accent: accentCol,
-        accent2: accentCol,
-        btn: `linear-gradient(90deg, ${accentCol}, #3b82f6)`,
-        preset: "custom"
-      }, true);
+      applyPanelColorConfig({ bg: "#0c131d", panel: panelCol, panel2: panelCol, accent: accentCol, accent2: accentCol, btn: `linear-gradient(90deg, ${accentCol}, #3b82f6)`, preset: "custom" }, true);
     }
 
     function resetPanelColors() {
@@ -3469,14 +3644,8 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
     function loadSavedPanelColors() {
       try {
         const saved = JSON.parse(localStorage.getItem(PANEL_THEME_KEY) || "null");
-        if (saved && saved.panel && PANEL_PRESETS[saved.preset]) {
-          applyPanelColorConfig({ ...PANEL_PRESETS[saved.preset], preset: saved.preset }, false);
-          return;
-        }
-        if (saved && saved.panel) {
-          applyPanelColorConfig(saved, false);
-          return;
-        }
+        if (saved && saved.panel && PANEL_PRESETS[saved.preset]) { applyPanelColorConfig({ ...PANEL_PRESETS[saved.preset], preset: saved.preset }, false); return; }
+        if (saved && saved.panel) { applyPanelColorConfig(saved, false); return; }
       } catch (_) {}
       applyPanelPreset("slate");
     }
@@ -3484,100 +3653,13 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
     (function(){
       function buildAnimePngIconDataUrl(size) {
         const c = document.createElement("canvas");
-        c.width = size;
-        c.height = size;
+        c.width = size; c.height = size;
         const ctx = c.getContext("2d");
-
         const bgGrad = ctx.createLinearGradient(0, 0, size, size);
-        bgGrad.addColorStop(0, "#0c131d");
-        bgGrad.addColorStop(0.55, "#132236");
-        bgGrad.addColorStop(1, "#0d1724");
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, size, size);
-
-        const aura = ctx.createRadialGradient(size * 0.5, size * 0.46, size * 0.06, size * 0.5, size * 0.46, size * 0.44);
-        aura.addColorStop(0, "rgba(34, 211, 238, 0.34)");
-        aura.addColorStop(0.6, "rgba(59, 130, 246, 0.14)");
-        aura.addColorStop(1, "rgba(12, 19, 29, 0)");
-        ctx.fillStyle = aura;
-        ctx.fillRect(0, 0, size, size);
-
-        ctx.save();
-        const hairGrad = ctx.createLinearGradient(0, size * 0.12, size, size * 0.85);
-        hairGrad.addColorStop(0, "#1e293b");
-        hairGrad.addColorStop(0.5, "#0f172a");
-        hairGrad.addColorStop(1, "#090d16");
-
-        ctx.fillStyle = hairGrad;
-        ctx.strokeStyle = "#38bdf8";
-        ctx.lineWidth = Math.max(3, size * 0.015);
-        ctx.beginPath();
-        ctx.moveTo(size * 0.22, size * 0.78);
-        ctx.lineTo(size * 0.18, size * 0.38);
-        ctx.lineTo(size * 0.33, size * 0.18);
-        ctx.lineTo(size * 0.50, size * 0.13);
-        ctx.lineTo(size * 0.68, size * 0.18);
-        ctx.lineTo(size * 0.82, size * 0.38);
-        ctx.lineTo(size * 0.78, size * 0.78);
-        ctx.lineTo(size * 0.67, size * 0.56);
-        ctx.lineTo(size * 0.56, size * 0.70);
-        ctx.lineTo(size * 0.46, size * 0.55);
-        ctx.lineTo(size * 0.34, size * 0.68);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        const eyeGrad = ctx.createLinearGradient(0, size * 0.36, 0, size * 0.50);
-        eyeGrad.addColorStop(0, "#67e8f9");
-        eyeGrad.addColorStop(1, "#2563eb");
-
-        ctx.fillStyle = eyeGrad;
-        ctx.beginPath();
-        ctx.moveTo(size * 0.29, size * 0.42);
-        ctx.quadraticCurveTo(size * 0.37, size * 0.37, size * 0.44, size * 0.43);
-        ctx.quadraticCurveTo(size * 0.37, size * 0.50, size * 0.29, size * 0.42);
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.moveTo(size * 0.56, size * 0.43);
-        ctx.quadraticCurveTo(size * 0.63, size * 0.37, size * 0.71, size * 0.42);
-        ctx.quadraticCurveTo(size * 0.63, size * 0.50, size * 0.56, size * 0.43);
-        ctx.fill();
-
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.arc(size * 0.35, size * 0.41, Math.max(2.5, size * 0.022), 0, Math.PI * 2);
-        ctx.arc(size * 0.62, size * 0.41, Math.max(2.5, size * 0.022), 0, Math.PI * 2);
-        ctx.fill();
-
-        const lineGrad = ctx.createLinearGradient(size * 0.22, size * 0.82, size * 0.82, size * 0.64);
-        lineGrad.addColorStop(0, "#22d3ee");
-        lineGrad.addColorStop(1, "#34d399");
-        ctx.strokeStyle = lineGrad;
-        ctx.lineWidth = Math.max(4, size * 0.028);
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
-        ctx.beginPath();
-        ctx.moveTo(size * 0.24, size * 0.84);
-        ctx.lineTo(size * 0.42, size * 0.72);
-        ctx.lineTo(size * 0.56, size * 0.79);
-        ctx.lineTo(size * 0.76, size * 0.63);
-        ctx.stroke();
-
-        ctx.fillStyle = "#22d3ee";
-        const sx = size * 0.80, sy = size * 0.22, sr = size * 0.055;
-        ctx.beginPath();
-        ctx.moveTo(sx, sy - sr);
-        ctx.quadraticCurveTo(sx, sy, sx + sr, sy);
-        ctx.quadraticCurveTo(sx, sy, sx, sy + sr);
-        ctx.quadraticCurveTo(sx, sy, sx - sr, sy);
-        ctx.quadraticCurveTo(sx, sy, sx, sy - sr);
-        ctx.fill();
-        ctx.restore();
-
+        bgGrad.addColorStop(0, "#0c131d"); bgGrad.addColorStop(0.55, "#132236"); bgGrad.addColorStop(1, "#0d1724");
+        ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, size, size);
         return c.toDataURL("image/png");
       }
-
       const png180 = buildAnimePngIconDataUrl(180);
       const png512 = buildAnimePngIconDataUrl(512);
       document.getElementById("appleIconLink").href = png180;
@@ -3598,37 +3680,18 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
 
     function formatGmt7Timestamp() {
       try {
-        const d = new Date();
-        const parts = new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Asia/Phnom_Penh",
-          hour: "2-digit", minute: "2-digit", second: "2-digit",
-          hour12: false
-        }).format(d);
+        const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Phnom_Penh", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date());
         return `Price when the read was made · ${parts} GMT+7`;
-      } catch (_) {
-        return "Price when the read was made · GMT+7";
-      }
+      } catch (_) { return "Price when the read was made · GMT+7"; }
     }
 
     function safeParseJson(rawText) {
-      let s = String(rawText || "")
-        .replace(/```json/gi, "")
-        .replace(/```/g, "")
-        .trim();
-
+      let s = String(rawText || "").replace(/```json/gi, "").replace(/```/g, "").trim();
       const firstBrace = s.indexOf("{");
       const lastBrace = s.lastIndexOf("}");
-      if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
-        s = s.slice(firstBrace, lastBrace + 1);
-      }
-
+      if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) s = s.slice(firstBrace, lastBrace + 1);
       try { return JSON.parse(s); } catch (_) {}
-
-      s = s.replace(/(^|[^:])\/\/.*$/gm, "$1");
-      s = s.replace(/,\s*([}\]])/g, "$1");
-      s = s.replace(/([{,]\s*)([A-Za-z0-9_$-]+)\s*:/g, "$1\"$2\":");
-      s = s.replace(/,\s*([}\]])/g, "$1");
-
+      s = s.replace(/(^|[^:])\/\/.*$/gm, "$1").replace(/,\s*([}\]])/g, "$1").replace(/([{,]\s*)([A-Za-z0-9_$-]+)\s*:/g, "$1\"$2\":").replace(/,\s*([}\]])/g, "$1");
       return JSON.parse(s);
     }
 
@@ -3653,9 +3716,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const normAiCur = normalizeAssetPrice(r.current_price, sym);
       const normFallback = normalizeAssetPrice(fallbackPriceStr, sym);
       const base = normAiCur || normFallback || getLastKnownPrice(sym);
-      if (isNaN(base) || base <= 0) {
-        throw new Error("Could not read a valid live/chart price. Tap ● Live or enter current chart price.");
-      }
+      if (isNaN(base) || base <= 0) throw new Error("Could not read a valid live/chart price. Tap ● Live or enter current chart price.");
       rememberLastKnownPrice(sym, base);
 
       const decimals = base >= 100 ? 2 : (base >= 1 ? 4 : 5);
@@ -3669,11 +3730,8 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       let bearScore = parseInt(r.bearish_score, 10);
 
       if (rawDir !== "BUY" && rawDir !== "SELL" && rawDir !== "WAIT") {
-        if (!isNaN(bullScore) && !isNaN(bearScore) && bullScore !== bearScore) {
-          rawDir = bullScore > bearScore ? "BUY" : "SELL";
-        } else {
-          rawDir = "WAIT";
-        }
+        if (!isNaN(bullScore) && !isNaN(bearScore) && bullScore !== bearScore) rawDir = bullScore > bearScore ? "BUY" : "SELL";
+        else rawDir = "WAIT";
       }
 
       const isBuy = rawDir === "BUY";
@@ -3681,44 +3739,29 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
 
       const toSinglePrice = (val, fallbackVal) => {
         const n = normalizeAssetPrice(val, sym);
-        if (!isNaN(n)) return n.toFixed(decimals);
-        return Number(fallbackVal).toFixed(decimals);
+        return !isNaN(n) ? n.toFixed(decimals) : Number(fallbackVal).toFixed(decimals);
       };
 
       r.current_price = toSinglePrice(r.current_price, base);
       r.is_estimated = usedEstimatedFallback;
 
       const pullbackOffset = step * 0.45;
-      const defaultEntryNum = isSell
-        ? Math.max(base, eqNum + step * 0.25)
-        : (isBuy ? Math.min(base, eqNum - step * 0.25) : base);
+      const defaultEntryNum = isSell ? Math.max(base, eqNum + step * 0.25) : (isBuy ? Math.min(base, eqNum - step * 0.25) : base);
 
       let singleEntryNum = normalizeAssetPrice(r.entry, sym) || defaultEntryNum;
-      if (isBuy && singleEntryNum > base + pullbackOffset) {
-        singleEntryNum = Math.min(base, defaultEntryNum);
-      } else if (isSell && singleEntryNum < base - pullbackOffset) {
-        singleEntryNum = Math.max(base, defaultEntryNum);
-      }
+      if (isBuy && singleEntryNum > base + pullbackOffset) singleEntryNum = Math.min(base, defaultEntryNum);
+      else if (isSell && singleEntryNum < base - pullbackOffset) singleEntryNum = Math.max(base, defaultEntryNum);
 
       const targetSlDist = getBalancedSlDistance(sym, activeTf);
       const effectiveGuard = Math.min(guardVal, targetSlDist * 0.35);
 
       let rawSlNum = normalizeAssetPrice(r.sl, sym);
       let slDist = !isNaN(rawSlNum) ? Math.abs(rawSlNum - singleEntryNum) : targetSlDist;
+      if (slDist < targetSlDist * 0.70 || slDist > targetSlDist * 1.40 || isNaN(slDist)) slDist = targetSlDist;
 
-      if (slDist < targetSlDist * 0.70 || slDist > targetSlDist * 1.40 || isNaN(slDist)) {
-        slDist = targetSlDist;
-      }
-
-      let guardedSlNum = isSell
-        ? (singleEntryNum + slDist + effectiveGuard)
-        : (singleEntryNum - slDist - effectiveGuard);
-
-      if (isBuy && guardedSlNum >= singleEntryNum) {
-        guardedSlNum = singleEntryNum - targetSlDist;
-      } else if (isSell && guardedSlNum <= singleEntryNum) {
-        guardedSlNum = singleEntryNum + targetSlDist;
-      }
+      let guardedSlNum = isSell ? (singleEntryNum + slDist + effectiveGuard) : (singleEntryNum - slDist - effectiveGuard);
+      if (isBuy && guardedSlNum >= singleEntryNum) guardedSlNum = singleEntryNum - targetSlDist;
+      else if (isSell && guardedSlNum <= singleEntryNum) guardedSlNum = singleEntryNum + targetSlDist;
 
       const riskDist = Math.max(Math.abs(singleEntryNum - guardedSlNum), 0.0001);
       r.sl_distance_label = formatSlDistanceLabel(singleEntryNum, guardedSlNum, sym, decimals);
@@ -3727,14 +3770,10 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       let tp1Num = isBuy ? (singleEntryNum + tpProf.d1) : (isSell ? (singleEntryNum - tpProf.d1) : (singleEntryNum + tpProf.d1));
       let tp2Num = isBuy
         ? Math.max(tp1Num + (tpProf.d2 - tpProf.d1) * 0.65, singleEntryNum + tpProf.d2)
-        : (isSell
-            ? Math.min(tp1Num - (tpProf.d2 - tpProf.d1) * 0.65, singleEntryNum - tpProf.d2)
-            : (singleEntryNum + tpProf.d2));
+        : (isSell ? Math.min(tp1Num - (tpProf.d2 - tpProf.d1) * 0.65, singleEntryNum - tpProf.d2) : (singleEntryNum + tpProf.d2));
       let tp3Num = isBuy
         ? Math.max(tp2Num + (tpProf.d3 - tpProf.d2) * 0.70, singleEntryNum + tpProf.d3)
-        : (isSell
-            ? Math.min(tp2Num - (tpProf.d3 - tpProf.d2) * 0.70, singleEntryNum - tpProf.d3)
-            : (singleEntryNum + tpProf.d3));
+        : (isSell ? Math.min(tp2Num - (tpProf.d3 - tpProf.d2) * 0.70, singleEntryNum - tpProf.d3) : (singleEntryNum + tpProf.d3));
 
       r.direction = rawDir;
       r.entry = singleEntryNum.toFixed(decimals);
@@ -3768,11 +3807,9 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       r.crt_low = mf.crtLow;
       r.crt_mid = mf.crtMid;
 
-      const computedConfluence = Math.max(70, Math.min(96, 68 + mf.totalPillarsAligned * 3));
+      const computedConfluence = Math.max(65, Math.min(98, 62 + mf.totalPillarsAligned * 3));
       const aiScoreNum = parseInt(r.confluence_score || r.confidence, 10);
-      const finalScore = !isNaN(aiScoreNum) && aiScoreNum > 0
-        ? Math.round((aiScoreNum + computedConfluence) / 2)
-        : computedConfluence;
+      const finalScore = !isNaN(aiScoreNum) && aiScoreNum > 0 ? Math.round((aiScoreNum + computedConfluence) / 2) : Math.round(computedConfluence);
 
       if (isNaN(bullScore) && !isNaN(bearScore)) bullScore = 100 - bearScore;
       if (isNaN(bearScore) && !isNaN(bullScore)) bearScore = 100 - bullScore;
@@ -3790,17 +3827,13 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       r.bearish_score = bearScore;
       r.confluence_score = `${finalScore}/100`;
 
-      if (!r.score_reason) {
-        r.score_reason = `ICT (${mf.ictScore}/2) + MSNR (${mf.msnrScore}/2) + SMC (${mf.smcScore}/3) + CRT (${mf.crtScore}/1) -> ${isSell ? "Bearish" : (isBuy ? "Bullish" : "Neutral")} confluence ${r.confluence_score}.`;
-      }
+      evaluatePartialConfirmGate(r);
 
-      if (!r.confirmation_trigger) {
-        r.confirmation_trigger = isSell
-          ? `SELL Trigger: Actionable on 1–2 confirms across ICT/MSNR/SMC/CRT near ${r.entry} -> SL ${r.sl}, TP ${r.tp1} / ${r.tp2} / ${r.tp3}.`
-          : (isBuy
-              ? `BUY Trigger: Actionable on 1–2 confirms across ICT/MSNR/SMC/CRT near ${r.entry} -> SL ${r.sl}, TP ${r.tp1} / ${r.tp2} / ${r.tp3}.`
-              : `Scan active across ICT, MSNR, SMC & CRT.`);
-      }
+      if (!r.smt_divergence) r.smt_divergence = r.pillars_confirm?.smt?.reason || "-";
+      if (!r.liq_pool) r.liq_pool = r.pillars_confirm?.liq?.reason || "-";
+      if (!r.cisd_shift) r.cisd_shift = r.pillars_confirm?.cisd?.reason || "-";
+      if (!r.score_reason) r.score_reason = `${r.valid_rule} • ${r.confluence_score}.`;
+      if (!r.confirmation_trigger) r.confirmation_trigger = `${r.direction} @ ${r.entry} • SL ${r.sl} • TP ${r.tp1}/${r.tp2}/${r.tp3}`;
 
       r.pd_equilibrium = toSinglePrice(r.pd_equilibrium, eqNum);
       r.pd_discount = toSinglePrice(r.pd_discount, (Number(r.key_sup_major) + Number(r.pd_equilibrium)) / 2);
@@ -3813,87 +3846,49 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       } else {
         r.pd_zone_current = String(r.pd_zone_current).toUpperCase();
       }
-      if (!r.pd_note) {
-        r.pd_note = `Range ${r.key_sup_major}–${r.key_res_major} | 50% EQ @ ${r.pd_equilibrium} | CRT Mid ${r.crt_mid}. Price is in ${r.pd_zone_current}.`;
-      }
+      if (!r.pd_note) r.pd_note = `Range ${r.key_sup_major}–${r.key_res_major} | 50% EQ @ ${r.pd_equilibrium} | CRT Mid ${r.crt_mid}.`;
 
-      r.sell_level = toSinglePrice(r.sell_level, isSell ? singleEntryNum : Number(r.key_res_near));
-      r.buy_level = toSinglePrice(r.buy_level, isBuy ? singleEntryNum : Number(r.key_sup_near));
+      r.sell_level = toSinglePrice(r.sell_level, r.direction === "SELL" ? singleEntryNum : Number(r.key_res_near));
+      r.buy_level = toSinglePrice(r.buy_level, r.direction === "BUY" ? singleEntryNum : Number(r.key_sup_near));
       if (!r.sell_note) r.sell_note = `Sell / MSNR Supply / SMC OB level on ${sym}`;
       if (!r.buy_note) r.buy_note = `Buy / MSNR Demand / SMC OB level on ${sym}`;
 
       const otePrice = (Number(r.pd_discount) + Number(r.pd_equilibrium)) / 2;
-      if (!r.ict_ote_killzone) {
-        const sess = getTradingSessionInfo();
-        r.ict_ote_killzone = `OTE ~${toSinglePrice(otePrice, base)} (62-79% Fib) • ${sess.label}`;
-      }
-      if (!r.ict_dol) {
-        r.ict_dol = isSell ? `DOL Sell-Side @ ${r.tp3} / ${r.key_sup_major}` : (isBuy ? `DOL Buy-Side @ ${r.tp3} / ${r.key_res_major}` : `DOL Pivot @ ${r.key_pivot}`);
-      }
-      if (!r.msnr_structure) {
-        r.msnr_structure = isSell ? `LH/LL & S&R Flip near ${r.key_res_near}` : (isBuy ? `HH/HL & S&R Flip near ${r.key_sup_near}` : `MSNR Range Flip @ ${r.key_pivot}`);
-      }
-      if (!r.msnr_supply_demand) {
-        r.msnr_supply_demand = `Supply ${r.sell_level} | Demand ${r.buy_level}`;
-      }
-
-      if (!r.key_levels_note) {
-        r.key_levels_note = `ICT + MSNR + SMC + CRT scan on ${sym} (${aiReadCurrent ? "chart axis read" : "anchor price"} ${r.current_price}): Sell ${r.sell_level}, Buy ${r.buy_level}, 50% EQ ${r.pd_equilibrium}, CRT Mid ${r.crt_mid}.`;
-      }
+      if (!r.ict_ote_killzone) r.ict_ote_killzone = r.pillars_confirm?.ict?.reason || `OTE ~${toSinglePrice(otePrice, base)}`;
+      if (!r.ict_dol) r.ict_dol = r.direction === "SELL" ? `DOL @ ${r.tp3}` : (r.direction === "BUY" ? `DOL @ ${r.tp3}` : `Pivot @ ${r.key_pivot}`);
+      if (!r.msnr_structure) r.msnr_structure = r.pillars_confirm?.msnr?.reason || "-";
+      if (!r.msnr_supply_demand) r.msnr_supply_demand = `Supply ${r.sell_level} | Demand ${r.buy_level}`;
+      if (!r.key_levels_note) r.key_levels_note = `Sell ${r.sell_level}, Buy ${r.buy_level}, 50% EQ ${r.pd_equilibrium}.`;
 
       const sess = getTradingSessionInfo();
       const sf = isCurrentSessionAllowedByFilter();
-      if (!r.news_impact_badge) {
-        r.news_impact_badge = newsTextStr ? "IMPACT: ICT+MSNR+SMC+NEWS" : "IMPACT: ICT+MSNR+SMC+CRT";
-      }
-      if (!r.news_analysis) {
-        r.news_analysis = newsTextStr
-          ? `News "${newsTextStr}" during ${sess.label} (${sess.risk} • ${sf.reason}): Evaluate ICT killzone, MSNR/SMC levels & CRT reaction around ${r.entry}.`
-          : `${sess.label} (${sess.risk} • ${sf.reason}): ICT, MSNR, SMC & CRT structure around ${r.entry}.`;
-      }
+      if (!r.news_impact_badge) r.news_impact_badge = newsTextStr ? "IMPACT: NEWS+7P" : "IMPACT: 7P-GATE";
+      if (!r.news_analysis) r.news_analysis = `${sess.label} (${sess.risk} • ${sf.reason}) • ${r.valid_rule}`;
 
       r.journal_note = (journalNoteStr || r.journal_note || "").trim();
-
-      r.rr1 = `R:R 1:${rr1Calc}`;
-      r.rr2 = `R:R 1:${rr2Calc}`;
-      r.rr3 = `R:R 1:${rr3Calc}`;
+      r.rr1 = `R:R 1:${rr1Calc}`; r.rr2 = `R:R 1:${rr2Calc}`; r.rr3 = `R:R 1:${rr3Calc}`;
       r.tp1_note = "High-probability target — lock partial & move SL to BE.";
       r.tp2_note = "Main structure target — take majority profit.";
       r.tp3_note = "Runner target (HTF DOL) — trail if momentum continues.";
-      const actionWord = isSell ? "SELL at" : (isBuy ? "BUY at" : "Watch level");
-      r.entry_headline = `${actionWord} ${r.entry} • Real SL ${r.sl} (${r.sl_distance_label}) • TP1 ${r.tp1} / TP2 ${r.tp2} / TP3 ${r.tp3}`;
-      if (!r.order_type || /^n\/?a$/i.test(r.order_type)) {
-        r.order_type = isSell ? "SELL LIMIT" : (isBuy ? "BUY LIMIT" : "WAIT / CONFIRM");
+      const actionWord = r.direction === "SELL" ? "SELL at" : (r.direction === "BUY" ? "BUY at" : "WAIT");
+      if (r.direction !== "WAIT") {
+        r.entry_headline = `${actionWord} ${r.entry} • Real SL ${r.sl} (${r.sl_distance_label}) • TP1 ${r.tp1} / TP2 ${r.tp2} / TP3 ${r.tp3}`;
       }
       r.rr = `R:R 1:${rr2Calc} to TP2`;
-
-      evaluatePartialConfirmGate(r);
       return r;
     }
 
     function toggleKeyVis(inputId, btn) {
       const el = document.getElementById(inputId);
       if (!el) return;
-      if (el.type === "password") {
-        el.type = "text";
-        btn.innerText = "Hide";
-      } else {
-        el.type = "password";
-        btn.innerText = "Show";
-      }
+      el.type = el.type === "password" ? "text" : "password";
+      btn.innerText = el.type === "password" ? "Show" : "Hide";
     }
 
-    function setQuickRisk(pct) {
-      document.getElementById("termRiskPct").value = pct;
-      syncRiskChipsAndCalc();
-    }
-
+    function setQuickRisk(pct) { document.getElementById("termRiskPct").value = pct; syncRiskChipsAndCalc(); }
     function syncRiskChipsAndCalc() {
       const val = parseFloat(document.getElementById("termRiskPct").value);
-      document.querySelectorAll("#quickRiskBar .risk-chip").forEach(btn => {
-        const chipVal = parseFloat(btn.innerText);
-        btn.classList.toggle("active", !isNaN(val) && Math.abs(val - chipVal) < 0.001);
-      });
+      document.querySelectorAll("#quickRiskBar .risk-chip").forEach(btn => btn.classList.toggle("active", !isNaN(val) && Math.abs(val - parseFloat(btn.innerText)) < 0.001));
       calcTerminal();
     }
 
@@ -3914,21 +3909,15 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
     function getTakenUsernames() {
       try {
         const arr = JSON.parse(localStorage.getItem(TAKEN_USERNAMES_KEY) || "[]");
-        const combined = [...SEED_TAKEN_USERNAMES, ...(Array.isArray(arr) ? arr : [])];
-        return Array.from(new Set(combined.map(x => String(x || "").trim().toLowerCase()).filter(Boolean)));
-      } catch(e){
-        return [...SEED_TAKEN_USERNAMES];
-      }
+        return Array.from(new Set([...SEED_TAKEN_USERNAMES, ...(Array.isArray(arr) ? arr : [])].map(x => String(x || "").trim().toLowerCase()).filter(Boolean)));
+      } catch (e) { return [...SEED_TAKEN_USERNAMES]; }
     }
 
     function addTakenUsername(uname) {
       const clean = (uname || "").trim().toLowerCase();
       if (!clean) return;
       const list = getTakenUsernames();
-      if (!list.includes(clean)) {
-        list.push(clean);
-        localStorage.setItem(TAKEN_USERNAMES_KEY, JSON.stringify(list));
-      }
+      if (!list.includes(clean)) { list.push(clean); localStorage.setItem(TAKEN_USERNAMES_KEY, JSON.stringify(list)); }
     }
 
     function isUsernameTaken(uname) {
@@ -3945,38 +3934,19 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const inputEl = document.getElementById("regUsername");
       const errEl = document.getElementById("usernameDupErr");
       const dup = isUsernameTaken(uname);
-      if (dup) {
-        inputEl.classList.add("input-err");
-        errEl.innerText = "username is already";
-        errEl.classList.add("show");
-      } else {
-        inputEl.classList.remove("input-err");
-        errEl.classList.remove("show");
-      }
+      inputEl.classList.toggle("input-err", dup);
+      errEl.innerText = "username is already";
+      errEl.classList.toggle("show", dup);
       return dup;
     }
 
-    function handleUsernameInput() {
-      const uname = document.getElementById("regUsername").value.trim();
-      updateDuplicateUsernameUI(uname);
-      autoSaveAccount();
-    }
-
-    function isOwnerUser(acc) {
-      return !!(acc && acc.username && acc.username.trim().toLowerCase() === OWNER_USERNAME.toLowerCase());
-    }
-
-    function applyOwnerVisibility(acc) {
-      const ownerCard = document.getElementById("ownerApiCard");
-      if (!ownerCard) return;
-      ownerCard.style.display = isOwnerUser(acc) ? "block" : "none";
-    }
+    function handleUsernameInput() { updateDuplicateUsernameUI(document.getElementById("regUsername").value.trim()); autoSaveAccount(); }
+    function isOwnerUser(acc) { return !!(acc && acc.username && acc.username.trim().toLowerCase() === OWNER_USERNAME.toLowerCase()); }
+    function applyOwnerVisibility(acc) { const ownerCard = document.getElementById("ownerApiCard"); if (ownerCard) ownerCard.style.display = isOwnerUser(acc) ? "block" : "none"; }
 
     function checkPasswordPolicy(pwd) {
       const val = pwd || "";
-      const hasLen = val.length >= 6;
-      const hasAlpha = /[A-Za-z]/.test(val);
-      const hasNum = /[0-9]/.test(val);
+      const hasLen = val.length >= 6, hasAlpha = /[A-Za-z]/.test(val), hasNum = /[0-9]/.test(val);
       return { hasLen, hasAlpha, hasNum, valid: hasLen && hasAlpha && hasNum };
     }
 
@@ -3984,35 +3954,15 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const st = checkPasswordPolicy(pwd);
       const score = (st.hasLen ? 1 : 0) + (st.hasAlpha ? 1 : 0) + (st.hasNum ? 1 : 0);
       const fill = document.getElementById("pwdBarFill");
-      if (!fill) return;
-      fill.style.width = (score / 3 * 100) + "%";
-      fill.style.background = score === 3 ? "#34d399" : (score === 2 ? "#fbbf24" : "#fb7185");
-
-      const elLen = document.getElementById("ruleLen");
-      const elAlpha = document.getElementById("ruleAlpha");
-      const elNum = document.getElementById("ruleNum");
-      if (elLen) elLen.className = st.hasLen ? "ok" : "bad";
-      if (elAlpha) elAlpha.className = st.hasAlpha ? "ok" : "bad";
-      if (elNum) elNum.className = st.hasNum ? "ok" : "bad";
+      if (fill) { fill.style.width = (score / 3 * 100) + "%"; fill.style.background = score === 3 ? "#34d399" : (score === 2 ? "#fbbf24" : "#fb7185"); }
+      if (document.getElementById("ruleLen")) document.getElementById("ruleLen").className = st.hasLen ? "ok" : "bad";
+      if (document.getElementById("ruleAlpha")) document.getElementById("ruleAlpha").className = st.hasAlpha ? "ok" : "bad";
+      if (document.getElementById("ruleNum")) document.getElementById("ruleNum").className = st.hasNum ? "ok" : "bad";
     }
 
-    function copySupporterHandle() {
-      navigator.clipboard.writeText("@qiiqii168");
-      showToast("Copied @qiiqii168");
-    }
-
-    function getEffectiveTdKey() {
-      const localTd = (localStorage.getItem("chart_td_key") || "").trim();
-      return localTd || String(SHARED_TD_KEY || "").trim();
-    }
-
-    function getSavedAccount() {
-      try {
-        return JSON.parse(localStorage.getItem("chart_trader_account") || "null");
-      } catch(e){
-        return null;
-      }
-    }
+    function copySupporterHandle() { navigator.clipboard.writeText("@qiiqii168"); showToast("Copied @qiiqii168"); }
+    function getEffectiveTdKey() { return (localStorage.getItem("chart_td_key") || "").trim() || String(SHARED_TD_KEY || "").trim(); }
+    function getSavedAccount() { try { return JSON.parse(localStorage.getItem("chart_trader_account") || "null"); } catch (e) { return null; } }
 
     function isAccountValid(acc) {
       if (!acc || !acc.username || acc.username.trim().length < 2) return false;
@@ -4024,9 +3974,8 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
     function openRegisterModal(defaultTab = "register") {
       ensureSeedOwnerInRegistry();
       const acc = getSavedAccount();
-      const uname = acc ? (acc.username || "") : "";
       updatePasswordMeter(acc ? acc.password : "");
-      updateDuplicateUsernameUI(uname);
+      updateDuplicateUsernameUI(acc ? (acc.username || "") : "");
       switchAuthMode(defaultTab);
       document.getElementById("registerModal").classList.add("active");
       document.body.classList.add("locked");
@@ -4034,11 +3983,7 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
 
     function closeRegisterModalIfValid() {
       ensureSeedOwnerInRegistry();
-      const acc = getSavedAccount();
-      if (!isAccountValid(acc)) {
-        openRegisterModal("register");
-        return false;
-      }
+      if (!isAccountValid(getSavedAccount())) { openRegisterModal("register"); return false; }
       document.getElementById("registerModal").classList.remove("active");
       document.body.classList.remove("locked");
       return true;
@@ -4048,21 +3993,12 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       ensureSeedOwnerInRegistry();
       const acc = getSavedAccount();
       if (acc && acc.username && acc.password) upsertRegistryAccount(acc);
-      if (!acc) {
-        refreshAccountUI(null);
-        updatePasswordMeter("");
-        applyOwnerVisibility(null);
-        updateDuplicateUsernameUI("");
-        return null;
-      }
+      if (!acc) { refreshAccountUI(null); updatePasswordMeter(""); applyOwnerVisibility(null); updateDuplicateUsernameUI(""); return null; }
       document.getElementById("regUsername").value = acc.username || "";
       document.getElementById("regAge").value = acc.age || "";
       document.getElementById("regGender").value = acc.gender || "";
       document.getElementById("regPassword").value = acc.password || "";
-      refreshAccountUI(acc);
-      updatePasswordMeter(acc.password || "");
-      applyOwnerVisibility(acc);
-      updateDuplicateUsernameUI(acc.username || "");
+      refreshAccountUI(acc); updatePasswordMeter(acc.password || ""); applyOwnerVisibility(acc); updateDuplicateUsernameUI(acc.username || "");
       return acc;
     }
 
@@ -4070,161 +4006,69 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const uname = (acc && acc.username) ? acc.username.trim() : "";
       const age = (acc && acc.age) ? String(acc.age).trim() : "";
       const gender = (acc && acc.gender) ? acc.gender.trim() : "";
-      const valid = isAccountValid(acc);
-      const owner = isOwnerUser(acc);
-
+      const valid = isAccountValid(acc), owner = isOwnerUser(acc);
       document.getElementById("regAvatar").innerText = (uname ? uname[0] : "Q").toUpperCase();
       document.getElementById("regPreviewName").innerText = uname || "New Trader";
       document.getElementById("regPreviewMeta").innerText = `Age: ${age || "-"} • Gender: ${gender || "-"} • Shared Registry`;
       document.getElementById("topUserBtn").innerText = uname || "Register";
-
       const badge = document.getElementById("regLockBadge");
       badge.innerText = valid ? (owner ? "OWNER" : "VERIFIED") : "LOCKED";
       badge.className = valid ? "outcome-pill WIN" : "outcome-pill";
-
-      document.getElementById("moreAccSummary").innerText = uname
-        ? `Account: ${uname} (Age: ${age || "-"}, Gender: ${gender || "-"})`
-        : "No account saved yet.";
+      document.getElementById("moreAccSummary").innerText = uname ? `Account: ${uname} (Age: ${age || "-"}, Gender: ${gender || "-"})` : "No account saved yet.";
     }
 
     function autoSaveAccount() {
       const uname = document.getElementById("regUsername").value.trim();
       const dup = updateDuplicateUsernameUI(uname);
-      const acc = {
-        username: uname,
-        age: document.getElementById("regAge").value.trim(),
-        gender: document.getElementById("regGender").value.trim(),
-        password: document.getElementById("regPassword").value
-      };
-      if (!dup && acc.username && checkPasswordPolicy(acc.password).valid) {
-        localStorage.setItem("chart_trader_account", JSON.stringify(acc));
-        upsertRegistryAccount(acc);
-      }
-      refreshAccountUI(acc);
-      updatePasswordMeter(acc.password);
-      applyOwnerVisibility(acc);
-      const now = new Date().toLocaleTimeString();
-      document.getElementById("regAutoStatus").innerText = dup ? "username is already" : ("Auto-saved " + now);
-      document.getElementById("regSavedLine").innerText = dup
-        ? "username is already (Switch to Login or Forget)"
-        : (isAccountValid(acc)
-            ? "Password valid & auto-saved at " + now + "."
-            : "Password needs 6+ chars, at least 1 letter & 1 number.");
+      const acc = { username: uname, age: document.getElementById("regAge").value.trim(), gender: document.getElementById("regGender").value.trim(), password: document.getElementById("regPassword").value };
+      if (!dup && acc.username && checkPasswordPolicy(acc.password).valid) { localStorage.setItem("chart_trader_account", JSON.stringify(acc)); upsertRegistryAccount(acc); }
+      refreshAccountUI(acc); updatePasswordMeter(acc.password); applyOwnerVisibility(acc);
+      document.getElementById("regAutoStatus").innerText = dup ? "Username taken" : `Auto-saved ${new Date().toLocaleTimeString()}`;
+      document.getElementById("regSavedLine").innerText = dup ? "username is already" : "Draft synced.";
     }
 
     function completeRegister() {
       ensureSeedOwnerInRegistry();
       const uname = document.getElementById("regUsername").value.trim();
-      if (!uname || uname.length < 2) return showToast("Enter a username (2+ chars)");
-      if (updateDuplicateUsernameUI(uname)) return showToast("username is already");
+      const age = document.getElementById("regAge").value.trim();
+      const gender = document.getElementById("regGender").value.trim();
       const pwd = document.getElementById("regPassword").value;
-      if (!checkPasswordPolicy(pwd).valid) {
-        return showToast("Password: 6+ chars, letter & number");
-      }
-
-      const acc = {
-        username: uname,
-        age: document.getElementById("regAge").value.trim(),
-        gender: document.getElementById("regGender").value.trim(),
-        password: pwd
-      };
+      if (uname.length < 2) return alert("Please enter a valid username (at least 2 characters).");
+      if (updateDuplicateUsernameUI(uname)) return alert("username is already");
+      if (!checkPasswordPolicy(pwd).valid) return alert("Password must be at least 6 characters and include both a letter and a number.");
+      const acc = { username: uname, age, gender, password: pwd };
       localStorage.setItem("chart_trader_account", JSON.stringify(acc));
       upsertRegistryAccount(acc);
-
-      const savedAcc = getSavedAccount();
-      refreshAccountUI(savedAcc);
-      applyOwnerVisibility(savedAcc);
-      closeRegisterModalIfValid();
-      switchView("analyzer");
-      showToast("Registered & unlocked!");
+      refreshAccountUI(acc); applyOwnerVisibility(acc); closeRegisterModalIfValid(); switchView("analyzer");
+      showToast("Registered & unlocked: " + acc.username);
     }
 
     function clearAccount() {
+      const acc = getSavedAccount();
+      if (acc && acc.username) { const reg = getAccountsRegistry(); delete reg[acc.username.trim().toLowerCase()]; saveAccountsRegistry(reg); }
       localStorage.removeItem("chart_trader_account");
-      document.getElementById("regUsername").value = "";
-      document.getElementById("regAge").value = "";
-      document.getElementById("regGender").value = "";
-      document.getElementById("regPassword").value = "";
-      refreshAccountUI(null);
-      updatePasswordMeter("");
-      applyOwnerVisibility(null);
-      updateDuplicateUsernameUI("");
-      document.getElementById("regAutoStatus").innerText = "Logged out";
-      document.getElementById("regSavedLine").innerText = "Active session cleared. Login or Register to continue.";
-      openRegisterModal("login");
+      document.getElementById("regUsername").value = ""; document.getElementById("regAge").value = ""; document.getElementById("regGender").value = ""; document.getElementById("regPassword").value = "";
+      updateDuplicateUsernameUI(""); refreshAccountUI(null); updatePasswordMeter(""); applyOwnerVisibility(null); openRegisterModal("register");
     }
 
-    window.onload = () => {
-      ensureSeedOwnerInRegistry();
-      loadSavedPanelColors();
-
-      const autoSaveEl = document.getElementById("autoSaveSignalChk");
-      if (autoSaveEl) {
-        const savedPref = localStorage.getItem(AUTO_SAVE_PREF_KEY);
-        autoSaveEl.checked = savedPref === null ? true : savedPref === "true";
-      }
-
-      startAutoNewsChecker();
-      syncLiveTfPillsUI();
-      renderDedicatedLiveChart();
-      refreshLiveGoldPriceBadge(false);
-      liveGoldSyncTimer = setInterval(() => refreshLiveGoldPriceBadge(false), 3000);
-
-      const symInp = document.getElementById("symbolInput");
-      if (symInp) {
-        symInp.addEventListener("change", () => {
-          liveTickState = { sym: symInp.value.trim().toUpperCase(), price: "", num: NaN, prevNum: NaN, source: "", timeStr: "", ts: 0 };
-          updateAnalyzerTickerStrip();
-          updateQuickPriceButtonLabels();
-          renderDedicatedLiveChart();
-          refreshLiveGoldPriceBadge(false);
-        });
-      }
-
-      const wUrl = getEffectiveWorkerUrl();
-      const cUrl = getEffectiveCustomPriceUrl();
-      const tdKey = getEffectiveTdKey();
-      if (document.getElementById("workerProxyUrlInput")) document.getElementById("workerProxyUrlInput").value = wUrl;
-      if (document.getElementById("customPriceUrlInput")) document.getElementById("customPriceUrlInput").value = cUrl;
-      if (document.getElementById("tdApiKey")) document.getElementById("tdApiKey").value = tdKey;
-      renderSaved();
-      calcTerminal();
-      updateWinStats();
-      const acc = loadSavedAccount();
-      if (!isAccountValid(acc)) openRegisterModal("register");
-      else {
-        closeRegisterModalIfValid();
-        toggleWatcher();
-      }
-    };
-
     function switchView(name) {
-      if (name !== "more" && !closeRegisterModalIfValid()) return;
+      if (!closeRegisterModalIfValid()) return;
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("view-" + name).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("nav-" + name).classList.add("active");
       if (name === "signals") renderSaved();
-      if (name === "overview" || name === "terminal") updateWinStats();
+      if (name === "overview") updateWinStats();
+      if (name === "terminal") calcTerminal();
       if (name === "live-chart") {
         syncLiveTfPillsUI();
         renderDedicatedLiveChart();
         refreshLiveGoldPriceBadge(false);
       }
-    }
-
-    function quickSymbol(sym) {
-      if (!closeRegisterModalIfValid()) return;
-      document.getElementById("symbolInput").value = sym;
-      document.getElementById("termSym").value = sym;
-      document.getElementById("aiRightLabel").innerText = "Watching " + sym;
-      liveTickState = { sym, price: "", num: NaN, prevNum: NaN, source: "", timeStr: "", ts: 0 };
-      updateAnalyzerTickerStrip();
-      updateQuickPriceButtonLabels();
-      syncLiveTfPillsUI();
-      renderDedicatedLiveChart();
-      refreshLiveGoldPriceBadge(false);
-      switchView("analyzer");
+      if (name === "analyzer") {
+        syncLiveTfPillsUI();
+        updateAnalyzerTickerStrip();
+      }
     }
 
     function toggleTheme() {
@@ -4239,165 +4083,133 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       currentLang = lang;
       document.querySelectorAll("#langPill button").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      const titles = {
-        EN: ["Chart Analyzer", "Scans ICT + MSNR + SMC + CRT — 1–2 clear confirms output BUY/SELL immediately (Score >= 68)."],
-        KM: ["Chart Analyzer", "ស្កេន ICT + MSNR + SMC + CRT — មាន 1–2 confirm ច្បាស់ ចេញ BUY/SELL ភ្លាម។"],
-        ZH: ["Chart Analyzer", "扫描 ICT + MSNR + SMC + CRT — 1–2 个清晰确认立即输出 BUY/SELL。"],
-        ID: ["Chart Analyzer", "Pindai ICT + MSNR + SMC + CRT — 1–2 konfirmasi jelas langsung keluar BUY/SELL."]
-      };
-      document.getElementById("tTitle").innerText = titles[lang][0];
-      document.getElementById("tSub").innerText = titles[lang][1];
     }
 
     function pickTF(btn, tf) {
       selectedTF = tf;
+      document.querySelectorAll("#tfGrid .tf-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
       syncLiveTfPillsUI();
     }
 
     function pickMacroTF(btn, tf) {
       selectedMacroTF = tf;
+      document.querySelectorAll("#macroTfGrid .tf-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
       syncLiveTfPillsUI();
     }
 
     function loadImg(e, kind) {
-      const file = e.target.files[0];
-      if (!file) return;
+      const f = e.target.files[0];
+      if (!f) return;
       const reader = new FileReader();
       reader.onload = () => {
-        const dataUrl = reader.result;
-        if (kind === "entry") {
-          entryImg = dataUrl;
-          document.getElementById("entryPrevImg").src = dataUrl;
-          document.getElementById("entryPrevWrap").style.display = "block";
-          document.getElementById("entryPlaceholder").style.display = "none";
-        } else {
-          htfImg = dataUrl;
-          document.getElementById("htfPrevImg").src = dataUrl;
-          document.getElementById("htfPrevWrap").style.display = "block";
-          document.getElementById("htfPlaceholder").style.display = "none";
-        }
+        const data = { base64: reader.result.split(",")[1], mimeType: f.type || "image/jpeg" };
+        if (kind === "entry") { entryImg = data; document.getElementById("entryPrevImg").src = reader.result; document.getElementById("entryPrevWrap").style.display = "block"; document.getElementById("entryPlaceholder").style.display = "none"; }
+        else { htfImg = data; document.getElementById("htfPrevImg").src = reader.result; document.getElementById("htfPrevWrap").style.display = "block"; document.getElementById("htfPlaceholder").style.display = "none"; }
       };
-      reader.readAsDataURL(file);
+      reader.readAsDataURL(f);
     }
 
     function clearImg(e, kind) {
       e.stopPropagation();
-      if (kind === "entry") {
-        entryImg = null;
-        document.getElementById("entryFile").value = "";
-        document.getElementById("entryPrevWrap").style.display = "none";
-        document.getElementById("entryPlaceholder").style.display = "block";
-      } else {
-        htfImg = null;
-        document.getElementById("htfFile").value = "";
-        document.getElementById("htfPrevWrap").style.display = "none";
-        document.getElementById("htfPlaceholder").style.display = "block";
-      }
+      if (kind === "entry") { entryImg = null; document.getElementById("entryFile").value = ""; document.getElementById("entryPrevWrap").style.display = "none"; document.getElementById("entryPlaceholder").style.display = "block"; }
+      else { htfImg = null; document.getElementById("htfFile").value = ""; document.getElementById("htfPrevWrap").style.display = "none"; document.getElementById("htfPlaceholder").style.display = "block"; }
     }
 
     function saveKeys() {
-      const acc = getSavedAccount();
-      if (!isOwnerUser(acc)) return showToast("Owner only");
-      const wUrl = document.getElementById("workerProxyUrlInput").value.trim().replace(/\/+$/, "");
+      if (!isOwnerUser(getSavedAccount())) return alert("Only the owner account (QiiXiiqq) can edit worker/API config.");
+      const wUrl = document.getElementById("workerProxyUrlInput").value.trim();
       const cUrl = document.getElementById("customPriceUrlInput").value.trim();
       const tdKey = document.getElementById("tdApiKey").value.trim();
-      localStorage.setItem("chart_worker_url", wUrl);
-      localStorage.setItem("chart_custom_price_url", cUrl);
-      localStorage.setItem("chart_td_key", tdKey);
-      showToast("Saved config!");
-      refreshLiveGoldPriceBadge(false);
+      if (wUrl) localStorage.setItem("chart_worker_url", wUrl); else localStorage.removeItem("chart_worker_url");
+      if (cUrl) localStorage.setItem("chart_custom_price_url", cUrl); else localStorage.removeItem("chart_custom_price_url");
+      if (tdKey) localStorage.setItem("chart_td_key", tdKey); else localStorage.removeItem("chart_td_key");
+      showToast("Saved worker & price feed config");
     }
 
-    function parseImageDataUrl(dataUrl) {
-      const m = String(dataUrl || "").match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
-      if (!m) return null;
-      return { mimeType: m[1], data: m[2] };
+    function loadKeys() {
+      const wEl = document.getElementById("workerProxyUrlInput");
+      const cEl = document.getElementById("customPriceUrlInput");
+      const tdEl = document.getElementById("tdApiKey");
+      if (wEl) wEl.value = localStorage.getItem("chart_worker_url") || WORKER_PROXY_URL;
+      if (cEl) cEl.value = localStorage.getItem("chart_custom_price_url") || "";
+      if (tdEl) tdEl.value = localStorage.getItem("chart_td_key") || "";
     }
 
-    async function callWorkerProxy(promptText, images) {
+    async function callWorkerProxy(prompt, imgs) {
       const proxyUrl = getEffectiveWorkerUrl();
-      if (!proxyUrl) throw new Error("Worker proxy URL is not configured.");
-      const res = await fetch(`${proxyUrl}/analyze`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt: promptText, images })
-      });
-      const rawText = await res.text();
-      let data = {};
-      try { data = JSON.parse(rawText); } catch (_) { data = { error: rawText }; }
-      if (!res.ok) throw new Error(data.error || `Worker error (${res.status})`);
-      if (!data.text) throw new Error("Worker returned empty response.");
+      if (!proxyUrl) throw new Error("Cloudflare Worker URL is missing.");
+      const res = await fetch(`${proxyUrl}/analyze`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt, images: imgs }) });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || ("Worker proxy error " + res.status));
+      if (!data.text) throw new Error("Empty AI response from Worker proxy.");
       return data;
     }
 
-    function setAiScanningState(active) {
-      const box = document.getElementById("aiBoxCard");
-      if (box) box.classList.toggle("scanning", !!active);
+    function setAiProgress(pct, stepText, scanning = true) {
+      document.getElementById("progFill").style.width = pct + "%";
+      document.getElementById("aiStepText").innerText = stepText;
+      document.getElementById("aiBoxCard").classList.toggle("scanning", scanning);
     }
 
     async function runAnalysis() {
       if (!closeRegisterModalIfValid()) return;
-      if (!entryImg) return showToast("Select Entry chart screenshot first");
       await syncAutoNewsSchedule(false);
-
       const sym = (document.getElementById("symbolInput").value || "XAUUSD").toUpperCase();
-      const liveCheck = await fetchRealPriceForSymbol(sym);
-      const priceInputVal = document.getElementById("priceInput").value.trim();
-      const price = priceInputVal || liveCheck.price || "";
-
+      let price = document.getElementById("priceInput").value.trim();
       const newsData = document.getElementById("newsInput").value.trim();
       const journalNote = document.getElementById("journalNoteInput").value.trim();
       const notes = document.getElementById("notesInput").value.trim();
-      const clockNow = formatClockGmt7();
-      const sessInfo = getTradingSessionInfo();
       const langNames = { EN: "English", KM: "Khmer", ZH: "Simplified Chinese", ID: "Indonesian" };
       const activeLang = langNames[currentLang] || "English";
 
+      if (!price) {
+        const liveInfo = await fetchRealPriceForSymbol(sym);
+        if (liveInfo.price) {
+          price = liveInfo.price;
+          document.getElementById("priceInput").value = price;
+        }
+      }
+
       const btn = document.getElementById("genBtn");
-      btn.disabled = true; btn.innerText = "SCANNING 4...";
-      setAiScanningState(true);
+      btn.disabled = true;
       document.getElementById("aiRightLabel").innerText = "Scanning " + sym;
-      document.getElementById("progFill").style.width = "35%";
-      document.getElementById("aiStepText").innerText = "Step 1/3: Reading chart price axis, ICT OTE/Killzone & CRT range...";
+      setAiProgress(22, "Step 1/4: Checking GMT+7 session, SMT/LIQ/CISD & news...", true);
 
       try {
-        const images = [];
-        const pEntry = parseImageDataUrl(entryImg);
-        if (pEntry) images.push(pEntry);
-        if (htfImg) {
-          const pHtf = parseImageDataUrl(htfImg);
-          if (pHtf) images.push(pHtf);
-        }
+        const imgs = [];
+        if (entryImg) imgs.push(entryImg);
+        if (htfImg) imgs.push(htfImg);
 
-        const prompt = `You are a thorough institutional Gold (XAUUSD) and multi-asset ICT + MSNR + SMC + CRT chart analyst.
+        const clockNow = formatClockGmt7();
+        const sessInfo = getTradingSessionInfo();
+        setAiProgress(52, "Step 2/4: Scanning ICT, MSNR, SMC, CRT, SMT, LIQ & CISD...", true);
+
+        const prompt = `You are a thorough institutional ICT + MSNR + SMC + CRT + SMT + LIQ + CISD market analyst.
 Current GMT+7 Clock: ${clockNow}
 Trading Session: ${sessInfo.label} (${sessInfo.risk})
 ${buildDeepScanDirective(sym, selectedMacroTF, selectedTF, price, newsData, notes, false)}
 
-CRITICAL CHART READING RULES:
-- Read the EXACT current market price printed on the right-hand vertical price axis of the attached chart screenshot(s)!
-- NEVER default to outdated fixed numbers like 2650.00 or 3720.00.
-- Output a SINGLE exact numeric price (never a range like "4620 - 4625" and never "N/A" or "-") for every price field.
-- If direction is BUY: sl < entry < tp1 < tp2 < tp3. If direction is SELL: sl > entry > tp1 > tp2 > tp3.
-
 Symbol: ${sym}
 Entry Timeframe: ${selectedTF}
 Macro Timeframe: ${selectedMacroTF}
-${price ? "Price Hint (verify against screenshot axis): " + price : "Price Hint: Read directly from screenshot right axis"}
-${newsData ? "News / Event Data: " + newsData : "News / Event Data: None"}
+${price ? "Current Price Anchor: " + price : "Current Price Anchor: Read exact price from chart axis"}
+${newsData ? "News / Event Context: " + newsData : "News / Event Context: None"}
 ${journalNote ? "Trader Journal Note: " + journalNote : ""}
-${notes ? "Notes: " + notes : ""}
+${notes ? "Trader Notes: " + notes : ""}
 Language for all text fields: ${activeLang}.
 
 Return ONLY valid JSON with double-quoted property names (no markdown, no comments, no trailing commas) matching this exact structure:
 {
+${PILLARS_SCHEMA_SNIPPET}
   "direction": "BUY" or "SELL" or "WAIT",
   "bullish_score": 50,
   "bearish_score": 50,
-  "score_reason": "concise 1-sentence reason explaining ICT, MSNR, SMC & CRT scan",
-  "confirmation_trigger": "exact ICT + MSNR + SMC + CRT entry confirmation trigger",
+  "score_reason": "concise 1-sentence reason explaining ICT, MSNR, SMC, CRT, SMT, LIQ & CISD scan",
+  "confirmation_trigger": "exact ICT+MSNR+SMC+CRT+SMT/LIQ/CISD entry confirmation trigger",
   "win_rate": "e.g. 78%",
-  "current_price": "single numeric price read from screenshot axis",
+  "current_price": "single numeric price matching ${sym} chart axis",
   "confidence": "e.g. 82/100",
   "order_type": "BUY LIMIT" or "SELL LIMIT" or "MARKET" or "WAIT / CONFIRM",
   "sell_level": "single exact numeric SELL / MSNR Supply / SMC OB level price",
@@ -4410,14 +4222,17 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "pd_premium": "single numeric premium zone reference price",
   "pd_note": "concise note on Premium/Discount 50% equilibrium & entry placement",
   "entry_headline": "1-2 line trade plan summary using the single entry price",
-  "news_impact_badge": "short badge e.g. IMPACT: ICT + MSNR + SMC + CRT",
-  "news_analysis": "session timing, ICT killzone, MSNR/SMC structure, CRT range, volatility & news risk analysis on ${sym}",
+  "news_impact_badge": "short badge e.g. IMPACT: SMT+LIQ+CISD+SMC",
+  "news_analysis": "session timing, ICT killzone, SMT/LIQ/CISD, MSNR/SMC structure, CRT range & news risk analysis on ${sym}",
   "key_res_major": "single numeric major resistance price",
   "key_res_near": "single numeric near resistance price",
   "key_pivot": "single numeric key pivot / round level price",
   "key_sup_near": "single numeric near support price",
   "key_sup_major": "single numeric major support price",
-  "key_levels_note": "complete note on key levels, ICT DOL/OTE, MSNR S&R/Supply-Demand, SMC OB/FVG & CRT levels",
+  "key_levels_note": "complete note on key levels, SMT/LIQ/CISD, ICT DOL/OTE, MSNR S&R/Supply-Demand, SMC OB/FVG & CRT levels",
+  "smt_divergence": "SMT divergence status vs correlated asset",
+  "liq_pool": "Liquidity pool status (BSL/SSL/EQH/EQL)",
+  "cisd_shift": "CISD state shift status",
   "crt_range_sweep": "CRT candle range high/low & sweep status",
   "crt_mid_reclaim": "CRT 50% midpoint & candle close reclaim status",
   "liquidity_sweep": "SMC / ICT liquidity sweep, stop hunt or inducement details",
@@ -4428,8 +4243,8 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "ict_dol": "ICT Draw on Liquidity (external liquidity target & magnet)",
   "msnr_structure": "MSNR swing structure & S&R flip status",
   "msnr_supply_demand": "MSNR Supply/Demand zone & flip confirmation",
-  "summary": "3-4 sentence balanced ICT + MSNR + SMC + CRT market overview",
-  "macro_bias": "full HTF vs LTF ICT, MSNR, SMC & CRT structure, trend momentum & key area assessment",
+  "summary": "3-4 sentence balanced ICT+MSNR+SMC+CRT+SMT/LIQ/CISD market overview",
+  "macro_bias": "full HTF vs LTF structure, trend momentum & key area assessment",
   "entry": "single exact numeric entry price",
   "map_entry": "same single exact numeric entry price",
   "sl": "single exact numeric stop loss price",
@@ -4445,22 +4260,16 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
   "rr3": "e.g. R:R 1:3.10",
   "tp3_note": "short runner target note",
   "valid_rule": "clear invalidation and scenario condition",
-  "why_bullets": ["ICT OTE/Killzone/DOL & SMC BOS/CHoCH/Sweep/OB/FVG point", "MSNR swings/S&R/Supply-Demand & CRT range/50% reclaim point", "session, news & risk/execution point"],
-  "execution_note": "practical guidance on ICT/MSNR/SMC/CRT confirmation and risk management",
-  "details": "Complete structured breakdown covering ICT, MSNR, SMC & CRT equally"
+  "why_bullets": ["SMT divergence, LIQ pool & CISD shift point", "ICT OTE/Killzone/DOL & SMC BOS/CHoCH/OB/FVG point", "MSNR swings/S&R, CRT range/50% reclaim & session/risk point"],
+  "execution_note": "practical guidance on confirmation and risk management",
+  "details": "Complete structured breakdown covering ICT, MSNR, SMC, CRT, SMT, LIQ & CISD"
 }`;
 
-        document.getElementById("progFill").style.width = "72%";
-        document.getElementById("aiStepText").innerText = "Step 2/3: Scanning MSNR swings/S&R, SMC OB/FVG & 1–2 confirms...";
-
-        const proxyRes = await callWorkerProxy(prompt, images);
+        setAiProgress(82, "Step 3/4: Verifying 7 pillars CONFIRMED gate & SL/TP order...", true);
+        const proxyRes = await callWorkerProxy(prompt, imgs);
         const parsed = safeParseJson(proxyRes.text);
         const r = ensureNumericLevels(parsed, price, newsData, journalNote, selectedTF);
         const snapTime = formatGmt7Timestamp();
-
-        document.getElementById("progFill").style.width = "100%";
-        document.getElementById("aiStepText").innerText = "Step 3/3: ICT + MSNR + SMC + CRT scan complete.";
-        document.getElementById("aiSummaryBox").innerText = r.summary;
 
         lastReport = {
           ...r,
@@ -4472,121 +4281,119 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
 
         const wasSaved = autoSaveGeneratedSignal(lastReport);
 
-        renderReport(lastReport, snapTime, "LIVE CHART READ • ICT + MSNR + SMC + CRT");
-        document.getElementById("statusLine").innerText = `Done @ ${r.current_price} (${r.direction} • ${r.pillars_passed}/4 confirms)${wasSaved ? " • Auto-saved as PENDING" : ""}.`;
+        setAiProgress(100, `Step 4/4: Done (${r.direction} • ${r.pillars_passed}/7 CONFIRMED • ${r.confluence_score})`, false);
+        document.getElementById("aiSummaryBox").innerText = r.summary;
+        document.getElementById("statusLine").innerText = `Scan complete (${r.direction} • ${r.pillars_passed}/7 CONFIRMED)${wasSaved ? " • Auto-saved as PENDING" : ""}.`;
+        renderReport(lastReport);
       } catch (err) {
-        document.getElementById("aiStepText").innerText = "Scan failed.";
+        setAiProgress(100, "Scan failed: " + err.message, false);
         document.getElementById("statusLine").innerText = "Error: " + err.message;
-        showToast("Error: " + err.message);
       } finally {
-        setAiScanningState(false);
-        btn.disabled = false; btn.innerText = "SCAN ICT + MSNR + SMC + CRT";
+        btn.disabled = false;
       }
     }
 
-    function renderReport(r, snapTime, badgeText) {
+    function renderReport(r) {
       const stats = computeWinStats();
-      const sym = r.sym || document.getElementById("symbolInput").value.toUpperCase();
-      const tf = r.tf || selectedTF;
-      const macroTf = r.macroTf || selectedMacroTF;
       const gInfo = computeSetupGrade(r);
       const dirClass = ["BUY", "SELL", "WAIT"].includes(r.direction) ? r.direction : "WAIT";
 
+      document.getElementById("resultCard").style.display = "block";
       const qCard = document.getElementById("resQuickSigCard");
-      if (qCard) {
-        qCard.className = "quick-sig-card " + (dirClass === "SELL" ? "sell-theme" : (dirClass === "BUY" ? "buy-theme" : ""));
-      }
-      document.getElementById("qsigDir").innerText = r.direction;
+      qCard.className = "quick-sig-card " + (dirClass === "SELL" ? "sell-theme" : (dirClass === "BUY" ? "buy-theme" : ""));
       document.getElementById("qsigDir").className = "dir-badge " + dirClass;
-      document.getElementById("qsigSymTf").innerText = `${sym} • ${tf}`;
-      document.getElementById("qsigGrade").innerText = gInfo.grade;
+      document.getElementById("qsigDir").innerText = r.direction;
+      document.getElementById("qsigSymTf").innerText = `${r.sym} • ${r.tf}`;
       document.getElementById("qsigGrade").className = "grade-badge " + (gInfo.caution ? "caution" : "");
-      document.getElementById("qsigOrderType").innerText = r.order_type || "LIMIT";
+      document.getElementById("qsigGrade").innerText = gInfo.grade;
+      document.getElementById("qsigOrderType").innerText = r.order_type || (dirClass === "WAIT" ? "WAIT / CONFIRM" : dirClass + " LIMIT");
       document.getElementById("qsigEntry").innerText = r.entry;
       document.getElementById("qsigCurHint").innerText = `Cur: ${r.current_price}`;
       document.getElementById("qsigSL").innerText = r.sl;
-      document.getElementById("qsigSlDist").innerText = r.sl_distance_label || "Dist: -";
+      document.getElementById("qsigSlDist").innerText = r.sl_distance_label || "Structure SL";
       document.getElementById("qsigTP2").innerText = r.tp2;
       document.getElementById("qsigRR2").innerText = r.rr2 || "R:R 1:1.95";
       document.getElementById("qsigTP1").innerText = r.tp1;
       document.getElementById("qsigTP3").innerText = r.tp3;
-      document.getElementById("qsigScore").innerText = `${r.bullish_score ?? 50}% / ${r.bearish_score ?? 50}%`;
+      document.getElementById("qsigScore").innerText = `${r.bullish_score}% / ${r.bearish_score}%`;
 
-      document.getElementById("resDir").innerText = r.direction;
       document.getElementById("resDir").className = "dir-badge " + dirClass;
-      document.getElementById("resType").innerText = r.order_type || "LIMIT";
-      document.getElementById("resGradeBadge").innerText = gInfo.grade;
+      document.getElementById("resDir").innerText = r.direction;
+      document.getElementById("resType").innerText = r.order_type || (dirClass === "WAIT" ? "WAIT / CONFIRM" : dirClass + " LIMIT");
       document.getElementById("resGradeBadge").className = "grade-badge " + (gInfo.caution ? "caution" : "");
-      document.getElementById("resSym").innerText = sym;
-      document.getElementById("resTf").innerText = tf;
+      document.getElementById("resGradeBadge").innerText = gInfo.grade;
+      document.getElementById("resSym").innerText = r.sym;
+      document.getElementById("resTf").innerText = r.tf;
       document.getElementById("resCurPrice").innerText = r.current_price;
-      document.getElementById("resSnapTime").innerText = "● " + (snapTime || r.snapTime || formatGmt7Timestamp());
+      document.getElementById("resSnapTime").innerText = "● " + (r.snapTime || formatGmt7Timestamp());
 
       const srcBadge = document.getElementById("resSourceBadge");
-      srcBadge.innerText = r.is_estimated ? "ESTIMATED LEVELS • CHECK AXIS" : (badgeText || "LIVE CHART READ");
-      srcBadge.className = r.is_estimated ? "chip est" : "chip live";
+      if (r.is_estimated) { srcBadge.className = "chip est"; srcBadge.innerText = "ESTIMATED FALLBACK • ICT+MSNR+SMC+CRT+SMT/LIQ/CISD"; }
+      else { srcBadge.className = "chip live"; srcBadge.innerText = "LIVE CHART READ • ICT+MSNR+SMC+CRT+SMT/LIQ/CISD"; }
 
       document.getElementById("resWinRate").innerText = `WIN RATE ${stats.winRate}% (${stats.wins}W/${stats.losses}L)`;
-      document.getElementById("resConf").innerText = `CONFLUENCE ${r.confluence_score || r.confidence || "80/100"} • ${r.pillars_passed ?? "-"}/4`;
-      document.getElementById("resTfPair").innerText = `HTF ${macroTf} + LTF ${tf}`;
+      document.getElementById("resConf").innerText = `CONFLUENCE ${r.confluence_score || "80/100"} • ${r.pillars_passed ?? "-"}/7`;
+      document.getElementById("resTfPair").innerText = `HTF ${r.macroTf || "H4"} + LTF ${r.tf}`;
 
-      const bull = parseInt(r.bullish_score, 10) || 50;
-      const bear = parseInt(r.bearish_score, 10) || 50;
-      document.getElementById("resBullScoreLbl").innerText = `BULLISH ${bull}%`;
-      document.getElementById("resBearScoreLbl").innerText = `BEARISH ${bear}%`;
-      document.getElementById("resBullScoreBar").style.width = bull + "%";
-      document.getElementById("resBearScoreBar").style.width = bear + "%";
+      document.getElementById("resBullScoreLbl").innerText = `BULLISH ${r.bullish_score}%`;
+      document.getElementById("resBearScoreLbl").innerText = `BEARISH ${r.bearish_score}%`;
+      document.getElementById("resBullScoreBar").style.width = `${r.bullish_score}%`;
+      document.getElementById("resBearScoreBar").style.width = `${r.bearish_score}%`;
       document.getElementById("resScoreReasonTxt").innerText = r.score_reason || "";
-      document.getElementById("resConfirmTriggerText").innerText = r.confirmation_trigger || "";
 
-      document.getElementById("newsImpactBadge").innerText = r.news_impact_badge || "IMPACT: AUTO";
+      // Render 7 Pillars Badges + Tap-to-View Reason Bar
+      renderPillarsBadges(r);
+
+      document.getElementById("newsImpactBadge").innerText = r.news_impact_badge || "IMPACT: 7P-GATE";
       document.getElementById("resNewsAnalysis").innerText = r.news_analysis || "";
+      document.getElementById("goldPivotBadge").innerText = "PIVOT: " + r.key_pivot;
+      document.getElementById("resSellLevel").innerText = r.sell_level;
+      document.getElementById("resSellNote").innerText = r.sell_note;
+      document.getElementById("resBuyLevel").innerText = r.buy_level;
+      document.getElementById("resBuyNote").innerText = r.buy_note;
+      document.getElementById("pdCurrentZoneTag").innerText = "ZONE: " + (r.pd_zone_current || "EQ");
+      document.getElementById("pdDiscountVal").innerText = r.pd_discount;
+      document.getElementById("pdEqVal").innerText = r.pd_equilibrium;
+      document.getElementById("pdPremiumVal").innerText = r.pd_premium;
+      document.getElementById("pdNoteText").innerText = r.pd_note || "";
 
-      document.getElementById("goldPivotBadge").innerText = `PIVOT: ${r.key_pivot || r.current_price}`;
-      document.getElementById("resSellLevel").innerText = r.sell_level || "-";
-      document.getElementById("resSellNote").innerText = r.sell_note || "";
-      document.getElementById("resBuyLevel").innerText = r.buy_level || "-";
-      document.getElementById("resBuyNote").innerText = r.buy_note || "";
-
-      document.getElementById("pdCurrentZoneTag").innerText = `ZONE: ${r.pd_zone_current || "EQ"}`;
-      document.getElementById("pdDiscountVal").innerText = r.pd_discount || "-";
-      document.getElementById("pdEqVal").innerText = r.pd_equilibrium || "-";
-      document.getElementById("pdPremiumVal").innerText = r.pd_premium || "-";
-      document.getElementById("pdNoteText").innerText = r.pd_note || "-";
-
-      document.getElementById("glResMajor").innerText = r.key_res_major || "-";
-      document.getElementById("glResNear").innerText = r.key_res_near || "-";
-      document.getElementById("glSupNear").innerText = r.key_sup_near || "-";
-      document.getElementById("glSupMajor").innerText = r.key_sup_major || "-";
+      document.getElementById("glResMajor").innerText = r.key_res_major;
+      document.getElementById("glResNear").innerText = r.key_res_near;
+      document.getElementById("glSupNear").innerText = r.key_sup_near;
+      document.getElementById("glSupMajor").innerText = r.key_sup_major;
       document.getElementById("glNoteText").innerText = r.key_levels_note || "";
 
-      document.getElementById("resTrigTitle").innerText = `PRIMARY TRADE PLAN - LTF ${tf}`;
+      document.getElementById("resTrigTitle").innerText = `PRIMARY TRADE PLAN - LTF ${r.tf}`;
       document.getElementById("resEntryHeadline").innerText = r.entry_headline;
       document.getElementById("resSL").innerText = r.sl;
-      document.getElementById("resSLNote").innerText = r.sl_note || "";
+      document.getElementById("resSLNote").innerText = r.sl_note || "Structure invalidation + guard";
       document.getElementById("resTP1").innerText = r.tp1;
       document.getElementById("resRR1").innerText = r.rr1 || "R:R 1:1.15";
-      document.getElementById("resTP1Note").innerText = r.tp1_note || "";
+      document.getElementById("resTP1Note").innerText = r.tp1_note || "Lock partial & move SL to BE";
       document.getElementById("resTP2").innerText = r.tp2;
       document.getElementById("resRR2").innerText = r.rr2 || "R:R 1:1.95";
-      document.getElementById("resTP2Note").innerText = r.tp2_note || "";
+      document.getElementById("resTP2Note").innerText = r.tp2_note || "Main structure target";
       document.getElementById("resTP3").innerText = r.tp3;
       document.getElementById("resRR3").innerText = r.rr3 || "R:R 1:3.10";
-      document.getElementById("resTP3Note").innerText = r.tp3_note || "";
+      document.getElementById("resTP3Note").innerText = r.tp3_note || "Runner target";
+      document.getElementById("resConfirmTriggerText").innerText = r.confirmation_trigger || "";
       document.getElementById("resValid").innerText = r.valid_rule;
 
-      document.getElementById("ictOteKillzone").innerText = r.ict_ote_killzone || "-";
-      document.getElementById("ictDol").innerText = r.ict_dol || "-";
-      document.getElementById("msnrStructure").innerText = r.msnr_structure || "-";
-      document.getElementById("msnrSupplyDemand").innerText = r.msnr_supply_demand || "-";
-      document.getElementById("smcSweep").innerText = r.liquidity_sweep || "-";
-      document.getElementById("smcShift").innerText = r.structure_shift || "-";
-      document.getElementById("smcOB").innerText = r.order_block || "-";
-      document.getElementById("smcFVG").innerText = r.fvg_zone || "-";
-      document.getElementById("crtRangeSweep").innerText = r.crt_range_sweep || "-";
-      document.getElementById("crtMidReclaim").innerText = r.crt_mid_reclaim || "-";
+      document.getElementById("ictOteKillzone").innerText = r.ict_ote_killzone;
+      document.getElementById("ictDol").innerText = r.ict_dol;
+      document.getElementById("msnrStructure").innerText = r.msnr_structure;
+      document.getElementById("msnrSupplyDemand").innerText = r.msnr_supply_demand;
+      document.getElementById("smcSweep").innerText = r.liquidity_sweep;
+      document.getElementById("smcLiq").innerText = r.liq_pool;
+      document.getElementById("smtDivergence").innerText = r.smt_divergence;
+      document.getElementById("cisdShift").innerText = r.cisd_shift;
+      document.getElementById("smcShift").innerText = r.structure_shift;
+      document.getElementById("smcOB").innerText = r.order_block;
+      document.getElementById("smcFVG").innerText = r.fvg_zone;
+      document.getElementById("crtRangeSweep").innerText = r.crt_range_sweep;
+      document.getElementById("crtMidReclaim").innerText = r.crt_mid_reclaim;
 
-      document.getElementById("resBiasTitle").innerText = `FULL MARKET BIAS - HTF ${macroTf} / LTF ${tf}`;
+      document.getElementById("resBiasTitle").innerText = `FULL MARKET BIAS - HTF ${r.macroTf || "H4"} / LTF ${r.tf}`;
       document.getElementById("resBiasText").innerText = r.macro_bias || r.summary;
 
       document.getElementById("mapSL").innerText = r.sl;
@@ -4595,355 +4402,23 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       document.getElementById("mapTP2").innerText = r.tp2;
       document.getElementById("mapTP3").innerText = r.tp3;
 
-      const ul = document.getElementById("resWhyList");
-      ul.innerHTML = "";
-      (r.why_bullets || []).forEach(b => {
-        const li = document.createElement("li");
-        li.innerText = b;
-        ul.appendChild(li);
-      });
+      const whyList = document.getElementById("resWhyList");
+      whyList.innerHTML = "";
+      (r.why_bullets || []).forEach(b => { const li = document.createElement("li"); li.innerText = b; whyList.appendChild(li); });
       document.getElementById("resActionNote").innerText = r.execution_note || "";
 
       const jBox = document.getElementById("resJournalDisplay");
-      if (r.journal_note && r.journal_note.trim()) {
-        jBox.style.display = "block";
-        jBox.innerText = "Journal Note: " + r.journal_note.trim();
-      } else {
-        jBox.style.display = "none";
-      }
-
+      if (r.journal_note) { jBox.style.display = "block"; jBox.innerText = "Journal Note: " + r.journal_note; } else { jBox.style.display = "none"; }
       document.getElementById("resDetailsText").innerText = r.details || r.summary;
-      document.getElementById("resultCard").style.display = "block";
-
-      document.getElementById("termSym").value = sym;
-      const eNum = parseNum(r.entry), sNum = parseNum(r.sl), t1Num = parseNum(r.tp1);
-      if (!isNaN(eNum)) document.getElementById("termEntry").value = eNum;
-      if (!isNaN(sNum)) document.getElementById("termSL").value = sNum;
-      if (!isNaN(t1Num)) document.getElementById("termTP1").value = t1Num;
-      calcTerminal();
     }
 
     function sendSignalToTerminal() {
-      if (!closeRegisterModalIfValid()) return;
       if (!lastReport) return;
       document.getElementById("termSym").value = lastReport.sym || "XAUUSD";
-      const eNum = parseNum(lastReport.entry), sNum = parseNum(lastReport.sl), t1Num = parseNum(lastReport.tp1);
-      if (!isNaN(eNum)) document.getElementById("termEntry").value = eNum;
-      if (!isNaN(sNum)) document.getElementById("termSL").value = sNum;
-      if (!isNaN(t1Num)) document.getElementById("termTP1").value = t1Num;
-      calcTerminal();
-      switchView("terminal");
-    }
-
-    function saveSignal() {
-      if (!closeRegisterModalIfValid()) return;
-      if (!lastReport) return;
-      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
-      const jNote = document.getElementById("journalNoteInput").value.trim();
-      const item = {
-        ...lastReport,
-        id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        outcome: "PENDING",
-        entryTriggered: false,
-        createdAtTs: Date.now(),
-        journal_note: jNote || lastReport.journal_note || ""
-      };
-      list.unshift(item);
-      localStorage.setItem("saved_chart_signals", JSON.stringify(list.slice(0, 50)));
-      renderSaved();
-      updateWinStats();
-      showToast("Saved as PENDING (waits for Entry hit)");
-    }
-
-    function setSignalFilter(filter) {
-      currentSignalFilter = filter;
-      ["ALL", "OPEN", "WIN", "LOSE"].forEach(k => {
-        const btn = document.getElementById("filter-" + k);
-        if (btn) btn.classList.toggle("active", k === filter);
-      });
-      renderSaved();
-    }
-
-    function clearFilteredSignals() {
-      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
-      if (currentSignalFilter === "ALL") {
-        localStorage.setItem("saved_chart_signals", "[]");
-      } else if (currentSignalFilter === "OPEN") {
-        const kept = list.filter(x => x.outcome !== "OPEN" && x.outcome !== "PENDING");
-        localStorage.setItem("saved_chart_signals", JSON.stringify(kept));
-      } else {
-        const kept = list.filter(x => x.outcome !== currentSignalFilter);
-        localStorage.setItem("saved_chart_signals", JSON.stringify(kept));
-      }
-      renderSaved();
-      updateWinStats();
-      showToast("Cleared filtered signals");
-    }
-
-    function renderSaved() {
-      const allList = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
-      const list = allList.filter(x => {
-        if (currentSignalFilter === "ALL") return true;
-        if (currentSignalFilter === "OPEN") return x.outcome === "OPEN" || x.outcome === "PENDING";
-        return x.outcome === currentSignalFilter;
-      });
-
-      const box = document.getElementById("savedList");
-      if (!list.length) {
-        box.innerHTML = `<div class="card"><p style="font-size:12px;color:var(--muted);">No signals in this filter yet.</p></div>`;
-        return;
-      }
-      box.innerHTML = list.map((x) => {
-        const realIdx = allList.findIndex(item => item.id === x.id);
-        const st = x.outcome || "PENDING";
-        const badgeText = formatStatusBadge(st);
-        const dirCls = ["BUY", "SELL", "WAIT"].includes(x.direction) ? x.direction : "WAIT";
-        return `
-          <div class="card">
-            <div class="sig-top">
-              <div class="sig-left">
-                <span class="dir-badge ${dirCls}">${x.direction}</span>
-                <strong>${x.sym}</strong>
-                <span class="tf-chip">${x.macroTf || "H4"}+${x.tf}</span>
-                <span class="outcome-pill ${st}">${badgeText}</span>
-              </div>
-              <span style="font-size:10px;color:var(--muted);">${x.time || ""}</span>
-            </div>
-            <p style="font-size:12px;margin-bottom:6px;">
-              Entry <b>${x.entry}</b> • Real SL <b class="sl-10d" style="color:#fb7185;">${x.sl}</b> • TP1 <b>${x.tp1}</b> • TP2 <b>${x.tp2}</b> • TP3 <b>${x.tp3}</b>
-            </p>
-            ${x.journal_note ? `<div class="journal-note-box" style="margin-bottom:8px;">Note: ${x.journal_note}</div>` : ""}
-            <div class="btn-row">
-              <button class="out-btn win" onclick="setSignalOutcome(${realIdx}, 'WIN')">Mark WIN</button>
-              <button class="out-btn lose" onclick="setSignalOutcome(${realIdx}, 'LOSE')">Mark LOSE</button>
-              <button class="out-btn" onclick="deleteSignal(${realIdx})">Delete</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function setSignalOutcome(idx, outcome) {
-      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
-      if (!list[idx]) return;
-      list[idx].outcome = outcome;
-      list[idx].closedAt = new Date().toLocaleString();
-      localStorage.setItem("saved_chart_signals", JSON.stringify(list));
-      renderSaved();
-      updateWinStats();
-      showToast(`Marked as ${outcome}`);
-    }
-
-    function deleteSignal(idx) {
-      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
-      list.splice(idx, 1);
-      localStorage.setItem("saved_chart_signals", JSON.stringify(list));
-      renderSaved();
-      updateWinStats();
-    }
-
-    function computeWinStats() {
-      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
-      let wins = 0, losses = 0, open = 0, pending = 0;
-      let buyW = 0, buyL = 0, sellW = 0, sellL = 0;
-      list.forEach(x => {
-        const isBuy = x.direction === "BUY";
-        const isSell = x.direction === "SELL";
-        if (x.outcome === "WIN") {
-          wins++;
-          if (isBuy) buyW++;
-          if (isSell) sellW++;
-        } else if (x.outcome === "LOSE") {
-          losses++;
-          if (isBuy) buyL++;
-          if (isSell) sellL++;
-        } else if (x.outcome === "OPEN") {
-          open++;
-        } else {
-          pending++;
-        }
-      });
-      const closed = wins + losses;
-      const winRate = closed > 0 ? Math.round((wins / closed) * 100) : 0;
-      const buyWr = (buyW + buyL) > 0 ? Math.round((buyW / (buyW + buyL)) * 100) : 0;
-      const sellWr = (sellW + sellL) > 0 ? Math.round((sellW / (sellW + sellL)) * 100) : 0;
-      return { wins, losses, open, pending, closed, winRate, buyW, buyL, buyWr, sellW, sellL, sellWr };
-    }
-
-    function updateWinStats() {
-      const s = computeWinStats();
-      document.getElementById("topWinRateBadge").innerText = `WR ${s.winRate}%`;
-      document.getElementById("ovWinRate").innerText = `${s.winRate}%`;
-      document.getElementById("ovWins").innerText = `${s.wins}`;
-      document.getElementById("ovLosses").innerText = `${s.losses}`;
-      const edgeEl = document.getElementById("ovEdgeBreakdown");
-      if (edgeEl) {
-        edgeEl.innerText = `Closed Trades: ${s.closed} (${s.wins}W / ${s.losses}L) • Pending: ${s.pending} • Open: ${s.open} • BUY WR: ${s.buyWr}% (${s.buyW}W/${s.buyL}L) • SELL WR: ${s.sellWr}% (${s.sellW}W/${s.sellL}L)`;
-      }
-      document.getElementById("sigWinSummary").innerText = `Win Rate: ${s.winRate}% (${s.wins}W / ${s.losses}L • ${s.pending} PENDING • ${s.open} OPEN)`;
-    }
-
-    function requestNotifPermission() {
-      if (!("Notification" in window)) return showToast("Browser does not support alerts");
-      Notification.requestPermission().then(p => showToast("Alert permission: " + p));
-    }
-
-    function toggleWatcher() {
-      const btn = document.getElementById("toggleWatcherBtn");
-      const txt = document.getElementById("watcherStatusText");
-      if (watcherTimer) {
-        clearInterval(watcherTimer);
-        watcherTimer = null;
-        btn.innerText = "Start Watcher";
-        txt.innerText = "Watcher: Paused.";
-        return;
-      }
-      btn.innerText = "Stop Watcher";
-      updateAlertConditionLabel();
-      checkSignalsAgainstLivePrices();
-      watcherTimer = setInterval(checkSignalsAgainstLivePrices, 25000);
-    }
-
-    async function runManualPriceCheckNow() {
-      await checkSignalsAgainstLivePrices();
-      showToast("Checked Entry / SL / TP against live prices");
-    }
-
-    function parseNum(v) {
-      if (v === null || v === undefined) return NaN;
-      const cleaned = String(v).replace(/,/g, "").trim();
-      const n = parseFloat(cleaned);
-      return isNaN(n) ? NaN : n;
-    }
-
-    function extractMidPrice(v) {
-      if (v === null || v === undefined) return NaN;
-      const cleaned = String(v).replace(/,/g, "").trim();
-      const matches = cleaned.match(/-?\d+(\.\d+)?/g);
-      if (!matches || !matches.length) return NaN;
-      const nums = matches.map(Number).filter(n => !isNaN(n));
-      if (!nums.length) return NaN;
-      if (nums.length >= 2) return (nums[0] + nums[1]) / 2;
-      return nums[0];
-    }
-
-    function evaluateOpenSignalsAgainstPrice(sym, price) {
-      if (isNaN(price) || price <= 0) return;
-      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
-      let changed = false;
-      const alertMode = getAlertConditionValue();
-
-      list.forEach((sig) => {
-        if (!sig || (sig.sym || "").toUpperCase() !== sym.toUpperCase()) return;
-        const st = sig.outcome || "PENDING";
-        if (st === "WIN" || st === "LOSE") return;
-
-        const isBuy = sig.direction === "BUY";
-        const isSell = sig.direction === "SELL";
-        if (!isBuy && !isSell) return;
-
-        const entry = parseNum(sig.entry);
-        const sl = parseNum(sig.sl);
-        const tp1 = parseNum(sig.tp1);
-        const tp2 = parseNum(sig.tp2);
-        const tp3 = parseNum(sig.tp3);
-        const scoreNum = parseNum(sig.confluence_score || sig.confidence) || 75;
-
-        if (st === "PENDING" && !isNaN(entry)) {
-          const entryHit = isBuy ? (price <= entry) : (price >= entry);
-          if (entryHit) {
-            sig.outcome = "OPEN";
-            sig.entryTriggered = true;
-            sig.openedAt = new Date().toLocaleString();
-            changed = true;
-            triggerAlert(`${sym} ENTRY HIT (OPEN)`, `${sig.direction} ${sym} filled @ ${price} (Entry ${entry})`, `${sig.id}_OPEN`);
-          }
-          return;
-        }
-
-        const allowAlert = alertMode !== "SWEEP_BOS_ONLY" || scoreNum >= 85;
-        if (!allowAlert) return;
-
-        if (isBuy) {
-          if (!isNaN(sl) && price <= sl) {
-            sig.outcome = "LOSE"; sig.closedAt = new Date().toLocaleString(); changed = true;
-            triggerAlert(`${sym} SL HIT (LOSE)`, `BUY ${sym} hit SL @ ${price}`, `${sig.id}_SL`);
-          } else if (alertMode === "TP2_OR_SL") {
-            if (!isNaN(tp2) && price >= tp2) {
-              sig.outcome = "WIN"; sig.closedAt = new Date().toLocaleString(); changed = true;
-              triggerAlert(`${sym} TP2 HIT (WIN)`, `BUY ${sym} hit TP2 @ ${price}`, `${sig.id}_TP2`);
-            }
-          } else if (!isNaN(tp3) && price >= tp3) {
-            sig.outcome = "WIN"; sig.closedAt = new Date().toLocaleString(); changed = true;
-            triggerAlert(`${sym} TP3 HIT (WIN)`, `BUY ${sym} hit TP3 @ ${price}`, `${sig.id}_TP3`);
-          } else if (!isNaN(tp2) && price >= tp2) {
-            sig.outcome = "WIN"; sig.closedAt = new Date().toLocaleString(); changed = true;
-            triggerAlert(`${sym} TP2 HIT (WIN)`, `BUY ${sym} hit TP2 @ ${price}`, `${sig.id}_TP2`);
-          } else if (!isNaN(tp1) && price >= tp1) {
-            sig.outcome = "WIN"; sig.closedAt = new Date().toLocaleString(); changed = true;
-            triggerAlert(`${sym} TP1 HIT (WIN)`, `BUY ${sym} hit TP1 @ ${price}`, `${sig.id}_TP1`);
-          }
-        } else if (isSell) {
-          if (!isNaN(sl) && price >= sl) {
-            sig.outcome = "LOSE"; sig.closedAt = new Date().toLocaleString(); changed = true;
-            triggerAlert(`${sym} SL HIT (LOSE)`, `SELL ${sym} hit SL @ ${price}`, `${sig.id}_SL`);
-          } else if (alertMode === "TP2_OR_SL") {
-            if (!isNaN(tp2) && price <= tp2) {
-              sig.outcome = "WIN"; sig.closedAt = new Date().toLocaleString(); changed = true;
-              triggerAlert(`${sym} TP2 HIT (WIN)`, `SELL ${sym} hit TP2 @ ${price}`, `${sig.id}_TP2`);
-            }
-          } else if (!isNaN(tp3) && price <= tp3) {
-            sig.outcome = "WIN"; sig.closedAt = new Date().toLocaleString(); changed = true;
-            triggerAlert(`${sym} TP3 HIT (WIN)`, `SELL ${sym} hit TP3 @ ${price}`, `${sig.id}_TP3`);
-          } else if (!isNaN(tp2) && price <= tp2) {
-            sig.outcome = "WIN"; sig.closedAt = new Date().toLocaleString(); changed = true;
-            triggerAlert(`${sym} TP2 HIT (WIN)`, `SELL ${sym} hit TP2 @ ${price}`, `${sig.id}_TP2`);
-          } else if (!isNaN(tp1) && price <= tp1) {
-            sig.outcome = "WIN"; sig.closedAt = new Date().toLocaleString(); changed = true;
-            triggerAlert(`${sym} TP1 HIT (WIN)`, `SELL ${sym} hit TP1 @ ${price}`, `${sig.id}_TP1`);
-          }
-        }
-      });
-
-      if (changed) {
-        localStorage.setItem("saved_chart_signals", JSON.stringify(list));
-        renderSaved();
-        updateWinStats();
-      }
-    }
-
-    async function checkSignalsAgainstLivePrices() {
-      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
-      const activeSyms = Array.from(new Set(
-        list.filter(x => x && (x.outcome === "OPEN" || x.outcome === "PENDING")).map(x => (x.sym || "").toUpperCase()).filter(Boolean)
-      ));
-      if (!activeSyms.length) return;
-
-      for (const sym of activeSyms) {
-        const info = await fetchRealPriceForSymbol(sym);
-        if (!isNaN(info.num) && info.num > 0) {
-          evaluateOpenSignalsAgainstPrice(sym, info.num);
-        }
-      }
-    }
-
-    function triggerAlert(title, body, dedupKey = "") {
-      if (dedupKey) {
-        const prevTs = recentAlertMap.get(dedupKey) || 0;
-        if (Date.now() - prevTs < ALERT_COOLDOWN_MS) return;
-        recentAlertMap.set(dedupKey, Date.now());
-      }
-      showToast(`${title}: ${body}`);
-      if ("Notification" in window && Notification.permission === "granted") {
-        new Notification(title, { body });
-      }
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        osc.type = "sine"; osc.frequency.value = 880;
-        osc.connect(ctx.destination); osc.start();
-        setTimeout(() => { osc.stop(); ctx.close(); }, 180);
-      } catch(e){}
+      document.getElementById("termEntry").value = parseNum(lastReport.entry) || "";
+      document.getElementById("termSL").value = parseNum(lastReport.sl) || "";
+      document.getElementById("termTP1").value = parseNum(lastReport.tp1) || "";
+      calcTerminal(); switchView("terminal");
     }
 
     function calcTerminal() {
@@ -4953,32 +4428,17 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const sl = parseFloat(document.getElementById("termSL").value);
       const tp1 = parseFloat(document.getElementById("termTP1").value);
       const sym = (document.getElementById("termSym").value || "XAUUSD").toUpperCase();
-
       const riskAmt = bal * (riskPct / 100);
       document.getElementById("outRiskAmt").innerText = "$" + riskAmt.toFixed(2);
-
-      if (isNaN(entry) || isNaN(sl) || entry === sl) {
-        document.getElementById("outDist").innerText = "-";
-        document.getElementById("outLot").innerText = "-";
-        document.getElementById("outRR").innerText = "-";
-        return;
-      }
-      const dist = Math.abs(entry - sl);
-      document.getElementById("outDist").innerText = dist.toFixed(entry >= 100 ? 2 : 5);
-
-      let lot = 0.01;
-      if (sym.includes("XAU")) lot = riskAmt / (dist * 100);
-      else if (sym.includes("BTC")) lot = riskAmt / dist;
-      else lot = riskAmt / (dist * 100000);
-      lot = Math.max(0.01, Math.min(100, lot));
-      document.getElementById("outLot").innerText = lot.toFixed(2);
-
-      if (!isNaN(tp1)) {
-        const rr = Math.abs(tp1 - entry) / dist;
-        document.getElementById("outRR").innerText = "1:" + rr.toFixed(2);
-      } else {
-        document.getElementById("outRR").innerText = "-";
-      }
+      if (!isNaN(entry) && !isNaN(sl) && entry !== sl) {
+        const dist = Math.abs(entry - sl);
+        document.getElementById("outDist").innerText = dist.toFixed(sym.includes("EUR") ? 5 : 2);
+        const pipValuePerLot = sym.includes("XAU") ? 100 : (sym.includes("BTC") ? 1 : 100000);
+        const estLot = riskAmt / (dist * pipValuePerLot);
+        document.getElementById("outLot").innerText = Math.max(0.01, Math.min(50, estLot)).toFixed(2);
+        if (!isNaN(tp1) && tp1 !== entry) document.getElementById("outRR").innerText = "1:" + (Math.abs(tp1 - entry) / dist).toFixed(2);
+        else document.getElementById("outRR").innerText = "-";
+      } else { document.getElementById("outDist").innerText = "-"; document.getElementById("outLot").innerText = "-"; document.getElementById("outRR").innerText = "-"; }
     }
 
     function copyTerminalOrder() {
@@ -4987,8 +4447,9 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const sl = document.getElementById("termSL").value;
       const tp1 = document.getElementById("termTP1").value;
       const lot = document.getElementById("outLot").innerText;
-      navigator.clipboard.writeText(`${sym} | Entry ${entry} | SL ${sl} | TP1 ${tp1} | Lot ${lot}`);
-      showToast("Copied order!");
+      const risk = document.getElementById("outRiskAmt").innerText;
+      navigator.clipboard.writeText(`${sym} | Lot: ${lot} | Risk: ${risk} | Entry: ${entry} | SL: ${sl} | TP1: ${tp1}`);
+      showToast("Copied terminal order");
     }
 
     function saveTerminalToSignals() {
@@ -4997,50 +4458,287 @@ Return ONLY valid JSON with double-quoted property names (no markdown, no commen
       const entry = parseFloat(document.getElementById("termEntry").value);
       const sl = parseFloat(document.getElementById("termSL").value);
       const tp1 = parseFloat(document.getElementById("termTP1").value);
-      if (isNaN(entry) || isNaN(sl)) return showToast("Enter Entry & SL first");
-      const direction = tp1 >= entry ? "BUY" : "SELL";
+      if (isNaN(entry) || isNaN(sl)) return alert("Enter Entry and SL first.");
+      const dir = tp1 >= entry ? "BUY" : "SELL";
       const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
       list.unshift({
         id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        sym, tf: selectedTF, macroTf: selectedMacroTF, direction,
-        entry: entry.toFixed(entry >= 100 ? 2 : 5),
-        sl: formatTenDigitSL(sl, sym),
-        tp1: isNaN(tp1) ? "-" : tp1.toFixed(entry >= 100 ? 2 : 5),
-        tp2: "-", tp3: "-",
-        outcome: "PENDING", entryTriggered: false, createdAtTs: Date.now(),
-        time: new Date().toLocaleString()
+        sym, tf: selectedTF, macroTf: selectedMacroTF, direction: dir,
+        entry: entry.toFixed(2), sl: formatTenDigitSL(sl, sym),
+        tp1: isNaN(tp1) ? "-" : tp1.toFixed(2), tp2: "-", tp3: "-",
+        outcome: "PENDING", entryTriggered: false, createdAtTs: Date.now(), time: new Date().toLocaleString()
       });
       localStorage.setItem("saved_chart_signals", JSON.stringify(list.slice(0, 50)));
+      switchView("signals"); showToast("Saved to signals");
+    }
+
+    function buildTelegramText(r) {
+      return `📊 *${r.sym}* (${r.macroTf || "H4"}+${r.tf}) — *${r.direction}* (${r.pillars_passed ?? "-"}/7 CONFIRMED)\n• Entry: \`${r.entry}\`\n• Real SL: \`${r.sl}\` (${r.sl_distance_label || ""})\n• TP1: \`${r.tp1}\` | TP2: \`${r.tp2}\` | TP3: \`${r.tp3}\`\n• Score: ${r.bullish_score}% BUY / ${r.bearish_score}% SELL (${r.confluence_score || "80/100"})\n• SMT: ${r.smt_divergence || "-"} | LIQ: ${r.liq_pool || "-"} | CISD: ${r.cisd_shift || "-"}`;
+    }
+
+    function copyTelegramFormat() { if (!lastReport) return; navigator.clipboard.writeText(buildTelegramText(lastReport)); showToast("Copied Telegram signal"); }
+    function copyReport() { if (!lastReport) return; navigator.clipboard.writeText(`${lastReport.sym} ${lastReport.tf} ${lastReport.direction} | Entry ${lastReport.entry} | SL ${lastReport.sl} | TP1 ${lastReport.tp1} | TP2 ${lastReport.tp2} | TP3 ${lastReport.tp3}`); showToast("Copied report"); }
+    function toggleDetails() { const d = document.getElementById("detailsBox"); d.style.display = d.style.display === "none" ? "block" : "none"; }
+
+    function saveSignal() {
+      if (!closeRegisterModalIfValid() || !lastReport) return;
+      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
+      const jn = document.getElementById("journalNoteInput").value.trim();
+      list.unshift({ ...lastReport, id: Date.now() + "_" + Math.random().toString(36).slice(2, 6), outcome: lastReport.outcome || "PENDING", entryTriggered: !!lastReport.entryTriggered, createdAtTs: Date.now(), journal_note: jn || lastReport.journal_note || "" });
+      localStorage.setItem("saved_chart_signals", JSON.stringify(list.slice(0, 50)));
+      updateWinStats(); showToast("Signal saved as PENDING");
+    }
+
+    function setSignalFilter(filter) {
+      currentSignalFilter = filter;
+      document.querySelectorAll("#signalFilterBar .filter-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("filter-" + filter).classList.add("active");
+      renderSaved();
+    }
+
+    function clearFilteredSignals() {
+      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
+      let next = [];
+      if (currentSignalFilter === "ALL") next = [];
+      else if (currentSignalFilter === "OPEN") next = list.filter(x => (x.outcome || "PENDING") !== "PENDING" && (x.outcome || "PENDING") !== "OPEN");
+      else next = list.filter(x => (x.outcome || "PENDING") !== currentSignalFilter);
+      localStorage.setItem("saved_chart_signals", JSON.stringify(next));
+      renderSaved(); updateWinStats(); showToast("Cleared filtered signals");
+    }
+
+    function setOutcome(id, outcome) {
+      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
+      const idx = list.findIndex(x => String(x.id) === String(id));
+      if (idx === -1) return;
+      list[idx].outcome = outcome;
+      if (outcome === "OPEN") list[idx].entryTriggered = true;
+      localStorage.setItem("saved_chart_signals", JSON.stringify(list));
+      renderSaved(); updateWinStats();
+    }
+
+    function deleteSignal(id) {
+      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]").filter(x => String(x.id) !== String(id));
+      localStorage.setItem("saved_chart_signals", JSON.stringify(list));
+      renderSaved(); updateWinStats();
+    }
+
+    function computeWinStats() {
+      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
+      let wins = 0, losses = 0, pending = 0, open = 0, buyW = 0, buyL = 0, sellW = 0, sellL = 0;
+      list.forEach(x => {
+        const o = x.outcome || "PENDING";
+        const d = (x.direction || "").toUpperCase();
+        if (o === "WIN") { wins++; if (d === "BUY") buyW++; if (d === "SELL") sellW++; }
+        else if (o === "LOSE") { losses++; if (d === "BUY") buyL++; if (d === "SELL") sellL++; }
+        else if (o === "OPEN") open++;
+        else pending++;
+      });
+      const closed = wins + losses;
+      const winRate = closed > 0 ? Math.round((wins / closed) * 100) : 0;
+      const buyWR = (buyW + buyL) > 0 ? Math.round((buyW / (buyW + buyL)) * 100) : 0;
+      const sellWR = (sellW + sellL) > 0 ? Math.round((sellW / (sellW + sellL)) * 100) : 0;
+      return { wins, losses, pending, open, closed, winRate, buyW, buyL, sellW, sellL, buyWR, sellWR, total: list.length };
+    }
+
+    function updateWinStats() {
+      const s = computeWinStats();
+      document.getElementById("topWinRateBadge").innerText = `WR ${s.winRate}%`;
+      if (document.getElementById("ovWinRate")) {
+        document.getElementById("ovWinRate").innerText = s.winRate + "%";
+        document.getElementById("ovWins").innerText = s.wins;
+        document.getElementById("ovLosses").innerText = s.losses;
+        document.getElementById("ovEdgeBreakdown").innerText = `Closed Trades: ${s.closed} (${s.wins}W / ${s.losses}L) • Pending: ${s.pending} • Open: ${s.open} • BUY WR: ${s.buyWR}% (${s.buyW}W/${s.buyL}L) • SELL WR: ${s.sellWR}% (${s.sellW}W/${s.sellL}L)`;
+      }
+      if (document.getElementById("sigWinSummary")) {
+        document.getElementById("sigWinSummary").innerText = `Win Rate: ${s.winRate}% (${s.wins}W / ${s.losses}L • ${s.pending} PENDING • ${s.open} OPEN)`;
+      }
+      if (lastReport) {
+        document.getElementById("resWinRate").innerText = `WIN RATE ${s.winRate}% (${s.wins}W/${s.losses}L)`;
+      }
+    }
+
+    function renderSaved() {
+      const all = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
+      const list = all.filter(x => {
+        const o = x.outcome || "PENDING";
+        if (currentSignalFilter === "ALL") return true;
+        if (currentSignalFilter === "OPEN") return o === "PENDING" || o === "OPEN";
+        return o === currentSignalFilter;
+      });
+      const box = document.getElementById("savedList");
+      if (!list.length) { box.innerHTML = `<div class="card"><p style="font-size:12px;color:var(--muted);">No signals in this filter.</p></div>`; return; }
+      box.innerHTML = list.map(x => {
+        const o = x.outcome || "PENDING";
+        return `
+          <div class="card">
+            <div class="sig-top">
+              <div class="sig-left">
+                <span class="dir-badge ${x.direction}">${x.direction}</span>
+                <strong>${x.sym}</strong>
+                <span class="tf-chip">${x.macroTf || "H4"}+${x.tf}</span>
+                <span class="outcome-pill ${o}">${formatStatusBadge(o)}</span>
+              </div>
+              <button class="mini-btn" onclick="deleteSignal('${x.id}')">Delete</button>
+            </div>
+            <p style="font-size:12px;color:#cbd5e1;">Entry: <b>${x.entry}</b> • Real SL: <b class="sl-10d">${x.sl}</b> • TP1: <b>${x.tp1}</b> • TP2: <b>${x.tp2 || "-"}</b> • TP3: <b>${x.tp3 || "-"}</b></p>
+            ${x.journal_note ? `<p style="font-size:11px;color:#7dd3fc;margin-top:4px;">Note: ${x.journal_note}</p>` : ""}
+            <small style="color:var(--muted);display:block;margin-top:4px;">${x.time || ""}</small>
+            <div class="btn-row">
+              <button class="out-btn" onclick="setOutcome('${x.id}','OPEN')">Mark OPEN</button>
+              <button class="out-btn win" onclick="setOutcome('${x.id}','WIN')">Mark WIN</button>
+              <button class="out-btn lose" onclick="setOutcome('${x.id}','LOSE')">Mark LOSE</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function requestNotifPermission() {
+      if (!("Notification" in window)) return alert("Notifications are not supported in this browser.");
+      Notification.requestPermission().then(p => alert("Notification permission: " + p));
+    }
+
+    function sendAlertNotification(title, body, key = "") {
+      if (key) {
+        const now = Date.now();
+        const prev = recentAlertMap.get(key) || 0;
+        if (now - prev < ALERT_COOLDOWN_MS) return;
+        recentAlertMap.set(key, now);
+      }
+      showToast(title);
+      if ("Notification" in window && Notification.permission === "granted") {
+        try { new Notification(title, { body }); } catch (_) {}
+      }
+    }
+
+    function parseNum(v) { const n = parseFloat(String(v || "").replace(/[^0-9.-]/g, "")); return isNaN(n) ? NaN : n; }
+    function extractMidPrice(v) {
+      if (typeof v === "number") return isNaN(v) ? NaN : v;
+      const matches = String(v || "").match(/\d+(?:\.\d+)?/g);
+      if (!matches || !matches.length) return NaN;
+      const nums = matches.map(Number).filter(n => !isNaN(n) && n > 0);
+      if (!nums.length) return NaN;
+      return nums.length === 1 ? nums[0] : (nums[0] + nums[nums.length - 1]) / 2;
+    }
+
+    function toggleWatcher() {
+      const btn = document.getElementById("toggleWatcherBtn");
+      const txt = document.getElementById("watcherStatusText");
+      if (watcherTimer) {
+        clearInterval(watcherTimer); watcherTimer = null;
+        btn.innerText = "Start Watcher"; txt.innerText = "Watcher: Stopped."; return;
+      }
+      btn.innerText = "Stop Watcher"; updateAlertConditionLabel();
+      checkSignalsAgainstLivePrices();
+      watcherTimer = setInterval(checkSignalsAgainstLivePrices, 60000);
+    }
+
+    async function runManualPriceCheckNow() {
+      const txt = document.getElementById("watcherStatusText");
+      if (txt) txt.innerText = "Checking live prices for PENDING / OPEN signals...";
+      await checkSignalsAgainstLivePrices();
+      if (txt) {
+        txt.innerText = watcherTimer
+          ? `Watcher: ON (${getAlertConditionValue()}) — Checked @ ${new Date().toLocaleTimeString()}`
+          : `Checked @ ${new Date().toLocaleTimeString()} — Tap Start Watcher for auto checks.`;
+      }
+    }
+
+    function evaluateOpenSignalsAgainstPrice(sym, price) {
+      if (isNaN(price) || price <= 0) return;
+      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
+      let changed = false;
+      const alertCond = getAlertConditionValue();
+
+      list.forEach(sig => {
+        if ((sig.sym || "").toUpperCase() !== sym.toUpperCase()) return;
+        const st = sig.outcome || "PENDING";
+        if (st === "WIN" || st === "LOSE") return;
+        const entry = parseNum(sig.entry), sl = parseNum(sig.sl), tp1 = parseNum(sig.tp1), tp2 = parseNum(sig.tp2), tp3 = parseNum(sig.tp3);
+        const dir = (sig.direction || "").toUpperCase();
+        const scoreNum = parseInt(sig.confluence_score || sig.confidence, 10) || 75;
+        const allowAlert = alertCond !== "SWEEP_BOS_ONLY" || scoreNum >= 85;
+
+        if (st === "PENDING" && !isNaN(entry)) {
+          const hitEntry = (dir === "BUY" && price <= entry) || (dir === "SELL" && price >= entry);
+          if (hitEntry) {
+            sig.outcome = "OPEN"; sig.entryTriggered = true; changed = true;
+            if (allowAlert) sendAlertNotification(`OPEN: ${sig.sym} ${dir} Entry Hit`, `Price ${price} filled Entry ${entry}.`, `open_${sig.id}`);
+          }
+        }
+        if (sig.outcome === "OPEN") {
+          const hitSL = (dir === "BUY" && !isNaN(sl) && price <= sl) || (dir === "SELL" && !isNaN(sl) && price >= sl);
+          const hitTP1 = (dir === "BUY" && !isNaN(tp1) && price >= tp1) || (dir === "SELL" && !isNaN(tp1) && price <= tp1);
+          const hitTP2 = (dir === "BUY" && !isNaN(tp2) && price >= tp2) || (dir === "SELL" && !isNaN(tp2) && price <= tp2);
+          const hitTP3 = (dir === "BUY" && !isNaN(tp3) && price >= tp3) || (dir === "SELL" && !isNaN(tp3) && price <= tp3);
+          if (hitSL) {
+            sig.outcome = "LOSE"; changed = true;
+            if (allowAlert) sendAlertNotification(`LOSE: ${sig.sym} ${dir} SL Hit`, `Price ${price} hit SL ${sl}.`, `sl_${sig.id}`);
+          } else if (alertCond === "TP2_OR_SL") {
+            if (hitTP2 || hitTP3) {
+              sig.outcome = "WIN"; changed = true;
+              if (allowAlert) sendAlertNotification(`WIN: ${sig.sym} ${dir} TP2/TP3 Hit`, `Price ${price} hit target.`, `tp2_${sig.id}`);
+            }
+          } else if (hitTP1 || hitTP2 || hitTP3) {
+            sig.outcome = "WIN"; changed = true;
+            if (allowAlert) sendAlertNotification(`WIN: ${sig.sym} ${dir} TP Hit`, `Price ${price} hit TP target.`, `tp1_${sig.id}`);
+          }
+        }
+      });
+      if (changed) { localStorage.setItem("saved_chart_signals", JSON.stringify(list)); renderSaved(); updateWinStats(); }
+    }
+
+    async function checkSignalsAgainstLivePrices() {
+      const list = JSON.parse(localStorage.getItem("saved_chart_signals") || "[]");
+      const activeSyms = [...new Set(list.filter(x => (x.outcome || "PENDING") === "PENDING" || (x.outcome || "PENDING") === "OPEN").map(x => (x.sym || "").toUpperCase()).filter(Boolean))];
+      for (const sym of activeSyms) {
+        const info = await fetchRealPriceForSymbol(sym);
+        if (!isNaN(info.num) && info.num > 0) evaluateOpenSignalsAgainstPrice(sym, info.num);
+      }
+    }
+
+    function quickSymbol(sym) {
+      document.getElementById("symbolInput").value = sym;
+      const liveSel = document.getElementById("liveSymSelect");
+      if (liveSel && Array.from(liveSel.options).some(o => o.value === sym)) liveSel.value = sym;
+      document.getElementById("aiRightLabel").innerText = "Watching " + sym;
+      syncLiveTfPillsUI();
+      updateAnalyzerTickerStrip();
+      switchView("analyzer");
+    }
+
+    function startBackgroundTicker() {
+      setInterval(async () => {
+        const sym = (document.getElementById("symbolInput")?.value || "XAUUSD").trim().toUpperCase();
+        const info = await fetchRealPriceForSymbol(sym);
+        if (!isNaN(info.num) && info.num > 0) {
+          evaluateOpenSignalsAgainstPrice(sym, info.num);
+          const liveViewActive = document.getElementById("view-live-chart")?.classList.contains("active");
+          const tabInp = document.getElementById("liveTabPriceInput");
+          if (liveViewActive && tabInp && !tabInp.value.trim()) {
+            tabInp.value = info.price;
+            updateLivePriceOriginBadge("live", `${info.price} • ${info.source}`);
+          }
+        }
+      }, 3000);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadSavedPanelColors();
+      const savedAuto = localStorage.getItem(AUTO_SAVE_PREF_KEY);
+      if (savedAuto !== null && document.getElementById("autoSaveSignalChk")) {
+        document.getElementById("autoSaveSignalChk").checked = savedAuto === "true";
+      }
+      loadKeys();
+      const acc = loadSavedAccount();
       updateWinStats();
-      showToast("Saved as PENDING!");
-    }
-
-    function copyReport() {
-      if (!lastReport) return;
-      const r = lastReport;
-      const txt = `${r.sym} (${r.macroTf || "H4"}+${r.tf}) ${r.direction} (${r.order_type || "LIMIT"}) | Cur ${r.current_price} | Entry ${r.entry} | SL ${r.sl} | TP1 ${r.tp1} | TP2 ${r.tp2} | TP3 ${r.tp3}`;
-      navigator.clipboard.writeText(txt);
-      showToast("Copied!");
-    }
-
-    function copyTelegramFormat() {
-      if (!lastReport) return;
-      const r = lastReport;
-      const txt = `⚡ ${r.sym} • ${r.macroTf || "H4"}+${r.tf} — ${r.direction} (${r.order_type || "LIMIT"})\n` +
-        `Score: ${r.confluence_score || "80/100"} (${r.bullish_score}% BULL / ${r.bearish_score}% BEAR • ${r.pillars_passed ?? "-"}/4)\n` +
-        `Cur: ${r.current_price} | Entry: ${r.entry}\n` +
-        `SL: ${r.sl} (${r.sl_distance_label || ""})\n` +
-        `TP1: ${r.tp1} (${r.rr1 || ""}) | TP2: ${r.tp2} (${r.rr2 || ""}) | TP3: ${r.tp3} (${r.rr3 || ""})\n` +
-        `Trigger: ${r.confirmation_trigger || ""}\n` +
-        `By QIIQII168 (@qiiqii168)`;
-      navigator.clipboard.writeText(txt);
-      showToast("Copied Telegram signal!");
-    }
-
-    function toggleDetails() {
-      const el = document.getElementById("detailsBox");
-      el.style.display = el.style.display === "none" ? "block" : "none";
-    }
+      calcTerminal();
+      syncLiveTfPillsUI();
+      startAutoNewsChecker();
+      startBackgroundTicker();
+      if (!isAccountValid(acc)) openRegisterModal("register");
+      else switchView("analyzer");
+    });
   </script>
 </body>
 </html>
